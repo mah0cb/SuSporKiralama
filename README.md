@@ -40,7 +40,7 @@ dotnet build
 dotnet ef database update -p src/SuSporKiralama.DataAccess
 ```
 
-`database update` örnek veriyi de yükler; tekrar çalıştırılırsa veri ikinci kez eklenmez.
+`database update` örnek veriyi de yükler; tekrar çalıştırılırsa veri ikinci kez eklenmez. Sunum öncesi veriyi tazelemek için: [Demo öncesi](#demo-öncesi).
 
 ### Örnek kullanıcılar (geliştirme amaçlı)
 
@@ -72,12 +72,32 @@ dotnet ef database update -p src/SuSporKiralama.DataAccess
 - Beklenmeyen hatalar `bin/.../logs/hata-yyyy-MM-dd.log` dosyasına yazılır (gitignore'da; API anahtarı loga girmez).
 - Seçilen tema `%AppData%\SuSporKiralama\tema.json` dosyasında hatırlanır (varsayılan WXI).
 
+## Demo öncesi
+
+Örnek veri, yüklendiği ana göre kurulur: son 30 güne yayılmış iadeler ve ödemeler (biri hasarlı, biri borcu kapanmamış), biri gecikmiş iki aktif kiralama, bugün ve yarın için birer rezervasyon, bakımda ve hizmet dışı ekipman, biri pasif 11 müşteri. Veritabanı günler önce oluşturulduysa "bugün" ve "gecikmiş" değerleri eskir; sunumdan hemen önce veritabanını sıfırlayın:
+
+```powershell
+.\scripts\demo-sifirla.ps1          # onay sorar
+.\scripts\demo-sifirla.ps1 -Onayla  # onay sormadan
+```
+
+Betik **veritabanındaki tüm verileri siler**, migration'larla yeniden oluşturur, örnek veriyi yükler ve sonunda kayıt sayılarını ve dashboard'da görünecek özet değerleri (bugünkü gelir, aktif, gecikmiş, bugünkü rezervasyon, bakımdaki ve müsait ekipman) yazdırır. Proje kökünden veya `scripts` klasöründen çalıştırılabilir; bağlantı dizesini `src/SuSporKiralama.DataAccess/appsettings.json`'dan okur.
+
+- PowerShell betik çalıştırmaya izin vermiyorsa ("running scripts is disabled on this system"):
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts\demo-sifirla.ps1
+  ```
+
+- Veritabanı kullanımdaysa (çalışan uygulama veya Visual Studio'daki SQL Server Object Explorer bağlantısı) betik hiçbir şeyi silmeden durur ve neyin kapatılacağını söyler.
+
 ## Klasör yapısı
 
 ```
 SuSporKiralama.slnx
 dotnet-tools.json               dotnet-ef yerel araç sürümü
 docs/PLAN.md                    10 aşamalı yol haritası
+scripts/demo-sifirla.ps1        Demo öncesi veritabanını sıfırlar
 src/
 ├─ SuSporKiralama.Entities/     Entity sınıfları, enum'lar, soyut sınıflar
 │  └─ Soyut/                    BaseEntity, Ekipman
