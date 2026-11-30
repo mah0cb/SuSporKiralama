@@ -13,7 +13,7 @@ Proje dönem boyunca 10 aşamada geliştirilir. Her aşama bitince burada "tamam
 | 5 | Yapay zeka servisi | ✅ Tamamlandı |
 | 6 | DevExpress kurulumu | ✅ Tamamlandı |
 | 7 | CRUD formları | ✅ Tamamlandı |
-| Ara | Demo verisi, SQL loglama, diyagramlar | Ertelendi (7. aşamadan sonra) |
+| Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8 | Kiralama/iade ekranları, dashboard | Bekliyor |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | Bekliyor |
 | 10 | Son düzenlemeler | Bekliyor |
@@ -88,6 +88,11 @@ Ekipman: Durum sütunu temaya uyumlu `DXSkinColors.FillColors` renkleriyle (Müs
 
 **Ara iş — Türkçe arayüz (17.10.2026):** Uygulama kültürü tr-TR (tarih, ondalık ayırıcı, `c2` ile ₺). DevExpress'in kendi metinleri `Yerellestirme/` klasöründeki localizer'larla Türkçe: editörler ve XtraMessageBox (`Localizer`), Grid (`GridLocalizer`), Ribbon/Bars (`BarLocalizer`), Layout (`LayoutLocalizer`) ve Excel tarzı sütun filtresi (`FilteringLocalizer`, `FilterUIElementLocalizer`). Her biri yalnızca `GetLocalizedString`'i override eder, çevrilmeyen ID `base`'e (İngilizceye) düşer; hepsi `TurkceArayuz.Uygula()` ile ilk formdan önce etkinleşir. String ID'ler kurulu paketlerin XML belgelerinden, XML'de üyeleri olmayan enum'lar (GridStringId, LayoutStringId, filtre enum'ları) DLL'den yansımayla alındı; derleme doğruladı. Uygulamada yalnızca kendi pencereleri görüntülenerek bakıldı: uyarı kutusunda "Tamam", grup paneli metni, sütun başlığı menüsü, Ribbon sağ tık menüsü ve `₺50,00` biçimi Türkçe. Arama paneli, filtre açılırı ve Evet/Hayır onay kutusu sentetik mesajla açılamadığı için elle denenecek. 290 test başarılı.
 
+## Ara aşama — demo verisi — ✅ Tamamlandı
+8. aşamadaki dashboard ve grafikler dolu görünsün diye örnek veri genişletildi ve demo öncesi veritabanını sıfırlayan betik eklendi. Ara aşamanın SQL loglama ve diyagram kısımları 10. aşamaya kaldı.
+
+**Not (30.11.2026):** `OrnekVeri` artık çalıştığı ana göre veri üretir: son 30 güne yayılmış 17 iade (16 farklı günde ödeme; biri hasarlı: 300 TL depozitodan mahsup, ekipman Bakımda; biri borcu kapanmamış: 500 TL; biri iki ödemeli; biri bugün ödenmiş), biri planlanan bitişi 2 saat geçmiş iki aktif kiralama, bugün (gece 23'ten sonra çalışsa da bugün içinde) ve yarın için birer rezervasyon. 11 müşteri (üç deneyim seviyesi, geçmişi olan biri pasif), bakımda iki ve hizmet dışı bir ekipman; en çok kiralanan SUP-001 (5) ve SUP-002 (4), her ekipman türü kullanıldı. Admin ve personel kullanıcıları aynen kaldı. Kiralamalar kronolojik sırayla `TeslimEt`/`Tamamla` (hasar kaydı + depozito mahsubu) ile kurulur, ödemeler kiralamanın `Odemeler` koleksiyonuna eklenip tek `SaveChanges` ile yazılır; seed idempotent ve tek transaction. Testler `OrnekVeriTestleri`'nde: idempotentlik, telefon biçimi, borç/depozito/ekipman durumu tutarlılığı, aynı ekipmanın kiralamalarının çakışmaması, `DashboardOzeti` ve rapor sıralaması. `scripts/demo-sifirla.ps1`: onay ister (`-Onayla` atlar), veritabanında başka oturum varsa (`sys.dm_exec_sessions`) silmeden durur ve neyin kapatılacağını söyler (EF'in drop komutu açık bağlantıları zorla kestiği için), `dotnet ef database drop/update` çalıştırır, sonunda kayıt sayılarını ve dashboard özetini (`RaporServisi.DashboardOzeti` ile aynı formüller, SQL ile) yazdırır; kökten ve `scripts` klasöründen çalışır. Windows PowerShell 5.1 Türkçe karakterleri doğru okusun diye dosya UTF-8 BOM'lu. Betik iki konumdan ve açık bağlantıyla denendi; uygulamada Ekipman ve Müşteri ekranları yalnızca uygulama penceresi görüntülenerek kontrol edildi. 299 test başarılı.
+
 ## 8. Kiralama başlatma ve iade ekranları
 ChartControl ile dashboard.
 
@@ -95,4 +100,4 @@ ChartControl ile dashboard.
 XtraReports ile yazdırılabilir kiralama fişi (PDF dışa aktarma), yapay zeka öneri ekranı.
 
 ## 10. Son düzenlemeler
-Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması ve sınıf açıklamaları.
+Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması, sınıf diyagramı ve sınıf açıklamaları (ara aşamadan taşındı: SQL loglama ve diyagramlar).

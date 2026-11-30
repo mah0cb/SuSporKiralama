@@ -177,7 +177,7 @@ Proje, dönem boyunca 10 aşamada geliştirilmektedir.
 | 5 | Yapay zeka servisi | ✅ Tamamlandı |
 | 6 | DevExpress kurulumu | ✅ Tamamlandı |
 | 7 | CRUD formları | ✅ Tamamlandı |
-| Ara | Demo verisi, SQL loglama, diyagramlar | ⏸️ Ertelendi (7. aşamadan sonra) |
+| Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8 | Kiralama/iade ekranları, dashboard | ⏳ Planlandı |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ⏳ Planlandı |
 | 10 | Son düzenlemeler | ⏳ Planlandı |
