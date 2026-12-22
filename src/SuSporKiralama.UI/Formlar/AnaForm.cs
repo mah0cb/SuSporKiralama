@@ -1,10 +1,12 @@
 using DevExpress.Images;
 using DevExpress.Utils;
 using DevExpress.XtraBars;
+using DevExpress.XtraBars.Alerter;
 using DevExpress.XtraBars.Docking2010.Views;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using SuSporKiralama.Business.Guvenlik;
+using SuSporKiralama.Business.Servisler;
 using SuSporKiralama.UI.Altyapi;
 using SuSporKiralama.UI.Ekranlar;
 
@@ -189,6 +191,23 @@ public partial class AnaForm : RibbonForm
         EkraniAc<BaslangicEkrani>().Properties.AllowClose = DefaultBoolean.False;
     }
 
+    // Girişten sonra gecikmiş kiralama varsa köşede kısa bir bildirim; tıklanınca liste açılır.
+    private void AnaForm_Shown(object sender, EventArgs e)
+    {
+        if (!_yetki.YetkisiVarMi(Islem.KiralamaIslemleri))
+            return;
+
+        var adet = _formAcici.Getir((IKiralamaServisi s) => s.GecikmisKiralamalar().Count);
+        if (adet > 0)
+            alertGecikme.Show(this, "Gecikmiş kiralama", $"{adet} gecikmiş kiralama var. Listeyi açmak için tıklayın.");
+    }
+
+    private void alertGecikme_AlertClick(object sender, AlertClickEventArgs e)
+    {
+        e.AlertForm.Close();
+        KiralamalariAc(KiralamaFiltresi.Gecikmis);
+    }
+
     // Henüz yapılmamış ekranların ortak davranışı; ekranlar eklendikçe ilgili buton kendi işleyicisine bağlanır.
     private void YerTutucu_ItemClick(object sender, ItemClickEventArgs e) =>
         XtraMessageBox.Show($"{e.Item.Caption}: Bu ekran sonraki aşamada eklenecek.", "Bilgi",
@@ -201,6 +220,20 @@ public partial class AnaForm : RibbonForm
         ekran.Goster(filtre);
         return ekran;
     }
+
+    // Yeni kiralama ve rezervasyon Kiralamalar ekranının üstünde açılır: kaydedilince kayıt listede görünür.
+    private void btnYeniKiralama_ItemClick(object sender, ItemClickEventArgs e) =>
+        KiralamalariAc(KiralamaFiltresi.Aktif).Calistir(KayitIslemi.YeniKiralama);
+
+    private void btnRezervasyon_ItemClick(object sender, ItemClickEventArgs e) =>
+        KiralamalariAc(KiralamaFiltresi.Rezerve).Calistir(KayitIslemi.Rezervasyon);
+
+    // Teslim ve iadede kayıt listeden seçilir; ekran o işlemin yapılabileceği kiralamalarla açılır.
+    private void btnTeslimEt_ItemClick(object sender, ItemClickEventArgs e) =>
+        KiralamalariAc(KiralamaFiltresi.BugunkuRezervasyonlar);
+
+    private void btnIadeAl_ItemClick(object sender, ItemClickEventArgs e) =>
+        KiralamalariAc(KiralamaFiltresi.Aktif);
 
     private void btnAktifKiralamalar_ItemClick(object sender, ItemClickEventArgs e) =>
         KiralamalariAc(KiralamaFiltresi.Aktif);

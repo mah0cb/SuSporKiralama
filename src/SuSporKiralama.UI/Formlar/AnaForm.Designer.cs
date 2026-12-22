@@ -80,6 +80,7 @@ namespace SuSporKiralama.UI.Formlar
             documentManager = new DevExpress.XtraBars.Docking2010.DocumentManager(components);
             tabbedView = new DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView(components);
             timerSaat = new System.Windows.Forms.Timer(components);
+            alertGecikme = new DevExpress.XtraBars.Alerter.AlertControl(components);
             ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)documentManager).BeginInit();
             ((System.ComponentModel.ISupportInitialize)tabbedView).BeginInit();
@@ -103,7 +104,7 @@ namespace SuSporKiralama.UI.Formlar
             btnYeniKiralama.Id = 1;
             btnYeniKiralama.Name = "btnYeniKiralama";
             btnYeniKiralama.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnYeniKiralama.ItemClick += YerTutucu_ItemClick;
+            btnYeniKiralama.ItemClick += btnYeniKiralama_ItemClick;
             //
             // btnRezervasyon
             //
@@ -111,7 +112,7 @@ namespace SuSporKiralama.UI.Formlar
             btnRezervasyon.Id = 2;
             btnRezervasyon.Name = "btnRezervasyon";
             btnRezervasyon.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnRezervasyon.ItemClick += YerTutucu_ItemClick;
+            btnRezervasyon.ItemClick += btnRezervasyon_ItemClick;
             //
             // btnTeslimEt
             //
@@ -119,7 +120,7 @@ namespace SuSporKiralama.UI.Formlar
             btnTeslimEt.Id = 3;
             btnTeslimEt.Name = "btnTeslimEt";
             btnTeslimEt.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnTeslimEt.ItemClick += YerTutucu_ItemClick;
+            btnTeslimEt.ItemClick += btnTeslimEt_ItemClick;
             //
             // btnIadeAl
             //
@@ -127,7 +128,7 @@ namespace SuSporKiralama.UI.Formlar
             btnIadeAl.Id = 4;
             btnIadeAl.Name = "btnIadeAl";
             btnIadeAl.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnIadeAl.ItemClick += YerTutucu_ItemClick;
+            btnIadeAl.ItemClick += btnIadeAl_ItemClick;
             //
             // btnAktifKiralamalar
             //
@@ -473,6 +474,14 @@ namespace SuSporKiralama.UI.Formlar
             timerSaat.Interval = 1000;
             timerSaat.Tick += timerSaat_Tick;
             //
+            // alertGecikme
+            //
+            alertGecikme.AutoFormDelay = 10000;
+            alertGecikme.FormLocation = DevExpress.XtraBars.Alerter.AlertFormLocation.BottomRight;
+            alertGecikme.ShowPinButton = false;
+            alertGecikme.ShowToolTips = false;
+            alertGecikme.AlertClick += alertGecikme_AlertClick;
+            //
             // AnaForm
             //
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -488,6 +497,7 @@ namespace SuSporKiralama.UI.Formlar
             Text = "Su Sporları Kiralama";
             WindowState = System.Windows.Forms.FormWindowState.Maximized;
             Load += AnaForm_Load;
+            Shown += AnaForm_Shown;
             ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
             ((System.ComponentModel.ISupportInitialize)documentManager).EndInit();
             ((System.ComponentModel.ISupportInitialize)tabbedView).EndInit();
@@ -528,6 +538,7 @@ namespace SuSporKiralama.UI.Formlar
         private DevExpress.XtraBars.Docking2010.DocumentManager documentManager;
         private DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView tabbedView;
         private System.Windows.Forms.Timer timerSaat;
+        private DevExpress.XtraBars.Alerter.AlertControl alertGecikme;
         private DevExpress.XtraBars.BarButtonItem btnEkle;
         private DevExpress.XtraBars.BarButtonItem btnDuzenle;
         private DevExpress.XtraBars.BarButtonItem btnSil;
