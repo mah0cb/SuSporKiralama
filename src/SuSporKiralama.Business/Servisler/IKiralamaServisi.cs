@@ -34,6 +34,17 @@ public interface IKiralamaServisi
     /// </summary>
     Odeme OdemeEkle(int kiralamaId, decimal tutar, OdemeTipi odemeTipi, string? aciklama = null);
 
+    /// <summary>
+    /// Seçilen ekipmanların tahmini ücreti ve depozitosu; hiçbir şey kaydedilmez. baslangic null ise
+    /// kapıdan kiralama gibi şimdi başlar. Ekipman seçilmemişse tutarlar 0 döner.
+    /// </summary>
+    KiralamaOnizlemesi KiralamaOnizle(IEnumerable<int> ekipmanIdleri, DateTime? baslangic, DateTime planlananBitis);
+
+    /// <summary>
+    /// İade şimdi alınsa ne olacağını IadeAl ile aynı hesapla döner; hiçbir şey kaydedilmez.
+    /// </summary>
+    IadeOnizlemesi IadeOnizle(int kiralamaId, IEnumerable<HasarBilgisi>? hasarlar = null);
+
     List<Kiralama> AktifKiralamalar();
 
     /// <summary>Aktif olup planlanan bitişi geçmiş kiralamalar.</summary>

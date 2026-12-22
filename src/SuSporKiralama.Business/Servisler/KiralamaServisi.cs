@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SuSporKiralama.Business.Guvenlik;
 using SuSporKiralama.Business.Istisnalar;
 using SuSporKiralama.DataAccess.Repository;
@@ -89,9 +90,16 @@ public class KiralamaServisi(
     public void IadeAl(int kiralamaId, IEnumerable<HasarBilgisi>? hasarlar = null)
     {
         yetki.YetkiKontrol(Islem.KiralamaIslemleri);
-        var kiralama = IdIleGetir(kiralamaId);
-        var simdi = Simdi;
+        IadeyiUygula(IdIleGetir(kiralamaId), hasarlar, Simdi);
+        kiralamaRepository.SaveChanges();
+    }
 
+    /// <summary>
+    /// İadenin tüm kontrolleri ve hesabı. IadeAl ve IadeOnizle ortak kullanır; böylece önizlemede
+    /// görünen tutar ile kaydedilen tutar farklı hesaplanamaz. Kaydetme çağıranın işidir.
+    /// </summary>
+    private static void IadeyiUygula(Kiralama kiralama, IEnumerable<HasarBilgisi>? hasarlar, DateTime simdi)
+    {
         // Hasarlar detaylara eklenmeden önce kontrol edilir; aksi halde hata durumunda eklenen
         // hasar kayıtları bellekte kalırdı.
         if (kiralama.Durum != KiralamaDurumu.Aktif)
@@ -116,8 +124,6 @@ public class KiralamaServisi(
         foreach (var (detay, hasar) in eklenecekler)
             detay.HasarKayitlari.Add(hasar);
         KuralIle(() => kiralama.Tamamla(simdi)); // ücret, depozito mahsubu ve ekipman durumları
-
-        kiralamaRepository.SaveChanges();
     }
 
     public void IptalEt(int kiralamaId)
@@ -149,6 +155,47 @@ public class KiralamaServisi(
         kiralama.Odemeler.Add(odeme);
         kiralamaRepository.SaveChanges();
         return odeme;
+    }
+
+    // --- Önizlemeler (kayıt yapmaz) ---
+
+    public KiralamaOnizlemesi KiralamaOnizle(IEnumerable<int> ekipmanIdleri, DateTime? baslangic, DateTime planlananBitis)
+    {
+        var sure = planlananBitis - (baslangic ?? Simdi);
+        if (sure <= TimeSpan.Zero)
+            throw new DogrulamaException("Planlanan bitiş zamanı başlangıç zamanından sonra olmalıdır.");
+
+        // Kiralama anında ekipmanın güncel fiyatı kopyalanır; önizleme de güncel fiyatla hesaplanır.
+        var idler = ekipmanIdleri.ToList();
+        var ekipmanlar = ekipmanRepository.Query().Where(e => idler.Contains(e.Id)).ToList();
+        return new KiralamaOnizlemesi(
+            ekipmanlar.Sum(e => e.UcretHesapla(sure)),
+            ekipmanlar.Sum(e => e.DepozitoTutari),
+            ekipmanlar.Sum(e => e.TasidigiKisiSayisi),
+            ekipmanlar.Count(e => e is CanYelegi));
+    }
+
+    public IadeOnizlemesi IadeOnizle(int kiralamaId, IEnumerable<HasarBilgisi>? hasarlar = null)
+    {
+        // Takip edilmeyen (AsNoTracking) kopya üzerinde gerçek iade hesabı çalıştırılır. Kopyayı DbContext
+        // bilmediği için sonraki bir SaveChanges bu değişiklikleri veritabanına yazamaz.
+        var kopya = Iliskiler.Aggregate(kiralamaRepository.Query(), (sorgu, yol) => sorgu.Include(yol))
+            .SingleOrDefault(k => k.Id == kiralamaId)
+            ?? throw new KayitBulunamadiException("Kiralama", kiralamaId);
+        var simdi = Simdi;
+        IadeyiUygula(kopya, hasarlar, simdi);
+
+        return new IadeOnizlemesi(
+            kopya.BaslangicZamani,
+            simdi,
+            kopya.GecikmeSuresi(simdi),
+            kopya.Detaylar.Sum(d => d.HesaplananUcret!.Value),
+            kopya.HasarBedeliToplami,
+            kopya.DepozitoTutari,
+            kopya.DepozitoMahsupTutari,
+            kopya.DepozitoTutari - kopya.DepozitoMahsupTutari,
+            kopya.KalanBorc,
+            kopya.Detaylar.Select(d => new IadeOnizlemeSatiri(d.Id, d.HesaplananUcret!.Value, d.Ekipman.Durum)).ToList());
     }
 
     // --- Sorgular ---

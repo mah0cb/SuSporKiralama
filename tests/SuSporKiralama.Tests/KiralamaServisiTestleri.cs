@@ -485,4 +485,99 @@ public class KiralamaServisiTestleri : IDisposable
 
         Assert.Equal([yeni.Id, eski.Id], gecmis.Select(k => k.Id));
     }
+
+    // --- Önizlemeler ---
+
+    [Fact]
+    public void KiralamaOnizle_GercekKiralamaVeIadeyleAyniTutar()
+    {
+        var onizleme = _servis.KiralamaOnizle([_sup.Id, _yelek.Id], baslangic: null, Saat(12, 30));
+
+        var kiralama = Kapidan(Saat(12, 30), _sup, _yelek);
+        SaatiAyarla(Saat(12, 30));
+        _servis.IadeAl(kiralama.Id);
+
+        Assert.Equal(500m, onizleme.TahminiUcret); // 2,5 saat → 3 saat SUP (450) + yelek (50)
+        Assert.Equal(kiralama.ToplamUcret, onizleme.TahminiUcret);
+        Assert.Equal(kiralama.DepozitoTutari, onizleme.ToplamDepozito);
+    }
+
+    [Fact]
+    public void KiralamaOnizle_RezervasyondaVerilenBaslangicKullanilir()
+    {
+        Assert.Equal(300m, _servis.KiralamaOnizle([_sup.Id], Saat(14), Saat(16)).TahminiUcret);
+    }
+
+    [Fact]
+    public void KiralamaOnizle_YelekSayisiKisiSayisinaGore()
+    {
+        var kano = new Kano("KANO-009", "Old Town", "Discovery", 800m, 4000m, 2);
+        _db.Context.Add(kano);
+        _db.Context.SaveChanges();
+        var ikinciYelek = _db.YelekEkle("YLK-002");
+
+        var eksik = _servis.KiralamaOnizle([kano.Id, _yelek.Id], null, Saat(12));
+        Assert.Equal((2, 1, true), (eksik.KisiKapasitesi, eksik.YelekSayisi, eksik.YelekYetersiz));
+        Assert.False(_servis.KiralamaOnizle([kano.Id, _yelek.Id, ikinciYelek.Id], null, Saat(12)).YelekYetersiz);
+    }
+
+    [Fact]
+    public void KiralamaOnizle_BosSecimSifir_GecersizAralikDogrulamaException()
+    {
+        Assert.Equal(new KiralamaOnizlemesi(0m, 0m, 0, 0), _servis.KiralamaOnizle([], null, Saat(12)));
+        Assert.Throws<DogrulamaException>(() => _servis.KiralamaOnizle([_sup.Id], null, Saat(10)));
+        Assert.Throws<DogrulamaException>(() => _servis.KiralamaOnizle([_sup.Id], Saat(14), Saat(13)));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(0)]    // bedelsiz hasar: ekipman yine bakıma alınır
+    [InlineData(300)]
+    [InlineData(2000)] // depozitoyu (1500) aşar
+    public void IadeOnizle_IadeAlIleAyniSonuc(int? hasarBedeli)
+    {
+        var kiralama = Kapidan(Saat(11), _sup, _yelek);
+        SaatiAyarla(Saat(12, 30)); // 90 dk gecikmiş
+        var supDetayi = kiralama.Detaylar.Single(d => d.EkipmanId == _sup.Id).Id;
+        HasarBilgisi[] hasarlar = hasarBedeli is { } bedel ? [new HasarBilgisi(supDetayi, "Çizik", bedel)] : [];
+
+        var onizleme = _servis.IadeOnizle(kiralama.Id, hasarlar);
+        _servis.IadeAl(kiralama.Id, hasarlar);
+
+        Assert.Equal(TimeSpan.FromMinutes(150), onizleme.Sure);
+        Assert.Equal(TimeSpan.FromMinutes(90), onizleme.Gecikme);
+        Assert.Equal(kiralama.ToplamUcret, onizleme.KiralamaUcreti + onizleme.HasarToplami);
+        Assert.Equal(kiralama.HasarBedeliToplami, onizleme.HasarToplami);
+        Assert.Equal(kiralama.DepozitoTutari, onizleme.DepozitoTutari);
+        Assert.Equal(kiralama.DepozitoMahsupTutari, onizleme.DepozitoMahsubu);
+        Assert.Equal(kiralama.DepozitoTutari - kiralama.DepozitoMahsupTutari, onizleme.IadeEdilecekDepozito);
+        Assert.Equal(kiralama.KalanBorc, onizleme.OdenecekTutar);
+        Assert.Equal(
+            kiralama.Detaylar.OrderBy(d => d.Id).Select(d => (d.Id, d.HesaplananUcret!.Value, d.Ekipman.Durum)),
+            onizleme.Satirlar.OrderBy(s => s.KiralamaDetayId).Select(s => (s.KiralamaDetayId, s.Ucret, s.YeniDurum)));
+    }
+
+    [Fact]
+    public void IadeOnizle_HicbirSeyKaydetmez()
+    {
+        var kiralama = Kapidan(Saat(12));
+        _servis.IadeOnizle(kiralama.Id, [new HasarBilgisi(kiralama.Detaylar.Single().Id, "Delik", 100m)]);
+
+        DegisiklikKalmamali();
+        _db.Context.SaveChanges();
+        _db.Context.ChangeTracker.Clear();
+
+        Assert.Equal(KiralamaDurumu.Aktif, _servis.IdIleGetir(kiralama.Id).Durum);
+        Assert.Equal(EkipmanDurumu.Kirada, _db.Context.Ekipmanlar.Single(e => e.Id == _sup.Id).Durum);
+        Assert.Empty(_db.Context.HasarKayitlari);
+    }
+
+    [Fact]
+    public void IadeOnizle_RezerveVeyaOlmayanKiralama_Hata()
+    {
+        var rezerve = Rezervasyon(Saat(14), Saat(16));
+
+        Assert.Throws<IslemYapilamazException>(() => _servis.IadeOnizle(rezerve.Id));
+        Assert.Throws<KayitBulunamadiException>(() => _servis.IadeOnizle(999));
+    }
 }
