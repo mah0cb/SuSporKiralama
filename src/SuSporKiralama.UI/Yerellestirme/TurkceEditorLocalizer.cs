@@ -19,6 +19,7 @@ internal sealed class TurkceEditorLocalizer : Localizer
         StringId.XtraMessageBoxRetryButtonText => "Yeniden Dene",
         StringId.XtraMessageBoxIgnoreButtonText => "Yoksay",
         StringId.XtraMessageBoxDoNotShowThisMessageAgain => "Bu mesajı bir daha gösterme",
+        StringId.OK => "Tamam",
         StringId.Cancel => "İptal",
         StringId.CaptionError => "Hata",
         StringId.InvalidValueText => "Geçersiz değer",
