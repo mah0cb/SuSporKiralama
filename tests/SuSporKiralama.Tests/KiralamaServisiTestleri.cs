@@ -580,4 +580,43 @@ public class KiralamaServisiTestleri : IDisposable
         Assert.Throws<IslemYapilamazException>(() => _servis.IadeOnizle(rezerve.Id));
         Assert.Throws<KayitBulunamadiException>(() => _servis.IadeOnizle(999));
     }
+
+    // --- Liste sorguları ---
+
+    [Fact]
+    public void RezerveKiralamalar_TumGunlerYakindanUzaga()
+    {
+        var yarin = Rezervasyon(Saat(34), Saat(36));
+        var bugun = Rezervasyon(Saat(14), Saat(16));
+        Kapidan(Saat(12), _yelek);
+
+        Assert.Equal([bugun.Id, yarin.Id], _servis.RezerveKiralamalar().Select(k => k.Id));
+    }
+
+    [Fact]
+    public void TamamlananKiralamalar_IadeGununeGoreIkiUcDahil()
+    {
+        Kiralama Iade(DateTime bitis) =>
+            _db.KiralamaKur(_musteri, _personel, bitis.AddHours(-2), bitis, KiralamaDurumu.Tamamlandi, _sup);
+        var gun = new DateOnly(2026, 6, 20);
+        var gunBasi = gun.ToDateTime(TimeOnly.MinValue);
+        Iade(gunBasi.AddSeconds(-1));
+        var ilk = Iade(gunBasi);                              // önceki gün başladı, o gün bitti
+        var son = Iade(gunBasi.AddDays(2).AddSeconds(-1));
+        Iade(gunBasi.AddDays(2));
+        Kapidan(Saat(12));
+
+        Assert.Equal([son.Id, ilk.Id], _servis.TamamlananKiralamalar(gun, gun.AddDays(1)).Select(k => k.Id));
+        Assert.Throws<DogrulamaException>(() => _servis.TamamlananKiralamalar(gun, gun.AddDays(-1)));
+    }
+
+    [Fact]
+    public void TumKiralamalar_IptalDahilYenidenEskiye()
+    {
+        var iptal = Rezervasyon(Saat(14), Saat(16));
+        _servis.IptalEt(iptal.Id);
+        var aktif = Kapidan(Saat(12), _yelek);
+
+        Assert.Equal([iptal.Id, aktif.Id], _servis.TumKiralamalar().Select(k => k.Id));
+    }
 }

@@ -228,6 +228,29 @@ public class KiralamaServisi(
             .ToList();
     }
 
+    public List<Kiralama> RezerveKiralamalar() =>
+        kiralamaRepository.Find(k => k.Durum == KiralamaDurumu.Rezerve, Iliskiler)
+            .OrderBy(k => k.BaslangicZamani)
+            .ToList();
+
+    public List<Kiralama> TamamlananKiralamalar(DateOnly baslangic, DateOnly bitis)
+    {
+        if (bitis < baslangic)
+            throw new DogrulamaException("Bitiş tarihi başlangıç tarihinden önce olamaz.");
+
+        var ilk = baslangic.ToDateTime(TimeOnly.MinValue);
+        var son = bitis.AddDays(1).ToDateTime(TimeOnly.MinValue); // bitiş gününün tamamı dahil
+        return kiralamaRepository.Find(k => k.Durum == KiralamaDurumu.Tamamlandi
+                                            && k.GercekBitisZamani >= ilk && k.GercekBitisZamani < son, Iliskiler)
+            .OrderByDescending(k => k.GercekBitisZamani)
+            .ToList();
+    }
+
+    public List<Kiralama> TumKiralamalar() =>
+        kiralamaRepository.Find(_ => true, Iliskiler)
+            .OrderByDescending(k => k.BaslangicZamani)
+            .ToList();
+
     // --- Yardımcılar ---
 
     /// <summary>Tüm kontrollerden geçmiş, henüz context'e eklenmemiş Rezerve kiralama oluşturur.</summary>

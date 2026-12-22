@@ -54,4 +54,13 @@ public interface IKiralamaServisi
     List<Kiralama> MusteriGecmisi(int musteriId);
 
     List<Kiralama> BugunkuRezervasyonlar();
+
+    /// <summary>Teslim edilmeyi bekleyen tüm rezervasyonlar, en yakın başlangıçtan itibaren.</summary>
+    List<Kiralama> RezerveKiralamalar();
+
+    /// <summary>İadesi [baslangic, bitis] günlerinde (iki uç dahil) alınanlar, en yeniden eskiye.</summary>
+    List<Kiralama> TamamlananKiralamalar(DateOnly baslangic, DateOnly bitis);
+
+    /// <summary>İptaller dahil tüm kiralamalar, en yeniden eskiye.</summary>
+    List<Kiralama> TumKiralamalar();
 }

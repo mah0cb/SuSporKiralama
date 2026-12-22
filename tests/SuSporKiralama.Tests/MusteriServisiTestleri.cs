@@ -201,4 +201,17 @@ public class MusteriServisiTestleri : IDisposable
     {
         Assert.Throws<KayitBulunamadiException>(() => _servis.Sil(7));
     }
+
+    [Fact]
+    public void AktifMusteriler_PasiflerGelmezTurkceSirali()
+    {
+        _servis.Ekle(YeniMusteri("05320000001", "Şule"));
+        _servis.Ekle(YeniMusteri("05320000002", "Selin"));
+        _servis.Ekle(YeniMusteri("05320000003", "Çağla"));
+        var pasif = YeniMusteri("05320000004", "Ali");
+        pasif.AktifMi = false;
+        _servis.Ekle(pasif);
+
+        Assert.Equal(["Çağla", "Selin", "Şule"], _servis.AktifMusteriler().Select(m => m.Ad));
+    }
 }

@@ -61,6 +61,11 @@ public class MusteriServisi(IRepository<Musteri> repository, IRepository<Kiralam
             .ToList();
     }
 
+    public List<Musteri> AktifMusteriler() =>
+        Repository.Find(m => m.AktifMi)
+            .OrderBy(m => m.AdSoyad, StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: true))
+            .ToList();
+
     /// <summary>
     /// "0532 111 22 33", "+90 532 111 22 33", "5321112233" gibi yazımları 05321112233 biçimine
     /// çevirir. Böylece aynı numara farklı yazılarak ikinci kez kaydedilemez.
