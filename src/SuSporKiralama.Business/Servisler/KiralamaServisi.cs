@@ -193,7 +193,7 @@ public class KiralamaServisi(
             kopya.HasarBedeliToplami,
             kopya.DepozitoTutari,
             kopya.DepozitoMahsupTutari,
-            kopya.DepozitoTutari - kopya.DepozitoMahsupTutari,
+            kopya.IadeEdilenDepozito,
             kopya.KalanBorc,
             kopya.Detaylar.Select(d => new IadeOnizlemeSatiri(d.Id, d.HesaplananUcret!.Value, d.Ekipman.Durum)).ToList());
     }

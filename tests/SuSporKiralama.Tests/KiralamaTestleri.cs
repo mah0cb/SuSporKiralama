@@ -173,6 +173,7 @@ public class KiralamaTestleri
 
         Assert.Equal(beklenen, kiralama.DepozitoDurumu);
         Assert.Equal(Math.Min(1500m, hasarBedeli), kiralama.DepozitoMahsupTutari);
+        Assert.Equal(Math.Max(0, 1500m - hasarBedeli), kiralama.IadeEdilenDepozito);
         Assert.Equal(150m + hasarBedeli, kiralama.ToplamUcret);
         // Ödenecek = kiralama ücreti + depozitoyu aşan hasar
         Assert.Equal(150m + Math.Max(0, hasarBedeli - 1500m), kiralama.KalanBorc);

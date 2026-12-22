@@ -51,6 +51,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     {
         KayitIslemi.YeniKiralama or KayitIslemi.Rezervasyon or KayitIslemi.TeslimEt or KayitIslemi.IadeAl
             or KayitIslemi.IptalEt => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
+        KayitIslemi.OdemeAl => _yetki.YetkisiVarMi(Islem.OdemeAlma),
         KayitIslemi.Yenile or KayitIslemi.ExcelAktar => true,
         _ => false
     };
@@ -60,6 +61,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     {
         KayitIslemi.TeslimEt or KayitIslemi.IptalEt => Secili?.DurumDegeri == KiralamaDurumu.Rezerve,
         KayitIslemi.IadeAl => Secili?.DurumDegeri == KiralamaDurumu.Aktif,
+        KayitIslemi.OdemeAl => Secili?.KalanBorc > 0, // borç yalnızca iadeden sonra oluşur
         _ => true
     };
 
@@ -71,6 +73,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             case KayitIslemi.Rezervasyon: KiralamaFormuAc(KiralamaModu.Rezervasyon); break;
             case KayitIslemi.TeslimEt: TeslimEt(); break;
             case KayitIslemi.IadeAl: IadeAl(); break;
+            case KayitIslemi.OdemeAl: OdemeAl(); break;
             case KayitIslemi.IptalEt: IptalEt(); break;
             case KayitIslemi.Yenile: Yenile(); break;
             case KayitIslemi.ExcelAktar: EkranYardimcisi.ExcelAktar(gridControl, "Kiralamalar"); break;
@@ -170,7 +173,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     // Çift tıklama: kiralamanın durumuna göre sıradaki işlem.
     private void DurumaGoreIslem()
     {
-        KayitIslemi[] siradakiler = [KayitIslemi.TeslimEt, KayitIslemi.IadeAl];
+        KayitIslemi[] siradakiler = [KayitIslemi.TeslimEt, KayitIslemi.IadeAl, KayitIslemi.OdemeAl];
         foreach (var islem in siradakiler)
         {
             if (!IslemGorunur(islem) || !IslemEtkin(islem))
@@ -207,8 +210,37 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             return;
 
         using var form = _formAcici.Olustur<IadeFormu>();
-        if (EkranYardimcisi.Dene(() => form.Yukle(satir.Id)) && form.ShowDialog(this) == DialogResult.OK)
+        if (!EkranYardimcisi.Dene(() => form.Yukle(satir.Id)) || form.ShowDialog(this) != DialogResult.OK)
+            return;
+
+        var (iadeEdilen, kalanBorc) = _formAcici.Getir((IKiralamaServisi s) =>
+        {
+            var kiralama = s.IdIleGetir(satir.Id);
+            return (kiralama.IadeEdilenDepozito, kiralama.KalanBorc);
+        });
+        var sonuc = $"İade alındı.\n\nMüşteriye verilecek depozito: {iadeEdilen:c2}\nKalan borç: {kalanBorc:c2}";
+        if (kalanBorc > 0 && IslemGorunur(KayitIslemi.OdemeAl))
+        {
+            if (EkranYardimcisi.Onayla($"{sonuc}\n\nŞimdi ödeme almak ister misiniz?"))
+                OdemeFormuAc(satir.Id);
+        }
+        else
+        {
+            XtraMessageBox.Show(this, sonuc, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        Yenile();
+    }
+
+    private void OdemeAl()
+    {
+        if (Secili is { } satir && OdemeFormuAc(satir.Id))
             Yenile();
+    }
+
+    private bool OdemeFormuAc(int kiralamaId)
+    {
+        using var form = _formAcici.Olustur<OdemeFormu>();
+        return EkranYardimcisi.Dene(() => form.Yukle(kiralamaId)) && form.ShowDialog(this) == DialogResult.OK;
     }
 
     private void IptalEt()

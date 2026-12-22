@@ -152,6 +152,7 @@ internal static class Program
         servisler.AddTransient<KiralamaEkrani>();
         servisler.AddTransient<KiralamaFormu>();
         servisler.AddTransient<IadeFormu>();
+        servisler.AddTransient<OdemeFormu>();
         servisler.AddTransient<PersonelEkrani>();
         servisler.AddTransient<PersonelFormu>();
         servisler.AddTransient<SifreFormu>();

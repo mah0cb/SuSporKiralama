@@ -59,8 +59,11 @@ public class Kiralama : BaseEntity
 
     public DepozitoDurumu DepozitoDurumu { get; private set; } = DepozitoDurumu.Alinmadi;
 
-    // Hasar bedelinin depozitodan kesilen kısmı; müşteriye DepozitoTutari - bu tutar iade edilir.
+    // Hasar bedelinin depozitodan kesilen kısmı; iadede hesaplanır.
     public decimal DepozitoMahsupTutari { get; private set; }
+
+    /// <summary>İadede müşteriye geri verilen depozito.</summary>
+    public decimal IadeEdilenDepozito => DepozitoTutari - DepozitoMahsupTutari;
 
     public ICollection<KiralamaDetay> Detaylar { get; set; } = new List<KiralamaDetay>();
     public ICollection<Odeme> Odemeler { get; set; } = new List<Odeme>();
