@@ -39,6 +39,16 @@ public static class Metinler
         _ => deger.ToString() // ör. beden: S, M, L, XL
     };
 
+    /// <summary>Süre dakikaya kadar okunur biçimde, ör. "1 gün 2 sa 15 dk"; sıfırsa "0 dk".</summary>
+    public static string Sure(TimeSpan sure)
+    {
+        var metin = "";
+        if (sure.Days > 0) metin += $"{sure.Days} gün ";
+        if (sure.Hours > 0) metin += $"{sure.Hours} sa ";
+        if (sure.Minutes > 0) metin += $"{sure.Minutes} dk";
+        return metin.Length > 0 ? metin.TrimEnd() : "0 dk";
+    }
+
     public static string TurAdi(Ekipman ekipman) => ekipman switch
     {
         SupBoard => "SUP Board",

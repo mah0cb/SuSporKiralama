@@ -8,6 +8,7 @@ using SuSporKiralama.Business.Guvenlik;
 using SuSporKiralama.Business.Servisler;
 using SuSporKiralama.Entities;
 using SuSporKiralama.UI.Altyapi;
+using SuSporKiralama.UI.Formlar;
 
 namespace SuSporKiralama.UI.Ekranlar;
 
@@ -48,7 +49,8 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
 
     public bool IslemGorunur(KayitIslemi islem) => islem switch
     {
-        KayitIslemi.TeslimEt or KayitIslemi.IptalEt => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
+        KayitIslemi.YeniKiralama or KayitIslemi.Rezervasyon or KayitIslemi.TeslimEt or KayitIslemi.IptalEt
+            => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
         KayitIslemi.Yenile or KayitIslemi.ExcelAktar => true,
         _ => false
     };
@@ -64,6 +66,8 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     {
         switch (islem)
         {
+            case KayitIslemi.YeniKiralama: KiralamaFormuAc(KiralamaModu.YeniKiralama); break;
+            case KayitIslemi.Rezervasyon: KiralamaFormuAc(KiralamaModu.Rezervasyon); break;
             case KayitIslemi.TeslimEt: TeslimEt(); break;
             case KayitIslemi.IptalEt: IptalEt(); break;
             case KayitIslemi.Yenile: Yenile(); break;
@@ -172,6 +176,15 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             Calistir(islem);
             return;
         }
+    }
+
+    private void KiralamaFormuAc(KiralamaModu mod)
+    {
+        using var form = _formAcici.Olustur<KiralamaFormu>();
+        form.Yukle(mod);
+        // Yeni kayıt hangi filtrede görünecekse o açılır ve kayıt seçili gelir.
+        if (form.ShowDialog(this) == DialogResult.OK)
+            Goster(mod == KiralamaModu.Rezervasyon ? KiralamaFiltresi.Rezerve : KiralamaFiltresi.Aktif, form.KayitId);
     }
 
     private void TeslimEt()

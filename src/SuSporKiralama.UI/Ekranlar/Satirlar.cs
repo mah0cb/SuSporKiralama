@@ -62,3 +62,27 @@ public sealed record OdemeSatiri(DateTime Tarih, decimal Tutar, string Tip, stri
 {
     public static OdemeSatiri Olustur(Odeme o) => new(o.OdemeTarihi, o.Tutar, Metinler.Ad(o.OdemeTipi), o.Aciklama);
 }
+
+/// <summary>Kiralama formundaki seçilebilir ekipman; Secili'yi grid'in işaret kutusu değiştirir.</summary>
+public sealed class MusaitEkipmanSatiri
+{
+    public required int Id { get; init; }
+    public required string Kod { get; init; }
+    public required string Tur { get; init; }
+    public required string MarkaModel { get; init; }
+    public required string Ozellikler { get; init; }
+    public required decimal BirimUcret { get; init; }
+    public required decimal Depozito { get; init; }
+    public bool Secili { get; set; }
+
+    public static MusaitEkipmanSatiri Olustur(Ekipman e) => new()
+    {
+        Id = e.Id,
+        Kod = e.Kod,
+        Tur = Metinler.TurAdi(e),
+        MarkaModel = $"{e.Marka} {e.Model}",
+        Ozellikler = Metinler.Ozellikler(e),
+        BirimUcret = e.BirimUcret,
+        Depozito = e.DepozitoTutari
+    };
+}
