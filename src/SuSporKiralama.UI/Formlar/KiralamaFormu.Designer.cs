@@ -484,6 +484,7 @@ namespace SuSporKiralama.UI.Formlar
             lciEkipmanlar.Size = new System.Drawing.Size(630, 504);
             lciEkipmanlar.Text = "Seçilen aralıkta müsait ekipmanlar";
             lciEkipmanlar.TextSize = new System.Drawing.Size(95, 13);
+            lciEkipmanlar.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.AutoSize;
             lciEkipmanlar.TextLocation = DevExpress.Utils.Locations.Top;
             //
             // grpOzet
