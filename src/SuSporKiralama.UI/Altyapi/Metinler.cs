@@ -24,6 +24,18 @@ public static class Metinler
         Rol.Personel => "Personel",
         SupBoardTipi.Sisme => "Şişme",
         SupBoardTipi.Sert => "Sert",
+        KiralamaDurumu.Rezerve => "Rezerve",
+        KiralamaDurumu.Aktif => "Aktif",
+        KiralamaDurumu.Tamamlandi => "Tamamlandı",
+        KiralamaDurumu.IptalEdildi => "İptal Edildi",
+        DepozitoDurumu.Alinmadi => "Alınmadı",
+        DepozitoDurumu.Alindi => "Alındı",
+        DepozitoDurumu.IadeEdildi => "İade Edildi",
+        DepozitoDurumu.KismenIadeEdildi => "Kısmen İade Edildi",
+        DepozitoDurumu.MahsupEdildi => "Mahsup Edildi",
+        OdemeTipi.Nakit => "Nakit",
+        OdemeTipi.KrediKarti => "Kredi Kartı",
+        OdemeTipi.Havale => "Havale",
         _ => deger.ToString() // ör. beden: S, M, L, XL
     };
 

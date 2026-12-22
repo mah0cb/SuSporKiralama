@@ -21,6 +21,7 @@ public partial class AnaForm : RibbonForm
     private readonly IGirisServisi _girisServisi;
     private readonly FormAcici _formAcici;
     private readonly TimeProvider _zaman;
+    private IKayitEkrani? _dinlenenEkran; // butonları şu an gösterilen ekran
 
     /// <summary>Kullanıcı "Çıkış Yap" ile kapattıysa true; Program giriş formuna döner.</summary>
     public bool CikisYapildi { get; private set; }
@@ -95,7 +96,13 @@ public partial class AnaForm : RibbonForm
             (btnFiyatGuncelle, KayitIslemi.FiyatGuncelle, "svgimages/dashboards/currency.svg"),
             (btnDurumDegistir, KayitIslemi.DurumDegistir, "svgimages/xaf/action_change_state.svg"),
             (btnSifreDegistir, KayitIslemi.SifreDegistir, "svgimages/xaf/action_security_changepassword.svg"),
-            (btnAktiflikDegistir, KayitIslemi.AktiflikDegistir, "svgimages/xaf/state_itemvisibility_show.svg")
+            (btnAktiflikDegistir, KayitIslemi.AktiflikDegistir, "svgimages/xaf/state_itemvisibility_show.svg"),
+            (btnKiralamaYeni, KayitIslemi.YeniKiralama, "svgimages/actions/new.svg"),
+            (btnKiralamaRezervasyon, KayitIslemi.Rezervasyon, "svgimages/scheduling/newappointment.svg"),
+            (btnKiralamaTeslim, KayitIslemi.TeslimEt, "svgimages/xaf/state_task_inprogress.svg"),
+            (btnKiralamaIade, KayitIslemi.IadeAl, "svgimages/xaf/state_task_completed.svg"),
+            (btnKiralamaOdeme, KayitIslemi.OdemeAl, "svgimages/dashboards/currency.svg"),
+            (btnKiralamaIptal, KayitIslemi.IptalEt, "svgimages/xaf/action_cancel.svg")
         ];
 
         foreach (var (buton, islem, ikon) in butonlar)
@@ -114,11 +121,16 @@ public partial class AnaForm : RibbonForm
     private void KayitSayfasiniGuncelle()
     {
         var ekran = AktifKayitEkrani;
+        if (_dinlenenEkran is not null)
+            _dinlenenEkran.IslemlerDegisti -= KayitEkrani_IslemlerDegisti;
+        _dinlenenEkran = ekran;
+
         rpcKayitIslemleri.Visible = ekran is not null;
         if (ekran is null)
             return;
+        ekran.IslemlerDegisti += KayitEkrani_IslemlerDegisti;
 
-        foreach (var grup in new[] { rpgKayit, rpgEkranIslemleri })
+        foreach (var grup in new[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri })
         {
             var gorunurButonVar = false;
             foreach (BarItemLink link in grup.ItemLinks)
@@ -129,7 +141,20 @@ public partial class AnaForm : RibbonForm
             }
             grup.Visible = gorunurButonVar; // ör. Müşteri ekranında "İşlemler" grubu boştur
         }
+        EtkinligiGuncelle();
         ribbonControl.SelectedPage = rpKayitIslemleri;
+    }
+
+    private void KayitEkrani_IslemlerDegisti(object? sender, EventArgs e) => EtkinligiGuncelle();
+
+    // Butonlar ekranlar arasında ortak olduğu için her ekran değişiminde de yeniden hesaplanır.
+    private void EtkinligiGuncelle()
+    {
+        if (_dinlenenEkran is not { } ekran)
+            return;
+        foreach (var grup in new[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri })
+            foreach (BarItemLink link in grup.ItemLinks)
+                link.Item.Enabled = ekran.IslemEtkin((KayitIslemi)link.Item.Tag);
     }
 
     private void KayitIslemi_ItemClick(object sender, ItemClickEventArgs e) =>
@@ -168,6 +193,17 @@ public partial class AnaForm : RibbonForm
     private void YerTutucu_ItemClick(object sender, ItemClickEventArgs e) =>
         XtraMessageBox.Show($"{e.Item.Caption}: Bu ekran sonraki aşamada eklenecek.", "Bilgi",
             MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+    /// <summary>Kiralamalar ekranını verilen filtreyle açar; açıksa öne getirip filtresini değiştirir.</summary>
+    private KiralamaEkrani KiralamalariAc(KiralamaFiltresi filtre)
+    {
+        var ekran = (KiralamaEkrani)EkraniAc<KiralamaEkrani>().Control;
+        ekran.Goster(filtre);
+        return ekran;
+    }
+
+    private void btnAktifKiralamalar_ItemClick(object sender, ItemClickEventArgs e) =>
+        KiralamalariAc(KiralamaFiltresi.Aktif);
 
     private void btnEkipmanlar_ItemClick(object sender, ItemClickEventArgs e) => EkraniAc<EkipmanEkrani>();
 

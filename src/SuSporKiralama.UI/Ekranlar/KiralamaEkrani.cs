@@ -1,0 +1,200 @@
+using DevExpress.LookAndFeel;
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
+using SuSporKiralama.Business.Guvenlik;
+using SuSporKiralama.Business.Servisler;
+using SuSporKiralama.Entities;
+using SuSporKiralama.UI.Altyapi;
+
+namespace SuSporKiralama.UI.Ekranlar;
+
+/// <summary>Listenin hızlı filtresi; sıra, rgFiltre'deki seçeneklerin sırasıyla aynıdır.</summary>
+public enum KiralamaFiltresi { Aktif, Gecikmis, BugunkuRezervasyonlar, Rezerve, Tamamlanan, Tumu }
+
+/// <summary>
+/// Kiralama listesi. Filtreler Business sorgularını çağırır; alt panelde seçili kiralamanın ekipmanları,
+/// hasarları ve ödemeleri görünür. İşlemler seçili kiralamanın durumuna göre etkinleşir (IslemEtkin);
+/// kuralların kendisi yine Business'ta denetlenir.
+/// </summary>
+public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
+{
+    private readonly FormAcici _formAcici;
+    private readonly IYetkiServisi _yetki;
+    private readonly TimeProvider _zaman;
+
+    public event EventHandler? IslemlerDegisti;
+
+    public KiralamaEkrani(FormAcici formAcici, IYetkiServisi yetki, TimeProvider zaman)
+    {
+        _formAcici = formAcici;
+        _yetki = yetki;
+        _zaman = zaman;
+        InitializeComponent();
+        Text = "Kiralamalar";
+
+        EkranYardimcisi.ListeHazirla(gridView, DurumaGoreIslem);
+        EkranYardimcisi.ListeHazirla(viewEkipmanlar, () => { });
+        EkranYardimcisi.ListeHazirla(viewHasarlar, () => { });
+        EkranYardimcisi.ListeHazirla(viewOdemeler, () => { });
+        RenkleriEkle();
+
+        var bugun = _zaman.GetLocalNow().Date;
+        dtBaslangic.DateTime = bugun.AddDays(-30);
+        dtBitis.DateTime = bugun;
+    }
+
+    public bool IslemGorunur(KayitIslemi islem) => islem switch
+    {
+        KayitIslemi.TeslimEt or KayitIslemi.IptalEt => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
+        KayitIslemi.Yenile or KayitIslemi.ExcelAktar => true,
+        _ => false
+    };
+
+    /// <summary>Seçili kiralamanın durumuna uymayan işlemin butonu pasif görünür.</summary>
+    public bool IslemEtkin(KayitIslemi islem) => islem switch
+    {
+        KayitIslemi.TeslimEt or KayitIslemi.IptalEt => Secili?.DurumDegeri == KiralamaDurumu.Rezerve,
+        _ => true
+    };
+
+    public void Calistir(KayitIslemi islem)
+    {
+        switch (islem)
+        {
+            case KayitIslemi.TeslimEt: TeslimEt(); break;
+            case KayitIslemi.IptalEt: IptalEt(); break;
+            case KayitIslemi.Yenile: Yenile(); break;
+            case KayitIslemi.ExcelAktar: EkranYardimcisi.ExcelAktar(gridControl, "Kiralamalar"); break;
+        }
+    }
+
+    /// <summary>Verilen filtreyi seçer ve listeyi yeniler; seciliId verilirse o kiralama seçili gelir.</summary>
+    public void Goster(KiralamaFiltresi filtre, int? seciliId = null)
+    {
+        if (rgFiltre.SelectedIndex == (int)filtre)
+        {
+            Yenile(seciliId);
+            return;
+        }
+        rgFiltre.SelectedIndex = (int)filtre; // değişince liste yenilenir
+        if (seciliId is not null)
+            Yenile(seciliId);
+    }
+
+    private void KiralamaEkrani_Load(object sender, EventArgs e) => Yenile();
+
+    // --- Liste ---
+
+    private KiralamaFiltresi Filtre => (KiralamaFiltresi)rgFiltre.SelectedIndex;
+
+    private KiralamaSatiri? Secili => gridView.GetFocusedRow() as KiralamaSatiri;
+
+    private void Yenile(int? seciliId = null) => EkranYardimcisi.Dene(() =>
+    {
+        var simdi = _zaman.GetLocalNow().DateTime;
+        var satirlar = _formAcici.Getir((IKiralamaServisi s) =>
+            FiltreyeGoreGetir(s).ConvertAll(k => KiralamaSatiri.Olustur(k, simdi)));
+        EkranYardimcisi.Yukle(gridView, satirlar, seciliId);
+        SeciliDegisti();
+    });
+
+    private List<Kiralama> FiltreyeGoreGetir(IKiralamaServisi servis) => Filtre switch
+    {
+        KiralamaFiltresi.Aktif => servis.AktifKiralamalar(),
+        KiralamaFiltresi.Gecikmis => servis.GecikmisKiralamalar(),
+        KiralamaFiltresi.BugunkuRezervasyonlar => servis.BugunkuRezervasyonlar(),
+        KiralamaFiltresi.Rezerve => servis.RezerveKiralamalar(),
+        KiralamaFiltresi.Tamamlanan => servis.TamamlananKiralamalar(
+            DateOnly.FromDateTime(dtBaslangic.DateTime), DateOnly.FromDateTime(dtBitis.DateTime)),
+        _ => servis.TumKiralamalar()
+    };
+
+    private void rgFiltre_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        // Tarih aralığı yalnızca "Tamamlanan" filtresinde kullanılır.
+        dtBaslangic.Visible = lblTire.Visible = dtBitis.Visible = Filtre == KiralamaFiltresi.Tamamlanan;
+        Yenile();
+    }
+
+    private void Tarih_EditValueChanged(object sender, EventArgs e)
+    {
+        if (dtBitis.Visible) // kurucudaki ilk değer atamasında liste yüklenmez
+            Yenile();
+    }
+
+    private void gridView_FocusedRowObjectChanged(object sender, FocusedRowObjectChangedEventArgs e) => SeciliDegisti();
+
+    /// <summary>Alt paneli seçili kiralamayla doldurur ve ana forma butonları güncellemesini bildirir.</summary>
+    private void SeciliDegisti()
+    {
+        var satir = Secili;
+        gridEkipmanlar.DataSource = satir?.Detaylar;
+        gridHasarlar.DataSource = satir?.Hasarlar;
+        gridOdemeler.DataSource = satir?.Odemeler;
+        tpHasarlar.Text = satir?.Hasarlar.Count > 0 ? $"Hasar Kayıtları ({satir.Hasarlar.Count})" : "Hasar Kayıtları";
+        tpOdemeler.Text = satir?.Odemeler.Count > 0 ? $"Ödemeler ({satir.Odemeler.Count})" : "Ödemeler";
+        IslemlerDegisti?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Durum ve kalan borç hücrelerinin renkleri; seçili temanın paletinden gelir (bkz. EkipmanEkrani).</summary>
+    private void RenkleriEkle()
+    {
+        RenkKurali(colDurum, FormatCondition.Equal, Metinler.Ad(KiralamaDurumu.Rezerve), DXSkinColors.FillColors.Primary);
+        RenkKurali(colDurum, FormatCondition.Equal, Metinler.Ad(KiralamaDurumu.Aktif), DXSkinColors.FillColors.Success);
+        RenkKurali(colDurum, FormatCondition.Equal, KiralamaSatiri.Gecikmis, DXSkinColors.FillColors.Danger);
+        RenkKurali(colKalanBorc, FormatCondition.Greater, 0m, DXSkinColors.FillColors.Warning);
+    }
+
+    private void RenkKurali(GridColumn sutun, FormatCondition kosul, object deger, Color renk)
+    {
+        var kural = new FormatConditionRuleValue { Condition = kosul, Value1 = deger };
+        kural.Appearance.BackColor = renk;
+        kural.Appearance.ForeColor = Color.White;
+        kural.Appearance.Options.UseBackColor = true;
+        kural.Appearance.Options.UseForeColor = true;
+        kural.Appearance.Options.HighPriority = true; // seçili satırın rengi uyarıyı örtmesin
+        gridView.FormatRules.Add(new GridFormatRule(kural) { Column = sutun });
+    }
+
+    // --- İşlemler ---
+
+    // Çift tıklama: kiralamanın durumuna göre sıradaki işlem.
+    private void DurumaGoreIslem()
+    {
+        KayitIslemi[] siradakiler = [KayitIslemi.TeslimEt];
+        foreach (var islem in siradakiler)
+        {
+            if (!IslemGorunur(islem) || !IslemEtkin(islem))
+                continue;
+            Calistir(islem);
+            return;
+        }
+    }
+
+    private void TeslimEt()
+    {
+        if (Secili is not { } satir)
+            return;
+
+        // Depozito, teslim anında alınacak güncel tutardır; aynı hesabı TeslimEt de kullanır.
+        var depozito = _formAcici.Getir((IKiralamaServisi s) => s.IdIleGetir(satir.Id).AlinacakDepozito);
+        if (EkranYardimcisi.Onayla($"{Ozet(satir)}\nAlınacak depozito: {depozito:c2}\n\nEkipmanlar müşteriye teslim edilsin mi?")
+            && EkranYardimcisi.Dene(() => _formAcici.Calistir((IKiralamaServisi s) => s.TeslimEt(satir.Id))))
+            Yenile();
+    }
+
+    private void IptalEt()
+    {
+        if (Secili is { } satir
+            && EkranYardimcisi.Onayla($"{Ozet(satir)}\n\nBu rezervasyon iptal edilsin mi?")
+            && EkranYardimcisi.Dene(() => _formAcici.Calistir((IKiralamaServisi s) => s.IptalEt(satir.Id))))
+            Yenile();
+    }
+
+    private static string Ozet(KiralamaSatiri satir) =>
+        $"Müşteri: {satir.Musteri}\nEkipmanlar: {satir.Ekipmanlar}\n" +
+        $"Planlanan aralık: {satir.Baslangic:g} – {satir.PlanlananBitis:g}";
+}

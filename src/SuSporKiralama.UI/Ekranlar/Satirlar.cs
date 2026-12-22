@@ -27,3 +27,38 @@ public sealed record PersonelSatiri(int Id, string AdSoyad, string KullaniciAdi,
 {
     public static PersonelSatiri Olustur(Personel p) => new(p.Id, p.AdSoyad, p.KullaniciAdi, Metinler.Ad(p.Rol), p.AktifMi);
 }
+
+// Detaylar, Hasarlar ve Odemeler seçili kiralamanın alt panelinde gösterilir.
+public sealed record KiralamaSatiri(int Id, string Musteri, DateTime Baslangic, DateTime PlanlananBitis,
+    DateTime? GercekBitis, string Durum, string Ekipmanlar, decimal? ToplamUcret, decimal Odenen, decimal KalanBorc,
+    decimal Depozito, string DepozitoDurumu, KiralamaDurumu DurumDegeri, List<KiralamaEkipmanSatiri> Detaylar,
+    List<HasarSatiri> Hasarlar, List<OdemeSatiri> Odemeler)
+{
+    /// <summary>Planlanan bitişi geçmiş aktif kiralamanın Durum sütunundaki adı (ayrı bir durum değildir).</summary>
+    public const string Gecikmis = "Gecikmiş";
+
+    public static KiralamaSatiri Olustur(Kiralama k, DateTime simdi) => new(k.Id, k.Musteri.AdSoyad, k.BaslangicZamani,
+        k.PlanlananBitisZamani, k.GercekBitisZamani,
+        k.Durum == KiralamaDurumu.Aktif && k.GecikmeSuresi(simdi) > TimeSpan.Zero ? Gecikmis : Metinler.Ad(k.Durum),
+        string.Join(", ", k.Detaylar.Select(d => d.Ekipman.Kod)), k.ToplamUcret, k.OdenenTutar, k.KalanBorc,
+        k.DepozitoTutari, Metinler.Ad(k.DepozitoDurumu), k.Durum,
+        k.Detaylar.Select(KiralamaEkipmanSatiri.Olustur).ToList(),
+        k.Detaylar.SelectMany(d => d.HasarKayitlari, HasarSatiri.Olustur).ToList(),
+        k.Odemeler.OrderBy(o => o.OdemeTarihi).Select(OdemeSatiri.Olustur).ToList());
+}
+
+public sealed record KiralamaEkipmanSatiri(string Kod, string Tur, string MarkaModel, decimal BirimUcret, decimal? Ucret)
+{
+    public static KiralamaEkipmanSatiri Olustur(KiralamaDetay d) => new(d.Ekipman.Kod, Metinler.TurAdi(d.Ekipman),
+        $"{d.Ekipman.Marka} {d.Ekipman.Model}", d.UygulananBirimUcret, d.HesaplananUcret);
+}
+
+public sealed record HasarSatiri(string Kod, string Aciklama, decimal Bedel, DateTime Tarih)
+{
+    public static HasarSatiri Olustur(KiralamaDetay d, HasarKaydi h) => new(d.Ekipman.Kod, h.Aciklama, h.HasarBedeli, h.KayitTarihi);
+}
+
+public sealed record OdemeSatiri(DateTime Tarih, decimal Tutar, string Tip, string? Aciklama)
+{
+    public static OdemeSatiri Olustur(Odeme o) => new(o.OdemeTarihi, o.Tutar, Metinler.Ad(o.OdemeTipi), o.Aciklama);
+}

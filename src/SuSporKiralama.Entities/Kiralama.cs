@@ -73,8 +73,11 @@ public class Kiralama : BaseEntity
     /// </summary>
     public decimal AlinacakDepozito => Detaylar.Sum(d => d.Ekipman.DepozitoTutari);
 
+    /// <summary>Şimdiye kadar alınan ödemelerin toplamı (Odemeler yüklü olmalıdır).</summary>
+    public decimal OdenenTutar => Odemeler.Sum(o => o.Tutar);
+
     /// <summary>Müşterinin ödemesi gereken kalan tutar (Odemeler ve Detaylar yüklü olmalıdır).</summary>
-    public decimal KalanBorc => (ToplamUcret ?? 0) - DepozitoMahsupTutari - Odemeler.Sum(o => o.Tutar);
+    public decimal KalanBorc => (ToplamUcret ?? 0) - DepozitoMahsupTutari - OdenenTutar;
 
     // --- Durum geçişleri ---
 
