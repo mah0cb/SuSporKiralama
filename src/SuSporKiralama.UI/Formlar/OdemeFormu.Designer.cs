@@ -138,6 +138,7 @@ namespace SuSporKiralama.UI.Formlar
             spnTutar.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             spnTutar.Properties.Increment = new decimal(new int[] { 50, 0, 0, 0 });
             spnTutar.Properties.MaxValue = new decimal(new int[] { 1000000, 0, 0, 0 });
+            spnTutar.Properties.MaskSettings.MaskExpression = "n2";
             spnTutar.StyleController = layoutControl;
             spnTutar.TabIndex = 0;
             //

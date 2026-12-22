@@ -241,6 +241,7 @@ namespace SuSporKiralama.UI.Formlar
             repoBedel.EditValueChangedDelay = 500;
             repoBedel.EditValueChangedFiringMode = DevExpress.XtraEditors.Controls.EditValueChangedFiringMode.Buffered;
             repoBedel.Increment = new decimal(new int[] { 50, 0, 0, 0 });
+            repoBedel.MaskSettings.MaskExpression = "n2";
             repoBedel.MaxValue = new decimal(new int[] { 1000000, 0, 0, 0 });
             repoBedel.Name = "repoBedel";
             repoBedel.EditValueChanged += HucreEditoru_EditValueChanged;
