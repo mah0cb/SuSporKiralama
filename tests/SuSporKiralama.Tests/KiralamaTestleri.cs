@@ -178,4 +178,16 @@ public class KiralamaTestleri
         Assert.Equal(150m + Math.Max(0, hasarBedeli - 1500m), kiralama.KalanBorc);
         Assert.Equal(hasarBedeli > 0 ? EkipmanDurumu.Bakimda : EkipmanDurumu.Musait, sup.Durum);
     }
+
+    [Fact]
+    public void AlinacakDepozito_TeslimdeAlinanTutarlaAyni()
+    {
+        var kiralama = YeniKiralama(Sup(1500m), new CanYelegi("YLK-001", "Decathlon", "Itiwit", 50m, 200m, Beden.M));
+        var alinacak = kiralama.AlinacakDepozito;
+
+        kiralama.TeslimEt(Baslangic);
+
+        Assert.Equal(1700m, alinacak);
+        Assert.Equal(alinacak, kiralama.DepozitoTutari);
+    }
 }

@@ -32,6 +32,8 @@ public class SupBoard : Ekipman
 
     public SupBoardTipi Tip { get; set; }
 
+    public override int TasidigiKisiSayisi => 1;
+
     /// <summary>Saatlik ücret: süre tam saate yukarı yuvarlanır, en az 1 saat ücretlenir.</summary>
     public override decimal UcretHesapla(TimeSpan sure, decimal birimUcret)
     {

@@ -21,6 +21,8 @@ public class Kano : Ekipman
         set => _kisiKapasitesi = Dogrula.PozitifOlmali(value, nameof(KisiKapasitesi));
     }
 
+    public override int TasidigiKisiSayisi => KisiKapasitesi;
+
     /// <summary>4 saatlik blok ücreti: süre 4 saatlik bloklara yukarı yuvarlanır (en az 1 blok).</summary>
     public override decimal UcretHesapla(TimeSpan sure, decimal birimUcret)
     {

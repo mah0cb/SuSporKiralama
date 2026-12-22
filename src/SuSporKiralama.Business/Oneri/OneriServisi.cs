@@ -157,12 +157,7 @@ public class OneriServisi(
     // SUP board bir kişi, kano kapasitesi kadar kişi taşır. Eksik tekne otomatik eklenmez, yalnızca bildirilir.
     private static bool TasimaKapasitesiYeterli(List<Ekipman> secilen, int kisi, List<string> duzeltmeler)
     {
-        var kapasite = secilen.Sum(e => e switch
-        {
-            SupBoard => 1,
-            Kano k => k.KisiKapasitesi,
-            _ => 0
-        });
+        var kapasite = secilen.Sum(e => e.TasidigiKisiSayisi);
         if (kapasite >= kisi)
             return true;
 

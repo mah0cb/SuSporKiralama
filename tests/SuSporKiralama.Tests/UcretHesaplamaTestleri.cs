@@ -72,4 +72,12 @@ public class UcretHesaplamaTestleri
         var hata = Assert.Throws<ArgumentException>(() => sup.UcretHesapla(TimeSpan.FromMinutes(-1)));
         Assert.Equal("Kiralama süresi negatif olamaz.", hata.Message);
     }
+
+    [Fact]
+    public void TasidigiKisiSayisi_TureGore()
+    {
+        Assert.Equal(1, new SupBoard("SUP-001", "Aqua Marina", "Beast", 150m, 1500m, 320, 120, SupBoardTipi.Sisme).TasidigiKisiSayisi);
+        Assert.Equal(3, new Kano("KANO-001", "Old Town", "Guide", 900m, 4500m, 3).TasidigiKisiSayisi);
+        Assert.Equal(0, new CanYelegi("YLK-001", "Decathlon", "Itiwit", 50m, 200m, Beden.M).TasidigiKisiSayisi);
+    }
 }

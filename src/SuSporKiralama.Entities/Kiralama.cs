@@ -67,6 +67,12 @@ public class Kiralama : BaseEntity
 
     public decimal HasarBedeliToplami => Detaylar.SelectMany(d => d.HasarKayitlari).Sum(h => h.HasarBedeli);
 
+    /// <summary>
+    /// Şimdi teslim edilse alınacak depozito: ekipmanların güncel depozitolarının toplamı
+    /// (Detaylar ve Ekipman yüklü olmalıdır). Teslimden sonra alınan tutar DepozitoTutari'dır.
+    /// </summary>
+    public decimal AlinacakDepozito => Detaylar.Sum(d => d.Ekipman.DepozitoTutari);
+
     /// <summary>Müşterinin ödemesi gereken kalan tutar (Odemeler ve Detaylar yüklü olmalıdır).</summary>
     public decimal KalanBorc => (ToplamUcret ?? 0) - DepozitoMahsupTutari - Odemeler.Sum(o => o.Tutar);
 
@@ -82,7 +88,7 @@ public class Kiralama : BaseEntity
             throw new InvalidOperationException("Planlanan bitiş zamanı geçmiş bir rezervasyon teslim edilemez.");
 
         BaslangicZamani = an;
-        DepozitoTutari = Detaylar.Sum(d => d.Ekipman.DepozitoTutari);
+        DepozitoTutari = AlinacakDepozito;
         DepozitoDurumu = DepozitoDurumu.Alindi;
         foreach (var detay in Detaylar)
             detay.Ekipman.Durum = EkipmanDurumu.Kirada;

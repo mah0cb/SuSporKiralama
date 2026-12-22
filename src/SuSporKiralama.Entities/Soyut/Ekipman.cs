@@ -63,6 +63,12 @@ public abstract class Ekipman : BaseEntity
 
     public ICollection<KiralamaDetay> KiralamaDetaylari { get; set; } = new List<KiralamaDetay>();
 
+    /// <summary>
+    /// Suda kaç kişi taşıdığı: can yeleği ihtiyacı ve kapasite kontrolü için. Tekne olmayan ekipman 0'dır,
+    /// tekneler override eder. Yalnızca get olduğu için veritabanına eşlenmez.
+    /// </summary>
+    public virtual int TasidigiKisiSayisi => 0;
+
     /// <summary>Güncel BirimUcret ile ücret hesaplar (kısayol).</summary>
     public decimal UcretHesapla(TimeSpan sure) => UcretHesapla(sure, BirimUcret);
 
