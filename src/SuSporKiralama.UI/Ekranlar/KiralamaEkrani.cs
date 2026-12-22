@@ -49,8 +49,8 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
 
     public bool IslemGorunur(KayitIslemi islem) => islem switch
     {
-        KayitIslemi.YeniKiralama or KayitIslemi.Rezervasyon or KayitIslemi.TeslimEt or KayitIslemi.IptalEt
-            => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
+        KayitIslemi.YeniKiralama or KayitIslemi.Rezervasyon or KayitIslemi.TeslimEt or KayitIslemi.IadeAl
+            or KayitIslemi.IptalEt => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
         KayitIslemi.Yenile or KayitIslemi.ExcelAktar => true,
         _ => false
     };
@@ -59,6 +59,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     public bool IslemEtkin(KayitIslemi islem) => islem switch
     {
         KayitIslemi.TeslimEt or KayitIslemi.IptalEt => Secili?.DurumDegeri == KiralamaDurumu.Rezerve,
+        KayitIslemi.IadeAl => Secili?.DurumDegeri == KiralamaDurumu.Aktif,
         _ => true
     };
 
@@ -69,6 +70,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             case KayitIslemi.YeniKiralama: KiralamaFormuAc(KiralamaModu.YeniKiralama); break;
             case KayitIslemi.Rezervasyon: KiralamaFormuAc(KiralamaModu.Rezervasyon); break;
             case KayitIslemi.TeslimEt: TeslimEt(); break;
+            case KayitIslemi.IadeAl: IadeAl(); break;
             case KayitIslemi.IptalEt: IptalEt(); break;
             case KayitIslemi.Yenile: Yenile(); break;
             case KayitIslemi.ExcelAktar: EkranYardimcisi.ExcelAktar(gridControl, "Kiralamalar"); break;
@@ -168,7 +170,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     // Çift tıklama: kiralamanın durumuna göre sıradaki işlem.
     private void DurumaGoreIslem()
     {
-        KayitIslemi[] siradakiler = [KayitIslemi.TeslimEt];
+        KayitIslemi[] siradakiler = [KayitIslemi.TeslimEt, KayitIslemi.IadeAl];
         foreach (var islem in siradakiler)
         {
             if (!IslemGorunur(islem) || !IslemEtkin(islem))
@@ -196,6 +198,16 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         var depozito = _formAcici.Getir((IKiralamaServisi s) => s.IdIleGetir(satir.Id).AlinacakDepozito);
         if (EkranYardimcisi.Onayla($"{Ozet(satir)}\nAlınacak depozito: {depozito:c2}\n\nEkipmanlar müşteriye teslim edilsin mi?")
             && EkranYardimcisi.Dene(() => _formAcici.Calistir((IKiralamaServisi s) => s.TeslimEt(satir.Id))))
+            Yenile();
+    }
+
+    private void IadeAl()
+    {
+        if (Secili is not { } satir)
+            return;
+
+        using var form = _formAcici.Olustur<IadeFormu>();
+        if (EkranYardimcisi.Dene(() => form.Yukle(satir.Id)) && form.ShowDialog(this) == DialogResult.OK)
             Yenile();
     }
 

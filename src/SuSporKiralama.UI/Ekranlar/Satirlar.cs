@@ -86,3 +86,39 @@ public sealed class MusaitEkipmanSatiri
         Depozito = e.DepozitoTutari
     };
 }
+
+/// <summary>İade formundaki ekipman satırı: hasar alanlarını kullanıcı girer, ücret ve durum önizlemeden gelir.</summary>
+public sealed class IadeSatiri
+{
+    private bool _hasarli;
+
+    public required int KiralamaDetayId { get; init; }
+    public required string Kod { get; init; }
+    public required string Tur { get; init; }
+
+    public bool Hasarli
+    {
+        get => _hasarli;
+        set
+        {
+            _hasarli = value;
+            if (!value) // işaret kalkınca girilmiş hasar bilgisi de silinir
+            {
+                Aciklama = null;
+                Bedel = null;
+            }
+        }
+    }
+
+    public string? Aciklama { get; set; }
+    public decimal? Bedel { get; set; }
+    public decimal Ucret { get; set; }
+    public string YeniDurum { get; set; } = "";
+
+    public static IadeSatiri Olustur(KiralamaDetay d) => new()
+    {
+        KiralamaDetayId = d.Id,
+        Kod = d.Ekipman.Kod,
+        Tur = Metinler.TurAdi(d.Ekipman)
+    };
+}
