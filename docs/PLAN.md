@@ -14,7 +14,8 @@ Proje dönem boyunca 10 aşamada geliştirilir. Her aşama bitince burada "tamam
 | 6 | DevExpress kurulumu | ✅ Tamamlandı |
 | 7 | CRUD formları | ✅ Tamamlandı |
 | Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
-| 8 | Kiralama/iade ekranları, dashboard | Bekliyor |
+| 8a | Kiralama ekranları (liste, kiralama, teslim, iade, ödeme, iptal) | ✅ Tamamlandı |
+| 8b | Dashboard ve grafikler | Bekliyor |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | Bekliyor |
 | 10 | Son düzenlemeler | Bekliyor |
 
@@ -93,7 +94,18 @@ Ekipman: Durum sütunu temaya uyumlu `DXSkinColors.FillColors` renkleriyle (Müs
 
 **Not (30.11.2026):** `OrnekVeri` artık çalıştığı ana göre veri üretir: son 30 güne yayılmış 17 iade (16 farklı günde ödeme; biri hasarlı: 300 TL depozitodan mahsup, ekipman Bakımda; biri borcu kapanmamış: 500 TL; biri iki ödemeli; biri bugün ödenmiş), biri planlanan bitişi 2 saat geçmiş iki aktif kiralama, bugün (gece 23'ten sonra çalışsa da bugün içinde) ve yarın için birer rezervasyon. 11 müşteri (üç deneyim seviyesi, geçmişi olan biri pasif), bakımda iki ve hizmet dışı bir ekipman; en çok kiralanan SUP-001 (5) ve SUP-002 (4), her ekipman türü kullanıldı. Admin ve personel kullanıcıları aynen kaldı. Kiralamalar kronolojik sırayla `TeslimEt`/`Tamamla` (hasar kaydı + depozito mahsubu) ile kurulur, ödemeler kiralamanın `Odemeler` koleksiyonuna eklenip tek `SaveChanges` ile yazılır; seed idempotent ve tek transaction. Testler `OrnekVeriTestleri`'nde: idempotentlik, telefon biçimi, borç/depozito/ekipman durumu tutarlılığı, aynı ekipmanın kiralamalarının çakışmaması, `DashboardOzeti` ve rapor sıralaması. `scripts/demo-sifirla.ps1`: onay ister (`-Onayla` atlar), veritabanında başka oturum varsa (`sys.dm_exec_sessions`) silmeden durur ve neyin kapatılacağını söyler (EF'in drop komutu açık bağlantıları zorla kestiği için), `dotnet ef database drop/update` çalıştırır, sonunda kayıt sayılarını ve dashboard özetini (`RaporServisi.DashboardOzeti` ile aynı formüller, SQL ile) yazdırır; kökten ve `scripts` klasöründen çalışır. Windows PowerShell 5.1 Türkçe karakterleri doğru okusun diye dosya UTF-8 BOM'lu. Betik iki konumdan ve açık bağlantıyla denendi; uygulamada Ekipman ve Müşteri ekranları yalnızca uygulama penceresi görüntülenerek kontrol edildi. 299 test başarılı.
 
-## 8. Kiralama başlatma ve iade ekranları
+## 8a. Kiralama ekranları — ✅ Tamamlandı
+Kiralama listesi, yeni kiralama/rezervasyon, teslim, iade, ödeme ve iptal; ana formdaki kiralama butonları ve gecikme bildirimi.
+
+**Not (22.12.2026):** UI hiçbir tutar hesaplamaz. `KiralamaOnizle` ve `IadeOnizle` tutarları entity metotlarıyla hesaplar; `IadeAl` ile `IadeOnizle` aynı `IadeyiUygula` metodunu kullanır. Önizleme takipsiz bir kopya üzerinde çalıştığı için hiçbir şey kaydetmez. Diğer eklemeler: `Ekipman.TasidigiKisiSayisi`, `Kiralama.AlinacakDepozito` / `OdenenTutar` / `IadeEdilenDepozito`, `RezerveKiralamalar`, `TamamlananKiralamalar`, `TumKiralamalar`, `AktifMusteriler`. Migration gerekmedi.
+
+**Ekranlar:** Kiralamalar ekranında altı filtre ve seçili kaydın ekipman, hasar ve ödeme sekmeleri var. İşlemler bağlamsal Ribbon'un Kiralama grubunda: yetki yoksa buton gizli, seçili kaydın durumu uymuyorsa pasif. Çift tık durumun doğal işlemini açar (teslim, iade, ödeme). Yeni kiralama ve rezervasyon aynı formdur (`KiralamaFormu`); `KiralamaOnDoldurma` 9. aşamadaki yapay zeka önerisinin giriş noktasıdır. Yetersiz can yeleği yalnızca uyarıdır. İadede hasarlı işaretlenen ekipman için açıklama ve bedel zorunludur; bedel bilerek 0 yazılabilir. Girişten sonra gecikmiş kiralama varsa köşede bildirim çıkar, tıklanınca Gecikmiş filtresi açılır.
+
+**Bilinen durumlar (3. aşamadan):** planlanan bitişi geçmiş rezervasyon teslim edilemez, yalnızca iptal edilir. Müsaitlik kontrolü ile kayıt arasında kilit yoktur: iki bilgisayar aynı ekipmanı aynı anda kaydederse çift rezervasyon oluşabilir (denemede görüldü). Çözümü, kontrol ve kaydı tek bir serializable transaction'a almaktır; bu aşamada yapılmadı.
+
+**Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Kiralama, rezervasyon, teslim, iptal, hasarsız/hasarlı/gecikmiş iade, kısmi ve fazla ödeme, Personel rolü ve bildirim denendi. 315 test başarılı.
+
+## 8b. Dashboard ve grafikler
 ChartControl ile dashboard.
 
 ## 9. Raporlar ve yapay zeka ekranı
