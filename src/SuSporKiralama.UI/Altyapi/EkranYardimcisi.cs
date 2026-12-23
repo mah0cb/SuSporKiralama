@@ -62,30 +62,36 @@ public static class EkranYardimcisi
     /// Grid'in o anki görünümünü (filtre, sıralama ve gruplama dahil) .xlsx olarak kaydeder.
     /// Kaydetme yeri kullanıcıya sorulur.
     /// </summary>
-    public static void ExcelAktar(GridControl grid, string dosyaAdi)
+    public static void ExcelAktar(GridControl grid, string dosyaAdi) =>
+        DosyayaKaydet("Excel'e Aktar", "Excel dosyası (*.xlsx)|*.xlsx", dosyaAdi, dosya => grid.ExportToXlsx(dosya));
+
+    /// <summary>
+    /// Kaydetme yerini sorar ve dosyayı verilen işlemle yazar; sonucu kullanıcıya bildirir.
+    /// Dosya adına bugünün tarihi eklenir, uzantıyı filtre belirler.
+    /// </summary>
+    public static void DosyayaKaydet(string baslik, string filtre, string dosyaAdi, Action<string> kaydet)
     {
         using var dialog = new XtraSaveFileDialog
         {
-            Title = "Excel'e Aktar",
-            Filter = "Excel dosyası (*.xlsx)|*.xlsx",
-            FileName = $"{dosyaAdi}-{DateTime.Now:yyyy-MM-dd}.xlsx"
+            Title = baslik,
+            Filter = filtre,
+            FileName = $"{dosyaAdi}-{DateTime.Now:yyyy-MM-dd}{Path.GetExtension(filtre)}"
         };
         if (dialog.ShowDialog() != DialogResult.OK)
             return;
 
         try
         {
-            grid.ExportToXlsx(dialog.FileName);
+            kaydet(dialog.FileName);
         }
-        catch (IOException)
+        catch (Exception hata) when (hata is IOException or UnauthorizedAccessException)
         {
-            // En sık sebep: aynı dosya Excel'de açık.
-            XtraMessageBox.Show("Dosya kaydedilemedi. Dosya başka bir programda açık olabilir.", "Uyarı",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            // En sık sebep: aynı dosya başka bir programda (ör. Excel, PDF okuyucu) açık.
+            XtraMessageBox.Show("Dosya kaydedilemedi. Dosya başka bir programda açık olabilir veya klasöre yazma izniniz yoktur.",
+                "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
-        XtraMessageBox.Show($"Liste kaydedildi:\n{dialog.FileName}", "Excel'e Aktar",
-            MessageBoxButtons.OK, MessageBoxIcon.Information);
+        XtraMessageBox.Show($"Dosya kaydedildi:\n{dialog.FileName}", baslik, MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     public static bool Onayla(string soru) =>

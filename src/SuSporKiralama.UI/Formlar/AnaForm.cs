@@ -105,7 +105,9 @@ public partial class AnaForm : RibbonForm
             (btnKiralamaTeslim, KayitIslemi.TeslimEt, "svgimages/xaf/state_task_inprogress.svg"),
             (btnKiralamaIade, KayitIslemi.IadeAl, "svgimages/xaf/state_task_completed.svg"),
             (btnKiralamaOdeme, KayitIslemi.OdemeAl, "svgimages/dashboards/currency.svg"),
-            (btnKiralamaIptal, KayitIslemi.IptalEt, "svgimages/xaf/action_cancel.svg")
+            (btnKiralamaIptal, KayitIslemi.IptalEt, "svgimages/xaf/action_cancel.svg"),
+            (btnGrafikAktar, KayitIslemi.GrafikAktar, "svgimages/export/exporttoimg.svg"),
+            (btnPdfAktar, KayitIslemi.PdfAktar, "svgimages/export/exporttopdf.svg")
         ];
 
         foreach (var (buton, islem, ikon) in butonlar)
@@ -114,6 +116,8 @@ public partial class AnaForm : RibbonForm
             buton.ImageOptions.SvgImage = ImageResourceCache.Default.GetSvgImage(ikon);
         }
     }
+
+    private RibbonPageGroup[] KayitGruplari => [rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri, rpgDisaAktar];
 
     private IKayitEkrani? AktifKayitEkrani => tabbedView.ActiveDocument?.Control as IKayitEkrani;
 
@@ -133,7 +137,7 @@ public partial class AnaForm : RibbonForm
             return;
         ekran.IslemlerDegisti += KayitEkrani_IslemlerDegisti;
 
-        foreach (var grup in new[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri })
+        foreach (var grup in KayitGruplari)
         {
             var gorunurButonVar = false;
             foreach (BarItemLink link in grup.ItemLinks)
@@ -155,7 +159,7 @@ public partial class AnaForm : RibbonForm
     {
         if (_dinlenenEkran is not { } ekran)
             return;
-        foreach (var grup in new[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri })
+        foreach (var grup in KayitGruplari)
             foreach (BarItemLink link in grup.ItemLinks)
                 link.Item.Enabled = ekran.IslemEtkin((KayitIslemi)link.Item.Tag);
     }

@@ -344,6 +344,7 @@ namespace SuSporKiralama.UI.Ekranlar
             // chartEnCok
             //
             chartEnCok.CrosshairEnabled = DevExpress.Utils.DefaultBoolean.False;
+            diyagramEnCok.AxisX.QualitativeScaleOptions.AutoGrid = false;
             diyagramEnCok.AxisX.Reverse = true;
             diyagramEnCok.Rotated = true;
             diyagramEnCok.AxisY.Visibility = DevExpress.Utils.DefaultBoolean.False;
@@ -520,7 +521,7 @@ namespace SuSporKiralama.UI.Ekranlar
             lciGunlukGrafik.Name = "lciGunlukGrafik";
             lciGunlukGrafik.Size = new System.Drawing.Size(540, 285);
             lciGunlukGrafik.MaxSize = new System.Drawing.Size(0, 0);
-            lciGunlukGrafik.MinSize = new System.Drawing.Size(390, 220);
+            lciGunlukGrafik.MinSize = new System.Drawing.Size(390, 240);
             lciGunlukGrafik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             lciGunlukGrafik.TextVisible = false;
             //
@@ -543,7 +544,7 @@ namespace SuSporKiralama.UI.Ekranlar
             lciAylikGrafik.Name = "lciAylikGrafik";
             lciAylikGrafik.Size = new System.Drawing.Size(540, 257);
             lciAylikGrafik.MaxSize = new System.Drawing.Size(0, 0);
-            lciAylikGrafik.MinSize = new System.Drawing.Size(390, 192);
+            lciAylikGrafik.MinSize = new System.Drawing.Size(390, 212);
             lciAylikGrafik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             lciAylikGrafik.TextVisible = false;
             //
@@ -554,7 +555,7 @@ namespace SuSporKiralama.UI.Ekranlar
             lciEnCokGrafik.Name = "lciEnCokGrafik";
             lciEnCokGrafik.Size = new System.Drawing.Size(540, 285);
             lciEnCokGrafik.MaxSize = new System.Drawing.Size(0, 0);
-            lciEnCokGrafik.MinSize = new System.Drawing.Size(390, 220);
+            lciEnCokGrafik.MinSize = new System.Drawing.Size(390, 240);
             lciEnCokGrafik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             lciEnCokGrafik.TextVisible = false;
             //
@@ -565,7 +566,7 @@ namespace SuSporKiralama.UI.Ekranlar
             lciDolulukGrafik.Name = "lciDolulukGrafik";
             lciDolulukGrafik.Size = new System.Drawing.Size(540, 285);
             lciDolulukGrafik.MaxSize = new System.Drawing.Size(0, 0);
-            lciDolulukGrafik.MinSize = new System.Drawing.Size(390, 220);
+            lciDolulukGrafik.MinSize = new System.Drawing.Size(390, 240);
             lciDolulukGrafik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             lciDolulukGrafik.TextVisible = false;
             //

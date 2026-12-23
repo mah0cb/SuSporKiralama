@@ -1,6 +1,7 @@
 using DevExpress.LookAndFeel;
 using DevExpress.XtraCharts;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using SuSporKiralama.Business.Raporlar;
 using SuSporKiralama.Entities;
 using SuSporKiralama.UI.Altyapi;
@@ -17,6 +18,10 @@ public partial class DashboardEkrani : XtraUserControl, IKayitEkrani
 
     private readonly FormAcici _formAcici;
     private readonly TimeProvider _zaman;
+
+    // Ekranda görünen verinin aralığı ve kutucukları; PDF ekranla aynı değerleri yazar.
+    private TarihAraligi? _aralik;
+    private List<(string Baslik, string Deger)> _kutucuklar = [];
 
     public event Action<KiralamaFiltresi>? KiralamalarIstendi;
     public event Action<EkipmanDurumu>? EkipmanlarIstendi;
@@ -37,13 +42,15 @@ public partial class DashboardEkrani : XtraUserControl, IKayitEkrani
         btnMusait.Appearance.BackColor = DXSkinColors.FillColors.Success;
     }
 
-    public bool IslemGorunur(KayitIslemi islem) => islem is KayitIslemi.Yenile;
+    public bool IslemGorunur(KayitIslemi islem) => islem is KayitIslemi.Yenile or KayitIslemi.GrafikAktar or KayitIslemi.PdfAktar;
 
     public void Calistir(KayitIslemi islem)
     {
         switch (islem)
         {
             case KayitIslemi.Yenile: Yenile(); break;
+            case KayitIslemi.GrafikAktar: GrafikAktar(); break;
+            case KayitIslemi.PdfAktar: PdfAktar(); break;
         }
     }
 
@@ -75,6 +82,8 @@ public partial class DashboardEkrani : XtraUserControl, IKayitEkrani
         dtBaslangic.DateTime = aralik.BaslangicZamani;
         dtBitis.DateTime = aralik.Bitis.ToDateTime(TimeOnly.MinValue);
 
+        _aralik = aralik;
+        _kutucuklar = [];
         Kutucuk(btnGelir, "Bugünkü gelir", ozet.BugunkuGelir.ToString("c2"));
         Kutucuk(btnAktif, "Aktif kiralama", ozet.AktifKiralamaSayisi.ToString());
         Kutucuk(btnGecikmis, "Gecikmiş kiralama", ozet.GecikmisKiralamaSayisi.ToString());
@@ -89,10 +98,11 @@ public partial class DashboardEkrani : XtraUserControl, IKayitEkrani
         Bagla(chartDoluluk, doluluk.ConvertAll(DolulukSatiri.Olustur), d => d.Oran > 0);
     });
 
-    private static void Kutucuk(SimpleButton kutu, string baslik, string deger)
+    private void Kutucuk(SimpleButton kutu, string baslik, string deger)
     {
         kutu.Text = $"<size=+8><b>{deger}</b></size><br>{baslik}";
         kutu.AccessibleName = $"{baslik}: {deger}"; // ekran okuyucu HTML etiketlerini okumasın
+        _kutucuklar.Add((baslik, deger));
     }
 
     // Görünür serisi olmayan ChartControl, boş eksenler yerine Designer'daki EmptyChartText'i gösterir.
@@ -118,6 +128,35 @@ public partial class DashboardEkrani : XtraUserControl, IKayitEkrani
     {
         if (IsHandleCreated) // kurucudaki ilk atamada veri okunmaz
             Yenile();
+    }
+
+    // --- Dışa aktarma ---
+
+    private ChartControl[] Grafikler => [chartGunluk, chartAylik, chartEnCok, chartDoluluk];
+
+    private void GrafikAktar()
+    {
+        var grafikler = Grafikler;
+        var editor = new ImageComboBoxEdit();
+        for (var i = 0; i < grafikler.Length; i++)
+            editor.Properties.Items.Add(new ImageComboBoxItem(grafikler[i].Titles[0].Text, (object)i)); // object: (metin, ikon sırası) ile karışmasın
+        var cevap = XtraInputBox.Show(new XtraInputBoxArgs(FindForm(),
+            "Kaydedilecek grafik:", "Grafiği PNG Kaydet", 0) { Editor = editor });
+        if (cevap is not int secilen)
+            return; // vazgeçildi
+
+        EkranYardimcisi.DosyayaKaydet("Grafiği PNG Kaydet", "PNG görüntüsü (*.png)|*.png", grafikler[secilen].Titles[0].Text,
+            dosya => DashboardCiktisi.PngKaydet(dosya, grafikler[secilen]));
+    }
+
+    private void PdfAktar()
+    {
+        if (_aralik is not { } aralik)
+            return; // veriler hiç okunamadı
+
+        EkranYardimcisi.DosyayaKaydet("Dashboard'u PDF Kaydet", "PDF dosyası (*.pdf)|*.pdf", "Dashboard", dosya =>
+            DashboardCiktisi.PdfKaydet(dosya, $"Su Sporları Kiralama – Dashboard ({aralik.Baslangic:d} – {aralik.Bitis:d})",
+                _kutucuklar, Grafikler));
     }
 
     // --- Kutucuklar ---

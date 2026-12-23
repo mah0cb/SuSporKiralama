@@ -60,6 +60,9 @@ namespace SuSporKiralama.UI.Formlar
             btnKiralamaIade = new DevExpress.XtraBars.BarButtonItem();
             btnKiralamaOdeme = new DevExpress.XtraBars.BarButtonItem();
             btnKiralamaIptal = new DevExpress.XtraBars.BarButtonItem();
+            btnGrafikAktar = new DevExpress.XtraBars.BarButtonItem();
+            btnPdfAktar = new DevExpress.XtraBars.BarButtonItem();
+            rpgDisaAktar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             rpgKiralamaKaydi = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             rpcKayitIslemleri = new DevExpress.XtraBars.Ribbon.RibbonPageCategory();
             rpKayitIslemleri = new DevExpress.XtraBars.Ribbon.RibbonPage();
@@ -89,9 +92,9 @@ namespace SuSporKiralama.UI.Formlar
             // ribbonControl
             //
             ribbonControl.ExpandCollapseItem.Id = 0;
-            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnYeniKiralama, btnRezervasyon, btnTeslimEt, btnIadeAl, btnAktifKiralamalar, btnEkipmanlar, btnMusteriler, btnPersonel, btnDashboard, btnEkipmanOnerisi, btnCikisYap, galeriTema, lblPersonel, lblVeritabani, lblSaat, btnEkle, btnDuzenle, btnSil, btnYenile, btnExcelAktar, btnFiyatGuncelle, btnDurumDegistir, btnSifreDegistir, btnAktiflikDegistir, btnKiralamaYeni, btnKiralamaRezervasyon, btnKiralamaTeslim, btnKiralamaIade, btnKiralamaOdeme, btnKiralamaIptal });
+            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnYeniKiralama, btnRezervasyon, btnTeslimEt, btnIadeAl, btnAktifKiralamalar, btnEkipmanlar, btnMusteriler, btnPersonel, btnDashboard, btnEkipmanOnerisi, btnCikisYap, galeriTema, lblPersonel, lblVeritabani, lblSaat, btnEkle, btnDuzenle, btnSil, btnYenile, btnExcelAktar, btnFiyatGuncelle, btnDurumDegistir, btnSifreDegistir, btnAktiflikDegistir, btnKiralamaYeni, btnKiralamaRezervasyon, btnKiralamaTeslim, btnKiralamaIade, btnKiralamaOdeme, btnKiralamaIptal, btnGrafikAktar, btnPdfAktar });
             ribbonControl.Location = new System.Drawing.Point(0, 0);
-            ribbonControl.MaxItemId = 31;
+            ribbonControl.MaxItemId = 33;
             ribbonControl.Name = "ribbonControl";
             ribbonControl.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] { rpcKayitIslemleri });
             ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { rpKiralama, rpKayitlar, rpRaporlar, rpYapayZeka, rpSistem });
@@ -331,6 +334,22 @@ namespace SuSporKiralama.UI.Formlar
             btnKiralamaIptal.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnKiralamaIptal.ItemClick += KayitIslemi_ItemClick;
             //
+            // btnGrafikAktar
+            //
+            btnGrafikAktar.Caption = "Grafiği PNG Kaydet";
+            btnGrafikAktar.Id = 31;
+            btnGrafikAktar.Name = "btnGrafikAktar";
+            btnGrafikAktar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnGrafikAktar.ItemClick += KayitIslemi_ItemClick;
+            //
+            // btnPdfAktar
+            //
+            btnPdfAktar.Caption = "Dashboard'u PDF Kaydet";
+            btnPdfAktar.Id = 32;
+            btnPdfAktar.Name = "btnPdfAktar";
+            btnPdfAktar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnPdfAktar.ItemClick += KayitIslemi_ItemClick;
+            //
             // rpcKayitIslemleri
             //
             rpcKayitIslemleri.Name = "rpcKayitIslemleri";
@@ -340,7 +359,7 @@ namespace SuSporKiralama.UI.Formlar
             //
             // rpKayitIslemleri
             //
-            rpKayitIslemleri.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri });
+            rpKayitIslemleri.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { rpgKiralamaKaydi, rpgKayit, rpgEkranIslemleri, rpgDisaAktar });
             rpKayitIslemleri.Name = "rpKayitIslemleri";
             rpKayitIslemleri.Text = "Kayıt İşlemleri";
             //
@@ -373,6 +392,13 @@ namespace SuSporKiralama.UI.Formlar
             rpgEkranIslemleri.ItemLinks.Add(btnAktiflikDegistir);
             rpgEkranIslemleri.Name = "rpgEkranIslemleri";
             rpgEkranIslemleri.Text = "İşlemler";
+            //
+            // rpgDisaAktar
+            //
+            rpgDisaAktar.ItemLinks.Add(btnGrafikAktar);
+            rpgDisaAktar.ItemLinks.Add(btnPdfAktar);
+            rpgDisaAktar.Name = "rpgDisaAktar";
+            rpgDisaAktar.Text = "Dışa Aktar";
             //
             // rpKiralama
             //
@@ -554,6 +580,9 @@ namespace SuSporKiralama.UI.Formlar
         private DevExpress.XtraBars.BarButtonItem btnKiralamaIade;
         private DevExpress.XtraBars.BarButtonItem btnKiralamaOdeme;
         private DevExpress.XtraBars.BarButtonItem btnKiralamaIptal;
+        private DevExpress.XtraBars.BarButtonItem btnGrafikAktar;
+        private DevExpress.XtraBars.BarButtonItem btnPdfAktar;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup rpgDisaAktar;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup rpgKiralamaKaydi;
         private DevExpress.XtraBars.Ribbon.RibbonPageCategory rpcKayitIslemleri;
         private DevExpress.XtraBars.Ribbon.RibbonPage rpKayitIslemleri;
