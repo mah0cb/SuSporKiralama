@@ -114,16 +114,16 @@ namespace SuSporKiralama.UI.Ekranlar
             rgFiltre.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             rgFiltre.Properties.Appearance.Options.UseBackColor = true;
             rgFiltre.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            rgFiltre.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] { new DevExpress.XtraEditors.Controls.RadioGroupItem(0, "Aktif"), new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Gecikmiş"), new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Bugünkü Rezervasyonlar"), new DevExpress.XtraEditors.Controls.RadioGroupItem(3, "Rezerve"), new DevExpress.XtraEditors.Controls.RadioGroupItem(4, "Tamamlanan"), new DevExpress.XtraEditors.Controls.RadioGroupItem(5, "Tümü") });
+            rgFiltre.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] { new DevExpress.XtraEditors.Controls.RadioGroupItem(0, "Aktif"), new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Gecikmiş"), new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Bugünkü Rezervasyonlar"), new DevExpress.XtraEditors.Controls.RadioGroupItem(3, "Rezerve"), new DevExpress.XtraEditors.Controls.RadioGroupItem(4, "Tamamlanan"), new DevExpress.XtraEditors.Controls.RadioGroupItem(5, "Tümü"), new DevExpress.XtraEditors.Controls.RadioGroupItem(6, "Bugün Ödenen") });
             rgFiltre.Properties.ItemsLayout = DevExpress.XtraEditors.RadioGroupItemsLayout.Flow;
-            rgFiltre.Size = new System.Drawing.Size(640, 28);
+            rgFiltre.Size = new System.Drawing.Size(750, 28);
             rgFiltre.TabIndex = 0;
             rgFiltre.SelectedIndexChanged += rgFiltre_SelectedIndexChanged;
             //
             // dtBaslangic
             //
             dtBaslangic.EditValue = null;
-            dtBaslangic.Location = new System.Drawing.Point(660, 9);
+            dtBaslangic.Location = new System.Drawing.Point(764, 9);
             dtBaslangic.Name = "dtBaslangic";
             dtBaslangic.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             dtBaslangic.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
@@ -137,7 +137,7 @@ namespace SuSporKiralama.UI.Ekranlar
             //
             // lblTire
             //
-            lblTire.Location = new System.Drawing.Point(761, 12);
+            lblTire.Location = new System.Drawing.Point(865, 12);
             lblTire.Name = "lblTire";
             lblTire.Size = new System.Drawing.Size(6, 13);
             lblTire.TabIndex = 2;
@@ -147,7 +147,7 @@ namespace SuSporKiralama.UI.Ekranlar
             // dtBitis
             //
             dtBitis.EditValue = null;
-            dtBitis.Location = new System.Drawing.Point(773, 9);
+            dtBitis.Location = new System.Drawing.Point(877, 9);
             dtBitis.Name = "dtBitis";
             dtBitis.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             dtBitis.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });

@@ -13,7 +13,7 @@ using SuSporKiralama.UI.Formlar;
 namespace SuSporKiralama.UI.Ekranlar;
 
 /// <summary>Listenin hızlı filtresi; sıra, rgFiltre'deki seçeneklerin sırasıyla aynıdır.</summary>
-public enum KiralamaFiltresi { Aktif, Gecikmis, BugunkuRezervasyonlar, Rezerve, Tamamlanan, Tumu }
+public enum KiralamaFiltresi { Aktif, Gecikmis, BugunkuRezervasyonlar, Rezerve, Tamamlanan, Tumu, BugunOdenen }
 
 /// <summary>
 /// Kiralama listesi. Filtreler Business sorgularını çağırır; alt panelde seçili kiralamanın ekipmanları,
@@ -118,6 +118,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         KiralamaFiltresi.Rezerve => servis.RezerveKiralamalar(),
         KiralamaFiltresi.Tamamlanan => servis.TamamlananKiralamalar(
             DateOnly.FromDateTime(dtBaslangic.DateTime), DateOnly.FromDateTime(dtBitis.DateTime)),
+        KiralamaFiltresi.BugunOdenen => servis.BugunOdemeAlinanlar(),
         _ => servis.TumKiralamalar()
     };
 

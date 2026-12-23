@@ -53,6 +53,20 @@ public partial class EkipmanEkrani : XtraUserControl, IKayitEkrani
         }
     }
 
+    /// <summary>
+    /// Listeyi yeniler ve yalnızca verilen durumdaki ekipmanları (tüm türler) gösterir. Kullanıcının
+    /// önceden kurduğu sütun filtresi ve arama temizlenir ki liste eksik görünmesin.
+    /// </summary>
+    public void Goster(EkipmanDurumu durum)
+    {
+        gridView.ActiveFilter.Clear();
+        gridView.ApplyFindFilter("");
+        cmbTur.SelectedIndex = 0;
+        cmbDurum.SelectedItem = Metinler.Ad(durum);
+        HizliFiltre_SelectedIndexChanged(this, EventArgs.Empty); // kutu zaten bu durumdaysa olay oluşmaz
+        Yenile();
+    }
+
     private void EkipmanEkrani_Load(object sender, EventArgs e) => Yenile();
 
     /// <summary>
