@@ -112,9 +112,9 @@ src/
 ├─ SuSporKiralama.YapayZeka/    Claude, kural tabanlı ve yedekli öneri sağlayıcıları
 └─ SuSporKiralama.UI/           Windows Forms + DevExpress arayüzü
    ├─ Program.cs                Composition root: DI kayıtları, açılış kontrolleri
-   ├─ Altyapi/                  Form açıcı (DI kapsamı), hata yönetimi, tema ayarı, ortak liste davranışı
+   ├─ Altyapi/                  Form açıcı (DI kapsamı), hata yönetimi, tema ayarı, ortak liste davranışı, PNG/PDF çıktısı
    ├─ Formlar/                  Giriş formu, Ribbon ana form, ekle/düzenle, kiralama, iade ve ödeme formları
-   └─ Ekranlar/                 Ana formda sekme olarak açılan ekranlar (Kiralama, Ekipman, Müşteri, Personel)
+   └─ Ekranlar/                 Ana formda sekme olarak açılan ekranlar (Dashboard, Kiralama, Ekipman, Müşteri, Personel)
 tests/SuSporKiralama.Tests/     xUnit testleri (bellekte SQLite, sahte HTTP)
 ```
 
@@ -179,7 +179,7 @@ Proje, dönem boyunca 10 aşamada geliştirilmektedir.
 | 7 | CRUD formları | ✅ Tamamlandı |
 | Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8a | Kiralama ekranları (liste, kiralama, teslim, iade, ödeme, iptal) | ✅ Tamamlandı |
-| 8b | Dashboard ve grafikler | ⏳ Planlandı |
+| 8b | Dashboard ve grafikler | ✅ Tamamlandı |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ⏳ Planlandı |
 | 10 | Son düzenlemeler | ⏳ Planlandı |
 

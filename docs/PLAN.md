@@ -15,7 +15,7 @@ Proje dönem boyunca 10 aşamada geliştirilir. Her aşama bitince burada "tamam
 | 7 | CRUD formları | ✅ Tamamlandı |
 | Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8a | Kiralama ekranları (liste, kiralama, teslim, iade, ödeme, iptal) | ✅ Tamamlandı |
-| 8b | Dashboard ve grafikler | Bekliyor |
+| 8b | Dashboard ve grafikler | ✅ Tamamlandı |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | Bekliyor |
 | 10 | Son düzenlemeler | Bekliyor |
 
@@ -101,15 +101,25 @@ Kiralama listesi, yeni kiralama/rezervasyon, teslim, iade, ödeme ve iptal; ana 
 
 **Ekranlar:** Kiralamalar ekranında altı filtre ve seçili kaydın ekipman, hasar ve ödeme sekmeleri var. İşlemler bağlamsal Ribbon'un Kiralama grubunda: yetki yoksa buton gizli, seçili kaydın durumu uymuyorsa pasif. Çift tık durumun doğal işlemini açar (teslim, iade, ödeme). Yeni kiralama ve rezervasyon aynı formdur (`KiralamaFormu`); `KiralamaOnDoldurma` 9. aşamadaki yapay zeka önerisinin giriş noktasıdır. Yetersiz can yeleği yalnızca uyarıdır. İadede hasarlı işaretlenen ekipman için açıklama ve bedel zorunludur; bedel bilerek 0 yazılabilir. Girişten sonra gecikmiş kiralama varsa köşede bildirim çıkar, tıklanınca Gecikmiş filtresi açılır.
 
-**Bilinen durumlar (3. aşamadan):** planlanan bitişi geçmiş rezervasyon teslim edilemez, yalnızca iptal edilir. Müsaitlik kontrolü ile kayıt arasında kilit yoktur: iki bilgisayar aynı ekipmanı aynı anda kaydederse çift rezervasyon oluşabilir (denemede görüldü). Çözümü, kontrol ve kaydı tek bir serializable transaction'a almaktır; bu aşamada yapılmadı.
-
 **Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Kiralama, rezervasyon, teslim, iptal, hasarsız/hasarlı/gecikmiş iade, kısmi ve fazla ödeme, Personel rolü ve bildirim denendi. 315 test başarılı.
 
-## 8b. Dashboard ve grafikler
-ChartControl ile dashboard.
+## 8b. Dashboard ve grafikler — ✅ Tamamlandı
+ChartControl ile dashboard: özet kutucukları, dört grafik, PNG ve PDF çıktısı.
+
+**Not (23.12.2026):** Ekrandaki sayıların tamamı `IRaporServisi`'nden gelir, UI toplama veya gruplama yapmaz. Business'a iki ekleme yapıldı: `TarihAraligi` (hızlı aralıklar ve rapor sınırları; "Son 30 gün" bugün dahil 30 gündür) ve `BugunOdemeAlinanlar`. Migration gerekmedi.
+
+**Ekran:** Altı kutucuk ilgili listeyi filtreli açar; "Bugünkü gelir" için Kiralamalar'a "Bugün Ödenen" filtresi eklendi. Grafikler: günlük gelir, aylık gelir (yılı ayrı seçilir), en çok kiralanan 10 ekipman, türe göre doluluk. Bütün değerler 0 ise grafik yerine "Bu aralıkta veri yok" yazar. Sekmeye her dönüşte veriler yeniden okunur. Dashboard, `RaporGoruntuleme` yetkisi olan kullanıcıda (Admin) girişte otomatik açılır; Personel'de buton da sekme de yoktur.
+
+**Dışa aktarma:** `DashboardCiktisi` ekran görüntüsü kullanmaz; grafiklerin kopyasını açık temayla ve sabit boyutta çizer. Bu yüzden pencere dar veya tema koyu olsa da çıktı aynıdır. PDF tek sayfa A4 yataydır, grafikler vektördür.
+
+**Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Aralıklar, boş ve ters aralık, altı kutucuk, iade ve ödeme sonrası yenileme, açık ve koyu temalar, dar pencere, PNG/PDF içeriği ve Personel rolü denendi. 322 test başarılı.
 
 ## 9. Raporlar ve yapay zeka ekranı
 XtraReports ile yazdırılabilir kiralama fişi (PDF dışa aktarma), yapay zeka öneri ekranı.
 
 ## 10. Son düzenlemeler
 Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması, sınıf diyagramı ve sınıf açıklamaları (ara aşamadan taşındı: SQL loglama ve diyagramlar).
+
+## Bilinen sınırlamalar
+- **Çift rezervasyon:** Müsaitlik kontrolü ile kayıt arasında kilit yoktur; iki bilgisayar aynı ekipmanı aynı anda kaydederse çift rezervasyon oluşabilir (8a denemesinde görüldü). Çözümü, kontrol ve kaydı tek bir serializable transaction'a almaktır; henüz yapılmadı.
+- Planlanan bitişi geçmiş rezervasyon teslim edilemez, yalnızca iptal edilir.
