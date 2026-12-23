@@ -61,6 +61,9 @@ public interface IKiralamaServisi
     /// <summary>İadesi [baslangic, bitis] günlerinde (iki uç dahil) alınanlar, en yeniden eskiye.</summary>
     List<Kiralama> TamamlananKiralamalar(DateOnly baslangic, DateOnly bitis);
 
+    /// <summary>Bugün en az bir ödemesi alınan kiralamalar (bugünkü gelirin kaynağı), en yeniden eskiye.</summary>
+    List<Kiralama> BugunOdemeAlinanlar();
+
     /// <summary>İptaller dahil tüm kiralamalar, en yeniden eskiye.</summary>
     List<Kiralama> TumKiralamalar();
 }

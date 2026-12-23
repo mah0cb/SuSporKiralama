@@ -611,6 +611,25 @@ public class KiralamaServisiTestleri : IDisposable
     }
 
     [Fact]
+    public void BugunOdemeAlinanlar_IadeGununeDegilOdemeGununeBakar()
+    {
+        Kiralama Odenmis(int iadeSaati, params DateTime[] odemeler)
+        {
+            var kiralama = _db.KiralamaKur(_musteri, _personel, Saat(iadeSaati - 2), Saat(iadeSaati), KiralamaDurumu.Tamamlandi, _sup);
+            foreach (var tarih in odemeler)
+                _db.Context.Odemeler.Add(new Odeme(kiralama.Id, 50m, OdemeTipi.Nakit, tarih));
+            _db.Context.SaveChanges();
+            return kiralama;
+        }
+        Odenmis(-10, Bugun.AddSeconds(-1));                      // dün ödendi
+        var eski = Odenmis(-20, Saat(-20), Bugun, Saat(9));      // dün iade, bugün iki ödeme: bir kez listelenir
+        var bugunku = Odenmis(9, Saat(9));
+        Odenmis(8);                                              // bugün iade, ödeme yok
+
+        Assert.Equal([bugunku.Id, eski.Id], _servis.BugunOdemeAlinanlar().Select(k => k.Id));
+    }
+
+    [Fact]
     public void TumKiralamalar_IptalDahilYenidenEskiye()
     {
         var iptal = Rezervasyon(Saat(14), Saat(16));

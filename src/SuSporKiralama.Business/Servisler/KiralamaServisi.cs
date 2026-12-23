@@ -246,6 +246,15 @@ public class KiralamaServisi(
             .ToList();
     }
 
+    public List<Kiralama> BugunOdemeAlinanlar()
+    {
+        var bugun = Simdi.Date;
+        var yarin = bugun.AddDays(1);
+        return kiralamaRepository.Find(k => k.Odemeler.Any(o => o.OdemeTarihi >= bugun && o.OdemeTarihi < yarin), Iliskiler)
+            .OrderByDescending(k => k.BaslangicZamani)
+            .ToList();
+    }
+
     public List<Kiralama> TumKiralamalar() =>
         kiralamaRepository.Find(_ => true, Iliskiler)
             .OrderByDescending(k => k.BaslangicZamani)
