@@ -7,6 +7,7 @@ using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using SuSporKiralama.Business.Guvenlik;
 using SuSporKiralama.Business.Servisler;
+using SuSporKiralama.Entities;
 using SuSporKiralama.UI.Altyapi;
 using SuSporKiralama.UI.Ekranlar;
 
@@ -162,7 +163,11 @@ public partial class AnaForm : RibbonForm
     private void KayitIslemi_ItemClick(object sender, ItemClickEventArgs e) =>
         AktifKayitEkrani?.Calistir((KayitIslemi)e.Item.Tag);
 
-    private void tabbedView_DocumentActivated(object sender, DocumentEventArgs e) => KayitSayfasiniGuncelle();
+    private void tabbedView_DocumentActivated(object sender, DocumentEventArgs e)
+    {
+        KayitSayfasiniGuncelle();
+        AktifKayitEkrani?.EkranaDonuldu();
+    }
 
     private void tabbedView_DocumentClosed(object sender, DocumentEventArgs e) => KayitSayfasiniGuncelle();
 
@@ -189,6 +194,8 @@ public partial class AnaForm : RibbonForm
     {
         // Başlangıç sekmesi kapatılamaz; diğer ekranlar kapatılabilir.
         EkraniAc<BaslangicEkrani>().Properties.AllowClose = DefaultBoolean.False;
+        if (_yetki.YetkisiVarMi(Islem.RaporGoruntuleme)) // yönetici doğrudan özeti görür
+            DashboardAc();
     }
 
     // Girişten sonra gecikmiş kiralama varsa köşede kısa bir bildirim; tıklanınca liste açılır.
@@ -221,6 +228,21 @@ public partial class AnaForm : RibbonForm
         return ekran;
     }
 
+    private void EkipmanlariAc(EkipmanDurumu durum) =>
+        ((EkipmanEkrani)EkraniAc<EkipmanEkrani>().Control).Goster(durum);
+
+    private void DashboardAc()
+    {
+        var ekran = (DashboardEkrani)EkraniAc<DashboardEkrani>().Control;
+        // Önce çıkarılır: ekran zaten açıksa ikinci kez abone olunmasın.
+        ekran.KiralamalarIstendi -= KiralamaKutucugu_Tiklandi;
+        ekran.EkipmanlarIstendi -= EkipmanlariAc;
+        ekran.KiralamalarIstendi += KiralamaKutucugu_Tiklandi;
+        ekran.EkipmanlarIstendi += EkipmanlariAc;
+    }
+
+    private void KiralamaKutucugu_Tiklandi(KiralamaFiltresi filtre) => KiralamalariAc(filtre);
+
     // Yeni kiralama ve rezervasyon Kiralamalar ekranının üstünde açılır: kaydedilince kayıt listede görünür.
     private void btnYeniKiralama_ItemClick(object sender, ItemClickEventArgs e) =>
         KiralamalariAc(KiralamaFiltresi.Aktif).Calistir(KayitIslemi.YeniKiralama);
@@ -237,6 +259,8 @@ public partial class AnaForm : RibbonForm
 
     private void btnAktifKiralamalar_ItemClick(object sender, ItemClickEventArgs e) =>
         KiralamalariAc(KiralamaFiltresi.Aktif);
+
+    private void btnDashboard_ItemClick(object sender, ItemClickEventArgs e) => DashboardAc();
 
     private void btnEkipmanlar_ItemClick(object sender, ItemClickEventArgs e) => EkraniAc<EkipmanEkrani>();
 

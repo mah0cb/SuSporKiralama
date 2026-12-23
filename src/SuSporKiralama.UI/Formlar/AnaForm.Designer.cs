@@ -168,7 +168,7 @@ namespace SuSporKiralama.UI.Formlar
             btnDashboard.Id = 9;
             btnDashboard.Name = "btnDashboard";
             btnDashboard.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnDashboard.ItemClick += YerTutucu_ItemClick;
+            btnDashboard.ItemClick += btnDashboard_ItemClick;
             //
             // btnEkipmanOnerisi
             //
