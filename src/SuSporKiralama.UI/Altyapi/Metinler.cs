@@ -49,12 +49,15 @@ public static class Metinler
         return metin.Length > 0 ? metin.TrimEnd() : "0 dk";
     }
 
-    public static string TurAdi(Ekipman ekipman) => ekipman switch
+    public static string TurAdi(Ekipman ekipman) => TurAdi(ekipman.GetType().Name);
+
+    /// <summary>Raporlardaki tür adı (sınıf adıyla aynı) için görünen ad.</summary>
+    public static string TurAdi(string tur) => tur switch
     {
-        SupBoard => "SUP Board",
-        Kano => "Kano",
-        CanYelegi => "Can Yeleği",
-        _ => ekipman.GetType().Name
+        nameof(SupBoard) => "SUP Board",
+        nameof(Kano) => "Kano",
+        nameof(CanYelegi) => "Can Yeleği",
+        _ => tur
     };
 
     /// <summary>Türe özel bilgiler tek satırda, ör. "320 cm · 120 kg · Şişme".</summary>

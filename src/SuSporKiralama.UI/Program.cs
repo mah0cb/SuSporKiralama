@@ -145,6 +145,7 @@ internal static class Program
         servisler.AddTransient<GirisFormu>();
         servisler.AddTransient<AnaForm>();
         servisler.AddTransient<BaslangicEkrani>();
+        servisler.AddTransient<DashboardEkrani>();
         servisler.AddTransient<EkipmanEkrani>();
         servisler.AddTransient<EkipmanFormu>();
         servisler.AddTransient<MusteriEkrani>();

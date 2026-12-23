@@ -1,3 +1,5 @@
+using System.Globalization;
+using SuSporKiralama.Business.Raporlar;
 using SuSporKiralama.Entities;
 using SuSporKiralama.Entities.Soyut;
 using SuSporKiralama.UI.Altyapi;
@@ -121,4 +123,31 @@ public sealed class IadeSatiri
         Kod = d.Ekipman.Kod,
         Tur = Metinler.TurAdi(d.Ekipman)
     };
+}
+
+// --- Dashboard grafikleri: değerler rapordan aynen gelir, burada yalnızca görünen metinler hazırlanır ---
+
+public sealed record GunlukGelirSatiri(DateTime Tarih, decimal Tutar)
+{
+    public static GunlukGelirSatiri Olustur(GunlukGelir g) => new(g.Tarih.ToDateTime(TimeOnly.MinValue), g.Tutar);
+}
+
+public sealed record AylikGelirSatiri(string Ay, decimal Tutar)
+{
+    public static AylikGelirSatiri Olustur(AylikGelir a) =>
+        new(CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedMonthName(a.Ay), a.Tutar);
+}
+
+public sealed record EnCokKiralananSatiri(string Kod, int KiralanmaSayisi, string Ipucu)
+{
+    public static EnCokKiralananSatiri Olustur(EkipmanKiralamaIstatistigi e) => new(e.Kod, e.KiralanmaSayisi,
+        $"{e.Kod} ({Metinler.TurAdi(e.Tur)})\nKiralanma: {e.KiralanmaSayisi}\n" +
+        $"Toplam süre: {Metinler.Sure(e.ToplamSure)}\nKiralama ücreti: {e.KiralamaUcreti:c2}");
+}
+
+public sealed record DolulukSatiri(string Tur, double Oran, string Ipucu)
+{
+    public static DolulukSatiri Olustur(DolulukOrani d) => new(Metinler.TurAdi(d.Tur), d.Oran,
+        $"{Metinler.TurAdi(d.Tur)}: {d.Oran:p1}\n{d.EkipmanSayisi} ekipman, {d.KiralananSaat:n1} saat kiralandı\n" +
+        $"Ekipman başına açık süre: {d.AcikSaat:n0} saat");
 }

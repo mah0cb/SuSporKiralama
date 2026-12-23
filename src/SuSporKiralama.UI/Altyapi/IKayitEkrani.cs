@@ -27,5 +27,8 @@ public interface IKayitEkrani
     /// <summary>Seçili kayıt değişti, butonların etkinliği yeniden sorulmalı. Varsayılanı boştur.</summary>
     event EventHandler? IslemlerDegisti { add { } remove { } }
 
+    /// <summary>Ekranın sekmesi öne geldi. Başka ekrandaki işlemlerden etkilenen ekranlar burada yenilenir.</summary>
+    void EkranaDonuldu() { }
+
     void Calistir(KayitIslemi islem);
 }
