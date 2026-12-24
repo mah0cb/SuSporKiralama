@@ -1,6 +1,6 @@
 # Yol Haritası
 
-Proje dönem boyunca 10 aşamada geliştirilir. Her aşama bitince burada "tamamlandı" olarak işaretlenir.
+Proje dönem boyunca 10 aşamada geliştirildi. **Durum (24.12.2026): proje tamamlandı, sürüm v1.0.**
 
 **Sıra değişikliği (16.10.2026):** 5. aşamadan sonra planlanan ara aşama (demo verisi, SQL loglama, diyagramlar) ertelendi. Yeni sıra: 6 → 7 → ara aşama → 8 → 9 → 10.
 
@@ -16,8 +16,8 @@ Proje dönem boyunca 10 aşamada geliştirilir. Her aşama bitince burada "tamam
 | Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8a | Kiralama ekranları (liste, kiralama, teslim, iade, ödeme, iptal) | ✅ Tamamlandı |
 | 8b | Dashboard ve grafikler | ✅ Tamamlandı |
-| 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | Bekliyor |
-| 10 | Son düzenlemeler | Bekliyor |
+| 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ✅ Tamamlandı |
+| 10 | Son düzenlemeler | ✅ Tamamlandı |
 
 ## 1. İskelet + veritabanı — ✅ Tamamlandı
 Solution, entity'ler, EF Core, migration, örnek veri.
@@ -127,9 +127,25 @@ XtraReports ile yazdırılabilir kiralama fişi (PDF dışa aktarma), yapay zeka
 
 **Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Üç fiş türü, PDF kaydetme, açık ve koyu temalar, dar pencere, anahtarsız öneri, öneriden kiralama ve rezervasyon, teslim ve iade denendi. İptal ve düzeltmeler sahte sağlayıcıyla denendi. Gerçek Claude çağrısı sonradan API anahtarıyla elle denendi ve çalıştı (ekran görüntüleri: `a9-06c-claude-onerisi.png`, `a9-06d-musait-olmayan-istek.png`). 334 test başarılı.
 
-## 10. Son düzenlemeler
+## 10. Son düzenlemeler — ✅ Tamamlandı
 Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması, sınıf diyagramı ve sınıf açıklamaları (ara aşamadan taşındı: SQL loglama ve diyagramlar).
+
+**Not (24.12.2026):** Yeni özellik ve migration eklenmedi.
+
+- **SQL loglama:** `Veritabani:SqlLogla` ayarı (varsayılan kapalı). Yalnızca SQL metni Visual Studio'nun Çıktı penceresine yazılır, parametre değerleri yazılmaz.
+- **Metinler:** Enum adlarının Türkçesi Business'taki `GorunenAdlar`'da toplandı; mesajlarda `Tamamlandi`, `KullaniciAdi` gibi ham adlar kalmadı.
+- **Hata yönetimi:** Kütüphanelerden gelen `ArgumentException` artık iş kuralı sayılmaz, loga yazılır. Açılışta sunucuya ulaşılamaması, veritabanının olmaması ve tabloların eksik olması ayrı mesajlarla anlatılır. Bağlantı dizesi ve parolası da logdan silinir.
+- **Denemede bulunan hata:** Dashboard açıkken başka sekmeden "Çıkış Yap" denince "önce giriş yapmalısınız" uyarısı çıkıyordu. Form kapanırken sıradaki sekme yenileniyordu; düzeltildi.
+- **Dokümanlar:** [MIMARI.md](MIMARI.md) eklendi, README teslim için yeniden düzenlendi.
+
+**Deneme:** Gerçek formlar, DI ve LocalDB ile süreç içinden sürüldü, yalnızca uygulama pencerelerinin görüntüsü alındı. Yönetici ve personel girişi, kayıt ekranları, kiralama → hasarlı iade → ödeme → fiş, rezervasyon → teslim, öneri → kiralama formu ve dört açılış hatası denendi. Öneri bu aşamada anahtarsız (kural tabanlı) denendi. Temiz klonda README adımlarıyla derleme ve testler çalıştı. Debug ve Release 0 uyarı, 343 test başarılı.
+
+## Kapanış
+On aşama ve ara aşama tamamlandı. Aşağıdaki sınırlamalar bilinerek bırakıldı.
 
 ## Bilinen sınırlamalar
 - **Çift rezervasyon:** Müsaitlik kontrolü ile kayıt arasında kilit yoktur; iki bilgisayar aynı ekipmanı aynı anda kaydederse çift rezervasyon oluşabilir (8a denemesinde görüldü). Çözümü, kontrol ve kaydı tek bir serializable transaction'a almaktır; henüz yapılmadı.
 - Planlanan bitişi geçmiş rezervasyon teslim edilemez, yalnızca iptal edilir.
+- İadeyi alan personel tutulmaz; kiralamada yalnızca işlemi başlatan personel vardır.
+- Ekipmanın durum geçmişi tutulmaz; doluluk oranı ekipmanın bugünkü durumuna göre hesaplanır.
+- Can yeleği bedeni kişilerle eşleştirilmez, yalnızca yelek sayısı denetlenir.
