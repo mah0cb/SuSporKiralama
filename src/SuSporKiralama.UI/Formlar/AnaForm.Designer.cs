@@ -60,6 +60,7 @@ namespace SuSporKiralama.UI.Formlar
             btnKiralamaIade = new DevExpress.XtraBars.BarButtonItem();
             btnKiralamaOdeme = new DevExpress.XtraBars.BarButtonItem();
             btnKiralamaIptal = new DevExpress.XtraBars.BarButtonItem();
+            btnKiralamaFis = new DevExpress.XtraBars.BarButtonItem();
             btnGrafikAktar = new DevExpress.XtraBars.BarButtonItem();
             btnPdfAktar = new DevExpress.XtraBars.BarButtonItem();
             rpgDisaAktar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -92,9 +93,9 @@ namespace SuSporKiralama.UI.Formlar
             // ribbonControl
             //
             ribbonControl.ExpandCollapseItem.Id = 0;
-            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnYeniKiralama, btnRezervasyon, btnTeslimEt, btnIadeAl, btnAktifKiralamalar, btnEkipmanlar, btnMusteriler, btnPersonel, btnDashboard, btnEkipmanOnerisi, btnCikisYap, galeriTema, lblPersonel, lblVeritabani, lblSaat, btnEkle, btnDuzenle, btnSil, btnYenile, btnExcelAktar, btnFiyatGuncelle, btnDurumDegistir, btnSifreDegistir, btnAktiflikDegistir, btnKiralamaYeni, btnKiralamaRezervasyon, btnKiralamaTeslim, btnKiralamaIade, btnKiralamaOdeme, btnKiralamaIptal, btnGrafikAktar, btnPdfAktar });
+            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnYeniKiralama, btnRezervasyon, btnTeslimEt, btnIadeAl, btnAktifKiralamalar, btnEkipmanlar, btnMusteriler, btnPersonel, btnDashboard, btnEkipmanOnerisi, btnCikisYap, galeriTema, lblPersonel, lblVeritabani, lblSaat, btnEkle, btnDuzenle, btnSil, btnYenile, btnExcelAktar, btnFiyatGuncelle, btnDurumDegistir, btnSifreDegistir, btnAktiflikDegistir, btnKiralamaYeni, btnKiralamaRezervasyon, btnKiralamaTeslim, btnKiralamaIade, btnKiralamaOdeme, btnKiralamaIptal, btnGrafikAktar, btnPdfAktar, btnKiralamaFis });
             ribbonControl.Location = new System.Drawing.Point(0, 0);
-            ribbonControl.MaxItemId = 33;
+            ribbonControl.MaxItemId = 34;
             ribbonControl.Name = "ribbonControl";
             ribbonControl.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] { rpcKayitIslemleri });
             ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { rpKiralama, rpKayitlar, rpRaporlar, rpYapayZeka, rpSistem });
@@ -334,6 +335,14 @@ namespace SuSporKiralama.UI.Formlar
             btnKiralamaIptal.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnKiralamaIptal.ItemClick += KayitIslemi_ItemClick;
             //
+            // btnKiralamaFis
+            //
+            btnKiralamaFis.Caption = "Fiş";
+            btnKiralamaFis.Id = 33;
+            btnKiralamaFis.Name = "btnKiralamaFis";
+            btnKiralamaFis.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnKiralamaFis.ItemClick += KayitIslemi_ItemClick;
+            //
             // btnGrafikAktar
             //
             btnGrafikAktar.Caption = "Grafiği PNG Kaydet";
@@ -381,6 +390,7 @@ namespace SuSporKiralama.UI.Formlar
             rpgKiralamaKaydi.ItemLinks.Add(btnKiralamaIade);
             rpgKiralamaKaydi.ItemLinks.Add(btnKiralamaOdeme);
             rpgKiralamaKaydi.ItemLinks.Add(btnKiralamaIptal);
+            rpgKiralamaKaydi.ItemLinks.Add(btnKiralamaFis);
             rpgKiralamaKaydi.Name = "rpgKiralamaKaydi";
             rpgKiralamaKaydi.Text = "Kiralama";
             //
@@ -580,6 +590,7 @@ namespace SuSporKiralama.UI.Formlar
         private DevExpress.XtraBars.BarButtonItem btnKiralamaIade;
         private DevExpress.XtraBars.BarButtonItem btnKiralamaOdeme;
         private DevExpress.XtraBars.BarButtonItem btnKiralamaIptal;
+        private DevExpress.XtraBars.BarButtonItem btnKiralamaFis;
         private DevExpress.XtraBars.BarButtonItem btnGrafikAktar;
         private DevExpress.XtraBars.BarButtonItem btnPdfAktar;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup rpgDisaAktar;

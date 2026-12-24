@@ -106,6 +106,7 @@ public partial class AnaForm : RibbonForm
             (btnKiralamaIade, KayitIslemi.IadeAl, "svgimages/xaf/state_task_completed.svg"),
             (btnKiralamaOdeme, KayitIslemi.OdemeAl, "svgimages/dashboards/currency.svg"),
             (btnKiralamaIptal, KayitIslemi.IptalEt, "svgimages/xaf/action_cancel.svg"),
+            (btnKiralamaFis, KayitIslemi.Fis, "svgimages/print/print.svg"),
             (btnGrafikAktar, KayitIslemi.GrafikAktar, "svgimages/export/exporttoimg.svg"),
             (btnPdfAktar, KayitIslemi.PdfAktar, "svgimages/export/exporttopdf.svg")
         ];

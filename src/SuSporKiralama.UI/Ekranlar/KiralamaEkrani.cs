@@ -50,7 +50,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
     public bool IslemGorunur(KayitIslemi islem) => islem switch
     {
         KayitIslemi.YeniKiralama or KayitIslemi.Rezervasyon or KayitIslemi.TeslimEt or KayitIslemi.IadeAl
-            or KayitIslemi.IptalEt => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
+            or KayitIslemi.IptalEt or KayitIslemi.Fis => _yetki.YetkisiVarMi(Islem.KiralamaIslemleri),
         KayitIslemi.OdemeAl => _yetki.YetkisiVarMi(Islem.OdemeAlma),
         KayitIslemi.Yenile or KayitIslemi.ExcelAktar => true,
         _ => false
@@ -62,6 +62,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         KayitIslemi.TeslimEt or KayitIslemi.IptalEt => Secili?.DurumDegeri == KiralamaDurumu.Rezerve,
         KayitIslemi.IadeAl => Secili?.DurumDegeri == KiralamaDurumu.Aktif,
         KayitIslemi.OdemeAl => Secili?.KalanBorc > 0, // borç yalnızca iadeden sonra oluşur
+        KayitIslemi.Fis => Secili is { DurumDegeri: not KiralamaDurumu.IptalEdildi },
         _ => true
     };
 
@@ -75,6 +76,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             case KayitIslemi.IadeAl: IadeAl(); break;
             case KayitIslemi.OdemeAl: OdemeAl(); break;
             case KayitIslemi.IptalEt: IptalEt(); break;
+            case KayitIslemi.Fis: if (Secili is { } satir) FisGoster(satir.Id); break;
             case KayitIslemi.Yenile: Yenile(); break;
             case KayitIslemi.ExcelAktar: EkranYardimcisi.ExcelAktar(gridControl, "Kiralamalar"); break;
         }
@@ -189,8 +191,10 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         using var form = _formAcici.Olustur<KiralamaFormu>();
         form.Yukle(mod);
         // Yeni kayıt hangi filtrede görünecekse o açılır ve kayıt seçili gelir.
-        if (form.ShowDialog(this) == DialogResult.OK)
-            Goster(mod == KiralamaModu.Rezervasyon ? KiralamaFiltresi.Rezerve : KiralamaFiltresi.Aktif, form.KayitId);
+        if (form.ShowDialog(this) != DialogResult.OK)
+            return;
+        Goster(mod == KiralamaModu.Rezervasyon ? KiralamaFiltresi.Rezerve : KiralamaFiltresi.Aktif, form.KayitId);
+        FisSor(form.KayitId);
     }
 
     private void TeslimEt()
@@ -202,7 +206,10 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         var depozito = _formAcici.Getir((IKiralamaServisi s) => s.IdIleGetir(satir.Id).AlinacakDepozito);
         if (EkranYardimcisi.Onayla($"{Ozet(satir)}\nAlınacak depozito: {depozito:c2}\n\nEkipmanlar müşteriye teslim edilsin mi?")
             && EkranYardimcisi.Dene(() => _formAcici.Calistir((IKiralamaServisi s) => s.TeslimEt(satir.Id))))
+        {
             Yenile();
+            FisSor(satir.Id);
+        }
     }
 
     private void IadeAl()
@@ -230,6 +237,7 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             XtraMessageBox.Show(this, sonuc, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         Yenile();
+        FisSor(satir.Id); // ödemeden sonra sorulur, alınan ödeme de fişte görünür
     }
 
     private void OdemeAl()
@@ -250,6 +258,20 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
             && EkranYardimcisi.Onayla($"{Ozet(satir)}\n\nBu rezervasyon iptal edilsin mi?")
             && EkranYardimcisi.Dene(() => _formAcici.Calistir((IKiralamaServisi s) => s.IptalEt(satir.Id))))
             Yenile();
+    }
+
+    // Kiralama, rezervasyon, teslim ve iade başarıyla bitince sorulur.
+    private void FisSor(int kiralamaId)
+    {
+        if (EkranYardimcisi.Onayla("Fiş yazdırılsın mı?"))
+            FisGoster(kiralamaId);
+    }
+
+    private void FisGoster(int kiralamaId)
+    {
+        using var form = _formAcici.Olustur<FisOnizlemeFormu>();
+        if (EkranYardimcisi.Dene(() => form.Yukle(kiralamaId)))
+            form.ShowDialog(this);
     }
 
     private static string Ozet(KiralamaSatiri satir) =>

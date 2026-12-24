@@ -6,7 +6,7 @@ public enum KayitIslemi
     Ekle, Duzenle, Sil, Yenile, ExcelAktar,
     FiyatGuncelle, DurumDegistir,       // Ekipman ekranı
     SifreDegistir, AktiflikDegistir,    // Personel ekranı
-    YeniKiralama, Rezervasyon, TeslimEt, IadeAl, OdemeAl, IptalEt, // Kiralamalar ekranı
+    YeniKiralama, Rezervasyon, TeslimEt, IadeAl, OdemeAl, IptalEt, Fis, // Kiralamalar ekranı
     GrafikAktar, PdfAktar               // Dashboard
 }
 
