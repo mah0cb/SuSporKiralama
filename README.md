@@ -66,7 +66,7 @@ dotnet ef database update -p src/SuSporKiralama.DataAccess
 |---|---|
 | `ConnectionStrings:SuSporKiralama` | Veritabanı bağlantısı (varsayılan LocalDB) |
 | `Claude` | Yapay zeka ayarları (aşağıda) |
-| `IsletmeAyarlari` | Açılış/kapanış saati (`"09:00"` / `"19:00"`); doluluk oranı bu saatlere göre hesaplanır |
+| `IsletmeAyarlari` | İşletme adı, adresi ve telefonu (fişin başlığında yazar); açılış/kapanış saati (`"09:00"` / `"19:00"`, doluluk oranı bu saatlere göre hesaplanır) |
 
 - Veritabanına ulaşılamazsa uygulama açılırken bağlantı dizesini ve LocalDB'yi kontrol etmenizi söyleyip kapanır.
 - Beklenmeyen hatalar `bin/.../logs/hata-yyyy-MM-dd.log` dosyasına yazılır (gitignore'da; API anahtarı loga girmez).
@@ -113,16 +113,39 @@ src/
 └─ SuSporKiralama.UI/           Windows Forms + DevExpress arayüzü
    ├─ Program.cs                Composition root: DI kayıtları, açılış kontrolleri
    ├─ Altyapi/                  Form açıcı (DI kapsamı), hata yönetimi, tema ayarı, ortak liste davranışı, PNG/PDF çıktısı
-   ├─ Formlar/                  Giriş formu, Ribbon ana form, ekle/düzenle, kiralama, iade ve ödeme formları
-   └─ Ekranlar/                 Ana formda sekme olarak açılan ekranlar (Dashboard, Kiralama, Ekipman, Müşteri, Personel)
+   ├─ Formlar/                  Giriş formu, Ribbon ana form, ekle/düzenle, kiralama, iade, ödeme ve fiş önizleme formları
+   ├─ Raporlar/                 Kiralama fişi (XtraReports)
+   ├─ Yerellestirme/            DevExpress metinlerinin Türkçeleri
+   └─ Ekranlar/                 Ana formda sekme olarak açılan ekranlar (Dashboard, Kiralama, Öneri, Ekipman, Müşteri, Personel)
 tests/SuSporKiralama.Tests/     xUnit testleri (bellekte SQLite, sahte HTTP)
 ```
 
 Referans yönü: `DataAccess → Entities`, `Business → DataAccess + Entities`, `YapayZeka → Business`, `UI → Business + YapayZeka + DataAccess + Entities`. Business ne YapayZeka'yı ne de UI'ı bilir. UI'da DataAccess yalnızca `Program.cs`'teki DI kayıtları için kullanılır; formlar yalnızca Business arayüzleriyle çalışır.
 
+## Kiralama fişi
+
+Kiralamalar ekranında bir kayıt seçip **Kayıt İşlemleri → Fiş** ile önizleme açılır; oradan yazdırılır veya PDF olarak kaydedilir. Yeni kiralama, rezervasyon, teslim ve iadeden (varsa ödemesinden) sonra uygulama "Fiş yazdırılsın mı?" diye de sorar.
+
+| Kiralamanın durumu | Belge | İçerik |
+|---|---|---|
+| Rezerve | Rezervasyon Belgesi | Planlanan tarihler, tahmini ücret, teslimde alınacak depozito |
+| Aktif | Teslim Fişi | Alınan depozito, tahmini ücret, kullanım kuralları, imza alanları |
+| Tamamlandı | İade Fişi | Ücret, hasarlar, ödemeler, iade edilen depozito, kalan borç |
+
+İptal edilmiş kiralamanın fişi yoktur. Üç belge aynı rapordur (`KiralamaFisiRaporu`), duruma göre bölümleri görünür. Tutarları `FisServisi` verir, rapor hesap yapmaz. Fişin başlığındaki işletme bilgileri `appsettings.json` içindeki `IsletmeAyarlari` bölümünden gelir.
+
 ## Yapay zeka özelliği
 
 Personel, müşterinin ihtiyacını serbest metinle (ör. "2 kişiyiz, ilk kez deneyeceğiz, sakin bir şey istiyoruz") ve kiralama aralığını girer; isteğe bağlı olarak kayıtlı bir müşteri seçer (deneyim seviyesi dikkate alınır). Sistem o aralıkta müsait ekipmanlardan bir paket, kısa bir açıklama ve güvenlik notu önerir. Öneri otomatik olarak kiralamaya dönüşmez; personel onaylar.
+
+**Ekranın kullanımı** (Ribbon → Yapay Zeka → Ekipman Önerisi)
+
+1. İsteğe bağlı olarak müşteriyi seçin, ihtiyacı yazın. Başlangıç boşsa "Şimdi" kabul edilir; bitiş için 1/2/4 saat ve Gün sonu düğmeleri vardır.
+2. **Öneri Al**'a basın. Yanıt beklenirken uygulama donmaz, **İptal** ile vazgeçilebilir.
+3. Sonuçta ekipmanlar, tahmini ücret, depozito, açıklama ve güvenlik notu görünür. Etiket önerinin kaynağını gösterir (Claude ya da kural tabanlı); sistemin yaptığı düzeltmeler ayrıca listelenir.
+4. **Bu öneriyle kiralama oluştur** dolu kiralama formunu açar. Başlangıç ileri bir zamansa rezervasyon formu açılır. Kaydedene kadar hiçbir şey kaydedilmez.
+
+Ekranın sağ üst köşesinde API anahtarının tanımlı olup olmadığı yazar; anahtarın kendisi gösterilmez.
 
 **Nasıl çalışır**
 
@@ -180,7 +203,7 @@ Proje, dönem boyunca 10 aşamada geliştirilmektedir.
 | Ara | Demo verisi (SQL loglama ve diyagramlar 10. aşamaya kaldı) | ✅ Tamamlandı |
 | 8a | Kiralama ekranları (liste, kiralama, teslim, iade, ödeme, iptal) | ✅ Tamamlandı |
 | 8b | Dashboard ve grafikler | ✅ Tamamlandı |
-| 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ⏳ Planlandı |
+| 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ✅ Tamamlandı |
 | 10 | Son düzenlemeler | ⏳ Planlandı |
 
 Her aşamanın kapsamı ve tamamlanma notları için: [docs/PLAN.md](docs/PLAN.md)

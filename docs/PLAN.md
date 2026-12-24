@@ -114,8 +114,18 @@ ChartControl ile dashboard: özet kutucukları, dört grafik, PNG ve PDF çıkt�
 
 **Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Aralıklar, boş ve ters aralık, altı kutucuk, iade ve ödeme sonrası yenileme, açık ve koyu temalar, dar pencere, PNG/PDF içeriği ve Personel rolü denendi. 322 test başarılı.
 
-## 9. Raporlar ve yapay zeka ekranı
+## 9. Raporlar ve yapay zeka ekranı — ✅ Tamamlandı
 XtraReports ile yazdırılabilir kiralama fişi (PDF dışa aktarma), yapay zeka öneri ekranı.
+
+**Not (24.12.2026):** Fiş verisini yeni `IFisServisi` verir; iade tutarları entity'den aynen gelir. Rezerve ve aktif kiralamada ücret "Tahmini Ücret" olarak görünür ve borç sayılmaz. İptal edilmiş kiralamanın fişi yoktur. İşletme adı, adresi ve telefonu `IsletmeAyarlari`'na eklendi. Yeni paket ve migration gerekmedi.
+
+**Fiş:** Rezervasyon Belgesi, Teslim Fişi ve İade Fişi tek rapordur (`KiralamaFisiRaporu`); bölümlerin görünürlüğü `Yukle` içinde duruma göre atanır. Önizleme `DocumentViewer` ve kısa bir Ribbon'dur. Yazdırmada Windows'un kendi penceresi kullanılır, çünkü DevExpress'in yazdırma penceresinin metinleri localizer'dan gelmiyor. Fiş, Kiralamalar ekranındaki butonla veya kiralama, rezervasyon, teslim ve iadeden sonraki soruyla açılır. "İşlemi yapan" kiralamayı başlatan personeldir; iadeyi alan personel veritabanında tutulmaz.
+
+**Öneri ekranı:** İstek kendi DI kapsamında ve arka planda çalışır (`FormAcici.GetirAsync`), arayüz donmaz. Aynı anda tek istek gider; İptal veya sekmenin kapanması isteği iptal eder. "Bu öneriyle kiralama oluştur" formu `KiralamaOnDoldurma` ile açar ve önerinin alındığı aralığı kullanır. Ekran API anahtarının yalnızca tanımlı olup olmadığını bilir.
+
+**Model:** `claude-sonnet-5-5` kaldı; durumu Active, en erken emeklilik tarihi 28.09.2027.
+
+**Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Üç fiş türü, PDF kaydetme, açık ve koyu temalar, dar pencere, anahtarsız öneri, öneriden kiralama ve rezervasyon, teslim ve iade denendi. İptal ve düzeltmeler sahte sağlayıcıyla denendi. API anahtarı olmadığı için gerçek Claude çağrısı yapılmadı. 334 test başarılı.
 
 ## 10. Son düzenlemeler
 Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması, sınıf diyagramı ve sınıf açıklamaları (ara aşamadan taşındı: SQL loglama ve diyagramlar).
