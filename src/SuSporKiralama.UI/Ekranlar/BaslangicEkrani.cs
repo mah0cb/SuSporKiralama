@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using SuSporKiralama.Business.Guvenlik;
+using SuSporKiralama.UI.Altyapi;
 
 namespace SuSporKiralama.UI.Ekranlar;
 
@@ -11,6 +12,6 @@ public partial class BaslangicEkrani : XtraUserControl
         InitializeComponent();
         Text = "Başlangıç";
         lblHosgeldiniz.Text = $"Hoş geldiniz, {oturum.AdSoyad}";
-        lblRol.Text = $"Rolünüz: {oturum.Rol}";
+        lblRol.Text = $"Rolünüz: {Metinler.Ad(oturum.Rol)}";
     }
 }

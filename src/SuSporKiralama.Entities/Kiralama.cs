@@ -87,7 +87,7 @@ public class Kiralama : BaseEntity
     /// <summary>Rezerve → Aktif: ekipmanlar müşteriye verilir, depozito alınır.</summary>
     public void TeslimEt(DateTime an)
     {
-        DurumOlmali(KiralamaDurumu.Rezerve, "teslim edilemez");
+        DurumOlmali(KiralamaDurumu.Rezerve, "Yalnızca rezerve durumdaki kiralama teslim edilebilir.");
         if (Detaylar.Count == 0)
             throw new InvalidOperationException("Ekipmanı olmayan kiralama teslim edilemez.");
         if (an >= PlanlananBitisZamani)
@@ -107,7 +107,7 @@ public class Kiralama : BaseEntity
     /// </summary>
     public void Tamamla(DateTime an)
     {
-        DurumOlmali(KiralamaDurumu.Aktif, "tamamlanamaz");
+        DurumOlmali(KiralamaDurumu.Aktif, "Yalnızca aktif durumdaki kiralamanın iadesi alınabilir.");
         if (an < BaslangicZamani)
             throw new InvalidOperationException("İade zamanı teslim zamanından önce olamaz.");
 
@@ -134,7 +134,7 @@ public class Kiralama : BaseEntity
     /// <summary>Rezerve → IptalEdildi. Aktif kiralama iptal edilemez, sadece iade alınabilir.</summary>
     public void IptalEt()
     {
-        DurumOlmali(KiralamaDurumu.Rezerve, "iptal edilemez");
+        DurumOlmali(KiralamaDurumu.Rezerve, "Yalnızca rezerve durumdaki kiralama iptal edilebilir.");
         Durum = KiralamaDurumu.IptalEdildi;
     }
 
@@ -162,9 +162,9 @@ public class Kiralama : BaseEntity
         return (mahsup, depozito - mahsup, hasarBedeli - mahsup);
     }
 
-    private void DurumOlmali(KiralamaDurumu beklenen, string islem)
+    private void DurumOlmali(KiralamaDurumu beklenen, string mesaj)
     {
         if (Durum != beklenen)
-            throw new InvalidOperationException($"{Durum} durumundaki kiralama {islem}.");
+            throw new InvalidOperationException(mesaj);
     }
 }

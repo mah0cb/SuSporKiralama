@@ -40,7 +40,7 @@ public partial class AnaForm : RibbonForm
 
         ButonlariHazirla();
         KayitButonlariniHazirla();
-        lblPersonel.Caption = $"{_oturum.AdSoyad} ({_oturum.Rol})";
+        lblPersonel.Caption = $"{_oturum.AdSoyad} ({Metinler.Ad(_oturum.Rol)})";
         lblVeritabani.Caption = $"Veritabanı: {bilgi.VeritabaniAdi}";
         SaatiGuncelle();
     }

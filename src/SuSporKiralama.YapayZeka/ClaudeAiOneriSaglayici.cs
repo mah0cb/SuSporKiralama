@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using SuSporKiralama.Business;
 using SuSporKiralama.Business.Oneri;
 
 namespace SuSporKiralama.YapayZeka;
@@ -90,10 +91,11 @@ public class ClaudeAiOneriSaglayici(HttpClient http, ClaudeAyarlari ayarlar) : I
     }
 
     // Müşteri metni ve ekipman listesi veri olarak (JSON) verilir; metin talimat gibi okunmasın.
+    // Enum'lar görünen adlarıyla gider: modelin yazdığı açıklama kullanıcıya gösterilir.
     private static string KullaniciMesaji(OneriGirdisi girdi) => JsonSerializer.Serialize(new
     {
         musteri_metni = girdi.MusteriMetni,
-        deneyim_seviyesi = girdi.Deneyim?.ToString(),
+        deneyim_seviyesi = girdi.Deneyim is { } deneyim ? GorunenAdlar.Ad(deneyim) : null,
         kiralama_suresi_saat = Math.Round(girdi.Sure.TotalHours, 1),
         musait_ekipmanlar = girdi.MusaitEkipmanlar.Select(e => new
         {
@@ -103,7 +105,7 @@ public class ClaudeAiOneriSaglayici(HttpClient http, ClaudeAyarlari ayarlar) : I
             ucret_birimi = e.UcretBirimi,
             uzunluk_cm = e.UzunlukCm,
             max_tasima_kg = e.MaxTasimaKg,
-            sup_tipi = e.SupTipi?.ToString(),
+            sup_tipi = e.SupTipi is { } tip ? GorunenAdlar.Ad(tip) : null,
             kisi_kapasitesi = e.KisiKapasitesi,
             beden = e.Beden?.ToString()
         })

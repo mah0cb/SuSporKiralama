@@ -57,7 +57,7 @@ public class PersonelServisiTestleri : IDisposable
         var hata = Assert.Throws<DogrulamaException>(() => _servis.Ekle("  ", "deniz", GecerliSifre, Rol.Personel));
 
         Assert.IsType<ArgumentException>(hata.InnerException);
-        Assert.Equal("AdSoyad boş olamaz.", hata.Message);
+        Assert.Equal("Ad soyad boş olamaz.", hata.Message);
     }
 
     [Fact]

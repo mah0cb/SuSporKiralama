@@ -31,19 +31,19 @@ public abstract class Ekipman : BaseEntity
     public string Kod
     {
         get => _kod;
-        set => _kod = Dogrula.BosOlamaz(value, nameof(Kod)).ToUpperInvariant();
+        set => _kod = Dogrula.BosOlamaz(value, "Ekipman kodu").ToUpperInvariant();
     }
 
     public string Marka
     {
         get => _marka;
-        set => _marka = Dogrula.BosOlamaz(value, nameof(Marka));
+        set => _marka = Dogrula.BosOlamaz(value, "Marka");
     }
 
     public string Model
     {
         get => _model;
-        set => _model = Dogrula.BosOlamaz(value, nameof(Model));
+        set => _model = Dogrula.BosOlamaz(value, "Model");
     }
 
     public EkipmanDurumu Durum { get; set; } = EkipmanDurumu.Musait;
@@ -52,13 +52,13 @@ public abstract class Ekipman : BaseEntity
     public decimal BirimUcret
     {
         get => _birimUcret;
-        set => _birimUcret = Dogrula.NegatifOlamaz(value, nameof(BirimUcret));
+        set => _birimUcret = Dogrula.NegatifOlamaz(value, "Birim ücret");
     }
 
     public decimal DepozitoTutari
     {
         get => _depozitoTutari;
-        set => _depozitoTutari = Dogrula.NegatifOlamaz(value, nameof(DepozitoTutari));
+        set => _depozitoTutari = Dogrula.NegatifOlamaz(value, "Depozito tutarı");
     }
 
     public ICollection<KiralamaDetay> KiralamaDetaylari { get; set; } = new List<KiralamaDetay>();
@@ -84,6 +84,6 @@ public abstract class Ekipman : BaseEntity
     {
         if (sure < TimeSpan.Zero)
             throw new ArgumentException("Kiralama süresi negatif olamaz.");
-        Dogrula.NegatifOlamaz(birimUcret, nameof(birimUcret));
+        Dogrula.NegatifOlamaz(birimUcret, "Birim ücret");
     }
 }

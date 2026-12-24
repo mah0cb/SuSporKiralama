@@ -103,7 +103,7 @@ public class KiralamaServisi(
         // Hasarlar detaylara eklenmeden önce kontrol edilir; aksi halde hata durumunda eklenen
         // hasar kayıtları bellekte kalırdı.
         if (kiralama.Durum != KiralamaDurumu.Aktif)
-            throw new IslemYapilamazException($"{kiralama.Durum} durumundaki kiralamanın iadesi alınamaz.");
+            throw new IslemYapilamazException($"{GorunenAdlar.Ad(kiralama.Durum)} durumundaki kiralamanın iadesi alınamaz.");
 
         var eklenecekler = new List<(KiralamaDetay Detay, HasarKaydi Hasar)>();
         foreach (var bilgi in hasarlar ?? [])

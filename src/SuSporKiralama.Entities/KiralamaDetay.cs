@@ -26,14 +26,14 @@ public class KiralamaDetay : BaseEntity
     public decimal UygulananBirimUcret
     {
         get => _uygulananBirimUcret;
-        set => _uygulananBirimUcret = Dogrula.NegatifOlamaz(value, nameof(UygulananBirimUcret));
+        set => _uygulananBirimUcret = Dogrula.NegatifOlamaz(value, "Uygulanan birim ücret");
     }
 
     // İade anında Ekipman.UcretHesapla(sure, UygulananBirimUcret) ile doldurulur.
     public decimal? HesaplananUcret
     {
         get => _hesaplananUcret;
-        set => _hesaplananUcret = value is null ? null : Dogrula.NegatifOlamaz(value.Value, nameof(HesaplananUcret));
+        set => _hesaplananUcret = value is null ? null : Dogrula.NegatifOlamaz(value.Value, "Hesaplanan ücret");
     }
 
     public ICollection<HasarKaydi> HasarKayitlari { get; set; } = new List<HasarKaydi>();

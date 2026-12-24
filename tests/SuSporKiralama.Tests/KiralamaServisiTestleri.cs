@@ -136,6 +136,17 @@ public class KiralamaServisiTestleri : IDisposable
     }
 
     [Fact]
+    public void IadeAl_TamamlanmisKiralama_MesajdaDurumTurkceYazar()
+    {
+        var kiralama = Kapidan(Saat(12));
+        _servis.IadeAl(kiralama.Id);
+
+        var hata = Assert.Throws<IslemYapilamazException>(() => _servis.IadeAl(kiralama.Id));
+
+        Assert.Equal("Tamamlandı durumundaki kiralamanın iadesi alınamaz.", hata.Message);
+    }
+
+    [Fact]
     public void TeslimEt_TamamlanmisKiralama_IslemYapilamaz()
     {
         var kiralama = Kapidan(Saat(12));

@@ -97,11 +97,11 @@ public class ClaudeAiOneriSaglayiciTestleri
         Assert.Equal("user", (string?)mesaj["role"]);
         var icerik = JsonNode.Parse((string)mesaj["content"]!)!;
         Assert.Equal(Girdi.MusteriMetni, (string?)icerik["musteri_metni"]);
-        Assert.Equal("Baslangic", (string?)icerik["deneyim_seviyesi"]);
+        Assert.Equal("Başlangıç", (string?)icerik["deneyim_seviyesi"]);
         Assert.Equal(3, (double)icerik["kiralama_suresi_saat"]!);
         var ekipmanlar = icerik["musait_ekipmanlar"]!.AsArray();
         Assert.Equal(["SUP-001", "KANO-001", "YLK-001"], ekipmanlar.Select(e => (string)e!["kod"]!));
-        Assert.Equal("Sisme", (string?)ekipmanlar[0]!["sup_tipi"]);
+        Assert.Equal("Şişme", (string?)ekipmanlar[0]!["sup_tipi"]);
         Assert.Equal(2, (int)ekipmanlar[1]!["kisi_kapasitesi"]!);
         Assert.Equal("M", (string?)ekipmanlar[2]!["beden"]);
         Assert.Equal(150m, (decimal)ekipmanlar[0]!["birim_ucret"]!);

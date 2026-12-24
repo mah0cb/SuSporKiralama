@@ -23,13 +23,13 @@ public class HasarKaydi : BaseEntity
     public string Aciklama
     {
         get => _aciklama;
-        set => _aciklama = Dogrula.BosOlamaz(value, nameof(Aciklama));
+        set => _aciklama = Dogrula.BosOlamaz(value, "Hasar açıklaması");
     }
 
     public decimal HasarBedeli
     {
         get => _hasarBedeli;
-        set => _hasarBedeli = Dogrula.NegatifOlamaz(value, nameof(HasarBedeli));
+        set => _hasarBedeli = Dogrula.NegatifOlamaz(value, "Hasar bedeli");
     }
 
     public DateTime KayitTarihi { get; set; } = DateTime.Now;

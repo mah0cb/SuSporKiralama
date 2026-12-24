@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using SuSporKiralama.Business;
 using SuSporKiralama.Business.Oneri;
 using SuSporKiralama.Entities;
 using SuSporKiralama.Entities.Soyut;
@@ -7,38 +8,12 @@ using SuSporKiralama.Entities.Soyut;
 namespace SuSporKiralama.UI.Altyapi;
 
 /// <summary>
-/// Enum değerlerinin ve ekipman türlerinin kullanıcıya gösterilen Türkçe adları.
-/// Kod içindeki adlar (ör. HizmetDisi) yalnızca burada okunabilir metne (Hizmet Dışı) çevrilir.
+/// Arayüzde gösterilen metinler: tür adları, süre, özellikler ve fiş başlığı. Enum adları iş kuralı
+/// mesajlarıyla aynı olsun diye Business'taki GorunenAdlar'dan gelir.
 /// </summary>
 public static class Metinler
 {
-    public static string Ad(Enum deger) => deger switch
-    {
-        EkipmanDurumu.Musait => "Müsait",
-        EkipmanDurumu.Kirada => "Kirada",
-        EkipmanDurumu.Bakimda => "Bakımda",
-        EkipmanDurumu.HizmetDisi => "Hizmet Dışı",
-        DeneyimSeviyesi.Baslangic => "Başlangıç",
-        DeneyimSeviyesi.Orta => "Orta",
-        DeneyimSeviyesi.Ileri => "İleri",
-        Rol.Admin => "Yönetici",
-        Rol.Personel => "Personel",
-        SupBoardTipi.Sisme => "Şişme",
-        SupBoardTipi.Sert => "Sert",
-        KiralamaDurumu.Rezerve => "Rezerve",
-        KiralamaDurumu.Aktif => "Aktif",
-        KiralamaDurumu.Tamamlandi => "Tamamlandı",
-        KiralamaDurumu.IptalEdildi => "İptal Edildi",
-        DepozitoDurumu.Alinmadi => "Alınmadı",
-        DepozitoDurumu.Alindi => "Alındı",
-        DepozitoDurumu.IadeEdildi => "İade Edildi",
-        DepozitoDurumu.KismenIadeEdildi => "Kısmen İade Edildi",
-        DepozitoDurumu.MahsupEdildi => "Mahsup Edildi",
-        OdemeTipi.Nakit => "Nakit",
-        OdemeTipi.KrediKarti => "Kredi Kartı",
-        OdemeTipi.Havale => "Havale",
-        _ => deger.ToString() // ör. beden: S, M, L, XL
-    };
+    public static string Ad(Enum deger) => GorunenAdlar.Ad(deger);
 
     /// <summary>Kiralamanın o anki durumunda basılan belgenin adı.</summary>
     public static string FisBasligi(KiralamaDurumu durum) => durum switch

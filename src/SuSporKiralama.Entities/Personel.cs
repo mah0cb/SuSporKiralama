@@ -21,21 +21,21 @@ public class Personel : BaseEntity
     public string AdSoyad
     {
         get => _adSoyad;
-        set => _adSoyad = Dogrula.BosOlamaz(value, nameof(AdSoyad));
+        set => _adSoyad = Dogrula.BosOlamaz(value, "Ad soyad");
     }
 
     /// <summary>Benzersiz; giriş sırasında büyük/küçük harf sorunu olmasın diye küçük harfe çevrilir.</summary>
     public string KullaniciAdi
     {
         get => _kullaniciAdi;
-        set => _kullaniciAdi = Dogrula.BosOlamaz(value, nameof(KullaniciAdi)).ToLowerInvariant();
+        set => _kullaniciAdi = Dogrula.BosOlamaz(value, "Kullanıcı adı").ToLowerInvariant();
     }
 
     /// <summary>Düz şifre asla saklanmaz; sadece PBKDF2 özeti tutulur.</summary>
     public string SifreHash
     {
         get => _sifreHash;
-        set => _sifreHash = Dogrula.BosOlamaz(value, nameof(SifreHash));
+        set => _sifreHash = Dogrula.BosOlamaz(value, "Şifre");
     }
 
     public Rol Rol { get; set; }

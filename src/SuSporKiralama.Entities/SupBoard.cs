@@ -21,13 +21,13 @@ public class SupBoard : Ekipman
     public int UzunlukCm
     {
         get => _uzunlukCm;
-        set => _uzunlukCm = Dogrula.PozitifOlmali(value, nameof(UzunlukCm));
+        set => _uzunlukCm = Dogrula.PozitifOlmali(value, "Uzunluk");
     }
 
     public int MaxTasimaKg
     {
         get => _maxTasimaKg;
-        set => _maxTasimaKg = Dogrula.PozitifOlmali(value, nameof(MaxTasimaKg));
+        set => _maxTasimaKg = Dogrula.PozitifOlmali(value, "Taşıma kapasitesi");
     }
 
     public SupBoardTipi Tip { get; set; }

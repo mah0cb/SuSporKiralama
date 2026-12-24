@@ -23,20 +23,20 @@ public class Musteri : BaseEntity
     public string Ad
     {
         get => _ad;
-        set => _ad = Dogrula.BosOlamaz(value, nameof(Ad));
+        set => _ad = Dogrula.BosOlamaz(value, "Ad");
     }
 
     public string Soyad
     {
         get => _soyad;
-        set => _soyad = Dogrula.BosOlamaz(value, nameof(Soyad));
+        set => _soyad = Dogrula.BosOlamaz(value, "Soyad");
     }
 
     /// <summary>Benzersiz; müşteriyi bulmak için kullanılır.</summary>
     public string Telefon
     {
         get => _telefon;
-        set => _telefon = Dogrula.BosOlamaz(value, nameof(Telefon));
+        set => _telefon = Dogrula.BosOlamaz(value, "Telefon");
     }
 
     /// <summary>Opsiyonel; girilirse geçerli bir e-posta adresi olmalıdır.</summary>

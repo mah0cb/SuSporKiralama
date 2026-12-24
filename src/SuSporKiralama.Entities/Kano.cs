@@ -18,7 +18,7 @@ public class Kano : Ekipman
     public int KisiKapasitesi
     {
         get => _kisiKapasitesi;
-        set => _kisiKapasitesi = Dogrula.PozitifOlmali(value, nameof(KisiKapasitesi));
+        set => _kisiKapasitesi = Dogrula.PozitifOlmali(value, "Kişi kapasitesi");
     }
 
     public override int TasidigiKisiSayisi => KisiKapasitesi;
