@@ -42,4 +42,15 @@ public sealed class FormAcici(IServiceScopeFactory scopeFactory)
         using var scope = scopeFactory.CreateScope();
         return islem(scope.ServiceProvider.GetRequiredService<TServis>());
     }
+
+    /// <summary>
+    /// Uzun süren iş için: servis arka plan iş parçacığında çalışır, arayüz donmaz (veritabanı sorguları dahil).
+    /// Kapsam ve DbContext yalnızca o işe aittir, iş bitince kapanır.
+    /// </summary>
+    public Task<TSonuc> GetirAsync<TServis, TSonuc>(Func<TServis, Task<TSonuc>> islem) where TServis : notnull =>
+        Task.Run(async () =>
+        {
+            await using var scope = scopeFactory.CreateAsyncScope();
+            return await islem(scope.ServiceProvider.GetRequiredService<TServis>());
+        });
 }

@@ -115,7 +115,6 @@ internal static class Program
         servisler.AddSingleton<GirisDenemeSayaci>();
         servisler.AddSingleton(TimeProvider.System);
         servisler.AddSingleton(IsletmeAyarlariniOku(ayarlar));
-        servisler.AddSingleton(new UygulamaBilgisi(new SqlConnectionStringBuilder(baglantiDizesi).InitialCatalog));
         servisler.AddSingleton<FormAcici>();
 
         // Yapay zeka: Claude denenir, olmazsa kural tabanlı öneriye geçilir (Decorator).
@@ -123,6 +122,8 @@ internal static class Program
         var claudeAyarlari = ClaudeAyarlari.Yukle(klasor);
         HataYoneticisi.GizliDeger = claudeAyarlari.ApiAnahtari; // anahtar hiçbir koşulda loga girmesin
         servisler.AddSingleton(claudeAyarlari);
+        servisler.AddSingleton(new UygulamaBilgisi(new SqlConnectionStringBuilder(baglantiDizesi).InitialCatalog,
+            claudeAyarlari.AnahtarVar, claudeAyarlari.Model));
         servisler.AddSingleton<IAiOneriSaglayici>(sp => new YedekliOneriSaglayici(
             new ClaudeAiOneriSaglayici(new HttpClient(), claudeAyarlari),
             new KuralTabanliOneriSaglayici(),
@@ -156,6 +157,7 @@ internal static class Program
         servisler.AddTransient<IadeFormu>();
         servisler.AddTransient<OdemeFormu>();
         servisler.AddTransient<FisOnizlemeFormu>();
+        servisler.AddTransient<OneriEkrani>();
         servisler.AddTransient<PersonelEkrani>();
         servisler.AddTransient<PersonelFormu>();
         servisler.AddTransient<SifreFormu>();

@@ -1,3 +1,4 @@
+using SuSporKiralama.Business.Oneri;
 using System.Globalization;
 using SuSporKiralama.Business.Raporlar;
 using SuSporKiralama.Entities;
@@ -87,6 +88,13 @@ public sealed class MusaitEkipmanSatiri
         BirimUcret = e.BirimUcret,
         Depozito = e.DepozitoTutari
     };
+}
+
+/// <summary>Öneri ekranındaki önerilen ekipman.</summary>
+public sealed record OneriSatiri(string Kod, string Tur, string Ozellikler, decimal TahminiUcret, decimal Depozito)
+{
+    public static OneriSatiri Olustur(OnerilenEkipman e) => new(
+        e.Kod, Metinler.TurAdi(e.Tur), Metinler.Ozellikler(e.Ozet), e.TahminiUcret, e.Depozito);
 }
 
 /// <summary>İade formundaki ekipman satırı: hasar alanlarını kullanıcı girer, ücret ve durum önizlemeden gelir.</summary>
