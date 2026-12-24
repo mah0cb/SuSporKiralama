@@ -125,7 +125,7 @@ XtraReports ile yazdırılabilir kiralama fişi (PDF dışa aktarma), yapay zeka
 
 **Model:** `claude-sonnet-5-5` kaldı; durumu Active, en erken emeklilik tarihi 28.09.2027.
 
-**Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Üç fiş türü, PDF kaydetme, açık ve koyu temalar, dar pencere, anahtarsız öneri, öneriden kiralama ve rezervasyon, teslim ve iade denendi. İptal ve düzeltmeler sahte sağlayıcıyla denendi. API anahtarı olmadığı için gerçek Claude çağrısı yapılmadı. 334 test başarılı.
+**Deneme:** gerçek ana form, gerçek DI ve LocalDB ile süreç içinden sürüldü; yalnızca uygulama pencerelerinin görüntüsü alındı. Üç fiş türü, PDF kaydetme, açık ve koyu temalar, dar pencere, anahtarsız öneri, öneriden kiralama ve rezervasyon, teslim ve iade denendi. İptal ve düzeltmeler sahte sağlayıcıyla denendi. Gerçek Claude çağrısı sonradan API anahtarıyla elle denendi ve çalıştı (ekran görüntüleri: `a9-06c-claude-onerisi.png`, `a9-06d-musait-olmayan-istek.png`). 334 test başarılı.
 
 ## 10. Son düzenlemeler
 Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son hali, yazılı rapor için ER şeması, sınıf diyagramı ve sınıf açıklamaları (ara aşamadan taşındı: SQL loglama ve diyagramlar).
