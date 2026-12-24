@@ -39,6 +39,14 @@ public static class Metinler
         _ => deger.ToString() // ör. beden: S, M, L, XL
     };
 
+    /// <summary>Kiralamanın o anki durumunda basılan belgenin adı.</summary>
+    public static string FisBasligi(KiralamaDurumu durum) => durum switch
+    {
+        KiralamaDurumu.Rezerve => "Rezervasyon Belgesi",
+        KiralamaDurumu.Aktif => "Teslim Fişi",
+        _ => "İade Fişi"
+    };
+
     /// <summary>Süre dakikaya kadar okunur biçimde, ör. "1 gün 2 sa 15 dk"; sıfırsa "0 dk".</summary>
     public static string Sure(TimeSpan sure)
     {
