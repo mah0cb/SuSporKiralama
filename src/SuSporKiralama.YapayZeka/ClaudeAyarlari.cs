@@ -11,9 +11,9 @@ public sealed class ClaudeAyarlari
 {
     public const string OrtamDegiskeni = "ANTHROPIC_API_KEY";
 
-    // NOT: Varsayılan model Sonnet 5.5: "Fast" gecikme sınıfında ve $2/$10 (milyon token) ile hızlı ve
-    // görece ucuz. Daha ucuz Haiku 4.5 seçilmedi; Ekim 2026 ortasında emekliye ayrılabilir
-    // ("not sooner than 15.10.2026"). Kısa bir seçim işi olduğu için düşünme eforu "low".
+    // NOT: Varsayılan model Sonnet 5.5 (24.12.2026'da kontrol edildi: etkin, 28.09.2027'den önce emekliye
+    // ayrılmayacak; $2/$10, milyon token). Haiku 5.5 daha ucuz ($0,10/$0,50'den başlar) ve ayardan
+    // seçilebilir. Kısa bir seçim işi olduğu için düşünme eforu "low".
     public const string VarsayilanModel = "claude-sonnet-5-5";
     public const string VarsayilanEfor = "low";
     public static readonly TimeSpan VarsayilanZamanAsimi = TimeSpan.FromSeconds(20);

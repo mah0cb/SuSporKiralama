@@ -158,7 +158,7 @@ setx ANTHROPIC_API_KEY "sk-ant-..."
 | Ayar | Varsayılan | Açıklama |
 |---|---|---|
 | `Claude:ApiAnahtari` | boş | `ANTHROPIC_API_KEY` tanımlıysa o kullanılır |
-| `Claude:Model` | `claude-sonnet-5-5` | Hızlı ve görece ucuz. Daha ucuz `claude-haiku-4-5` 15.10.2026'dan sonra emekliye ayrılabilir |
+| `Claude:Model` | `claude-sonnet-5-5` | Hızlı ve görece ucuz; en erken 28.09.2027'de emekliye ayrılır. Daha ucuz seçenek: `claude-haiku-5-5` |
 | `Claude:Efor` | `low` | Haiku 4.5 gibi effort desteklemeyen modellerde boş bırakın |
 | `Claude:ZamanAsimiSaniye` | `20` | Bu süre dolarsa kural tabanlı öneriye geçilir |
 
