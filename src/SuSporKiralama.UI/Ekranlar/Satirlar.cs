@@ -1,5 +1,5 @@
-using SuSporKiralama.Business.Oneri;
 using System.Globalization;
+using SuSporKiralama.Business.Oneri;
 using SuSporKiralama.Business.Raporlar;
 using SuSporKiralama.Entities;
 using SuSporKiralama.Entities.Soyut;

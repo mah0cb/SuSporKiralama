@@ -10,7 +10,7 @@ namespace SuSporKiralama.DataAccess.Repository;
 /// </summary>
 public class EfRepository<T>(SuSporKiralamaDbContext context) : IRepository<T> where T : BaseEntity
 {
-    // Alt sınıflar (ileride özel repository gerekirse) context'e erişebilsin diye protected.
+    // protected: özel sorgu gerektiren bir alt repository context'e erişebilir.
     protected readonly SuSporKiralamaDbContext Context = context;
     protected DbSet<T> Set => Context.Set<T>();
 

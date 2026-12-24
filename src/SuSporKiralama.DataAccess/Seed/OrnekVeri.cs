@@ -115,7 +115,7 @@ public static class OrnekVeri
 
         kiralamalar.Add(Odenmis(Tamamlanmis(burak, admin, Gun(1, 10), 2, null, sup[0], ylk[8]), OdemeTipi.KrediKarti));
 
-        // Borcu kapanmamış iade: 1000 TL'nin 500 TL'si ödendi (8. aşamadaki ödeme alma için örnek).
+        // Borcu kapanmamış iade: 1000 TL'nin 500 TL'si ödendi (ödeme alma ekranı için örnek).
         var borclu = Tamamlanmis(ayse, personel, Gun(1, 15), 4, null, kano[2], ylk[6], ylk[2]);
         Ode(borclu, 500m, OdemeTipi.Nakit, borclu.GercekBitisZamani!.Value, "Kalanı sonra ödenecek");
         kiralamalar.Add(borclu);

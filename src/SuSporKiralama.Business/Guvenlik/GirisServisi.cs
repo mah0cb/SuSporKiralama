@@ -11,7 +11,6 @@ namespace SuSporKiralama.Business.Guvenlik;
 /// </summary>
 public class GirisServisi(IRepository<Personel> personelRepository, Oturum oturum, GirisDenemeSayaci sayac) : IGirisServisi
 {
-
     // Hatalı kullanıcı adı ile hatalı şifre aynı mesajı alır; hangisinin yanlış olduğu belli olmaz.
     public const string HataliGirisMesaji = "Kullanıcı adı veya şifre hatalı.";
 

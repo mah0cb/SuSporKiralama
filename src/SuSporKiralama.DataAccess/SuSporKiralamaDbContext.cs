@@ -7,7 +7,7 @@ namespace SuSporKiralama.DataAccess;
 
 /// <summary>
 /// Uygulamanın veritabanı oturumu. Ayarlar (bağlantı dizesi vb.) dışarıdan
-/// DbContextOptions ile verilir; böylece ileride UI katmanında DI ile oluşturulabilir.
+/// DbContextOptions ile verilir; böylece UI DI ile, testler SQLite ile oluşturur.
 /// </summary>
 public class SuSporKiralamaDbContext(DbContextOptions<SuSporKiralamaDbContext> options) : DbContext(options)
 {

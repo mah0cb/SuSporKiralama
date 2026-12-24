@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using SuSporKiralama.Entities;
 
 namespace SuSporKiralama.Tests;
 

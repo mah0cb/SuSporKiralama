@@ -23,7 +23,7 @@ public class KiralamaConfiguration : IEntityTypeConfiguration<Kiralama>
             .HasForeignKey(k => k.PersonelId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Müsaitlik ve rapor sorguları durum ve tarihe göre filtreleyecek.
+        // Müsaitlik ve rapor sorguları durum ve tarihe göre filtreler.
         builder.HasIndex(k => new { k.Durum, k.BaslangicZamani });
     }
 }

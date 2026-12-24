@@ -6,7 +6,7 @@ namespace SuSporKiralama.DataAccess;
 
 /// <summary>
 /// Sadece "dotnet ef" komutları (migration, database update) için kullanılır.
-/// Henüz UI projesi olmadığından EF araçları DbContext'i bu sınıf üzerinden oluşturur.
+/// Komutlar UI projesine bağlı kalmasın diye EF araçları DbContext'i bu sınıf üzerinden oluşturur.
 /// Bağlantı dizesi koda gömülmez; proje klasöründeki appsettings.json'dan okunur.
 /// </summary>
 public class SuSporKiralamaDbContextFactory : IDesignTimeDbContextFactory<SuSporKiralamaDbContext>

@@ -6,7 +6,7 @@ using SuSporKiralama.Entities.Soyut;
 namespace SuSporKiralama.Business.Servisler;
 
 /// <summary>
-/// Ayrı bir servis: kiralama servisi ve 5. aşamadaki yapay zeka önerisi yalnızca
+/// Ayrı bir servis: kiralama servisi ve yapay zeka önerisi yalnızca
 /// müsaitliğe ihtiyaç duyar, kiralama işlemlerine bağımlı olmaları gerekmez.
 /// "Şimdi" TimeProvider'dan alınır; testlerde zaman FakeTimeProvider ile kontrol edilir.
 /// </summary>

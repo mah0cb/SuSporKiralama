@@ -8,7 +8,7 @@ namespace SuSporKiralama.Entities;
 ///   Rezerve --TeslimEt--> Aktif --Tamamla--> Tamamlandi
 ///   Rezerve --IptalEt--> IptalEdildi
 /// Geçersiz bir geçişte InvalidOperationException fırlatılır. Kurallar entity'de durur;
-/// böylece servis, seed veya ileride UI fark etmeksizin "Durum = ..." ile atlanamaz.
+/// böylece servis, seed veya UI fark etmeksizin "Durum = ..." ile atlanamaz.
 /// </summary>
 public class Kiralama : BaseEntity
 {
