@@ -138,6 +138,7 @@ internal static class Program
         servisler.AddScoped<IPersonelServisi, PersonelServisi>();
         servisler.AddScoped<IMusaitlikServisi, MusaitlikServisi>();
         servisler.AddScoped<IKiralamaServisi, KiralamaServisi>();
+        servisler.AddScoped<IFisServisi, FisServisi>();
         servisler.AddScoped<IRaporServisi, RaporServisi>();
         servisler.AddScoped<IOneriServisi, OneriServisi>();
 
