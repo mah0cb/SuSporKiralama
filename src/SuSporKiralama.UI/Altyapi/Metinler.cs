@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using SuSporKiralama.Business.Oneri;
 using SuSporKiralama.Entities;
 using SuSporKiralama.Entities.Soyut;
 
@@ -69,11 +70,14 @@ public static class Metinler
     };
 
     /// <summary>Türe özel bilgiler tek satırda, ör. "320 cm · 120 kg · Şişme".</summary>
-    public static string Ozellikler(Ekipman ekipman) => ekipman switch
+    public static string Ozellikler(Ekipman ekipman) => Ozellikler(EkipmanOzeti.Olustur(ekipman));
+
+    /// <summary>Öneri sonucundaki ekipman için aynı metin; öneride entity değil özeti gelir.</summary>
+    public static string Ozellikler(EkipmanOzeti ozet) => ozet switch
     {
-        SupBoard s => $"{s.UzunlukCm} cm · {s.MaxTasimaKg} kg · {Ad(s.Tip)}",
-        Kano k => $"{k.KisiKapasitesi} kişilik",
-        CanYelegi y => $"Beden {y.Beden}",
+        { SupTipi: { } tip } => $"{ozet.UzunlukCm} cm · {ozet.MaxTasimaKg} kg · {Ad(tip)}",
+        { KisiKapasitesi: { } kisi } => $"{kisi} kişilik",
+        { Beden: { } beden } => $"Beden {beden}",
         _ => ""
     };
 

@@ -60,7 +60,7 @@ public class OneriServisi(
 
         // Ücret modelden alınmaz: her ekipman kendi türüne göre hesaplar (polimorfizm).
         var ekipmanlar = secilen
-            .Select(e => new OnerilenEkipman(e.Id, e.Kod, e.GetType().Name, e.UcretHesapla(sure), e.DepozitoTutari))
+            .Select(e => new OnerilenEkipman(e.Id, EkipmanOzeti.Olustur(e), e.UcretHesapla(sure), e.DepozitoTutari))
             .ToList();
 
         return new OneriSonucu(

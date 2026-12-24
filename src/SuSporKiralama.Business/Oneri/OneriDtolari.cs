@@ -56,8 +56,15 @@ public record HamOneri(
     string Saglayici,
     string? Uyari = null);
 
-/// <summary>Id, öneri arayüzde onaylanınca kiralamaya aktarılabilsin diye taşınır.</summary>
-public record OnerilenEkipman(int Id, string Kod, string Tur, decimal TahminiUcret, decimal Depozito);
+/// <summary>
+/// Id, öneri arayüzde onaylanınca kiralamaya aktarılabilsin diye; Ozet, türe özgü özellikler (uzunluk,
+/// kapasite, beden) ekranda gösterilebilsin diye taşınır.
+/// </summary>
+public record OnerilenEkipman(int Id, EkipmanOzeti Ozet, decimal TahminiUcret, decimal Depozito)
+{
+    public string Kod => Ozet.Kod;
+    public string Tur => Ozet.Tur;
+}
 
 /// <summary>
 /// Doğrulanmış öneri. Ücret ve depozito sağlayıcıdan değil, UcretHesapla ile hesaplanır.

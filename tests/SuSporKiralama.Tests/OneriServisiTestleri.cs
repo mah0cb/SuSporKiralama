@@ -67,6 +67,16 @@ public class OneriServisiTestleri : IDisposable
 
     private static List<string> Kodlar(OneriSonucu sonuc) => sonuc.Ekipmanlar.Select(e => e.Kod).ToList();
 
+    [Fact]
+    public async Task OnerilenEkipmanlar_TureOzguOzellikleriyleGelir()
+    {
+        var sonuc = await Oner(Ham(2, "SUP-001", "KANO-001", "YLK-001", "YLK-002"));
+
+        Assert.Equal((_sup.Id, _sup.UzunlukCm), (sonuc.Ekipmanlar[0].Id, sonuc.Ekipmanlar[0].Ozet.UzunlukCm));
+        Assert.Equal((nameof(Kano), 2), (sonuc.Ekipmanlar[1].Tur, sonuc.Ekipmanlar[1].Ozet.KisiKapasitesi));
+        Assert.NotNull(sonuc.Ekipmanlar[2].Ozet.Beden);
+    }
+
     // --- Yetki ve girdi ---
 
     [Fact]
