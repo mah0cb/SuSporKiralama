@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -131,7 +132,14 @@ internal static class Program
             sp.GetRequiredService<TimeProvider>()));
 
         // --- Her form/ekran kapsamında (scoped): kendi DbContext'i ve ona bağlı nesneler ---
-        servisler.AddDbContext<SuSporKiralamaDbContext>(o => o.UseSqlServer(baglantiDizesi));
+        // SQL loglama ayardan açılır; Trace çıktısı Visual Studio'nun Çıktı penceresinde görünür (Release'te de).
+        var sqlLogla = bool.TryParse(ayarlar["Veritabani:SqlLogla"], out var acik) && acik;
+        servisler.AddDbContext<SuSporKiralamaDbContext>(o =>
+        {
+            o.UseSqlServer(baglantiDizesi);
+            if (sqlLogla)
+                o.SqlLogla(sql => Trace.WriteLine(sql, "SQL"));
+        });
         servisler.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
         servisler.AddScoped<IGirisServisi, GirisServisi>();
         servisler.AddScoped<IMusteriServisi, MusteriServisi>();
