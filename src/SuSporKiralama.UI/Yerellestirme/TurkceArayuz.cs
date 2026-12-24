@@ -1,4 +1,5 @@
 using System.Globalization;
+using DevExpress.Dialogs.Core.Localization;
 using DevExpress.Utils.Filtering.Internal;
 using DevExpress.XtraBars.Localization;
 using DevExpress.XtraEditors.Controls;
@@ -33,5 +34,6 @@ public static class TurkceArayuz
         FilteringLocalizer.Active = new TurkceFiltreLocalizer();
         FilterUIElementLocalizer.Active = new TurkceFiltreArayuzuLocalizer();
         PreviewLocalizer.Active = new TurkceOnizlemeLocalizer();
+        DialogsLocalizer.Active = new TurkceDosyaPenceresiLocalizer();
     }
 }
