@@ -180,7 +180,7 @@ namespace SuSporKiralama.UI.Formlar
             btnEkipmanOnerisi.Id = 10;
             btnEkipmanOnerisi.Name = "btnEkipmanOnerisi";
             btnEkipmanOnerisi.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnEkipmanOnerisi.ItemClick += YerTutucu_ItemClick;
+            btnEkipmanOnerisi.ItemClick += btnEkipmanOnerisi_ItemClick;
             //
             // btnCikisYap
             //

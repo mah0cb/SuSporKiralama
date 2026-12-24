@@ -4,7 +4,6 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Alerter;
 using DevExpress.XtraBars.Docking2010.Views;
 using DevExpress.XtraBars.Ribbon;
-using DevExpress.XtraEditors;
 using SuSporKiralama.Business.Guvenlik;
 using SuSporKiralama.Business.Servisler;
 using SuSporKiralama.Entities;
@@ -220,11 +219,6 @@ public partial class AnaForm : RibbonForm
         KiralamalariAc(KiralamaFiltresi.Gecikmis);
     }
 
-    // Henüz yapılmamış ekranların ortak davranışı; ekranlar eklendikçe ilgili buton kendi işleyicisine bağlanır.
-    private void YerTutucu_ItemClick(object sender, ItemClickEventArgs e) =>
-        XtraMessageBox.Show($"{e.Item.Caption}: Bu ekran sonraki aşamada eklenecek.", "Bilgi",
-            MessageBoxButtons.OK, MessageBoxIcon.Information);
-
     /// <summary>Kiralamalar ekranını verilen filtreyle açar; açıksa öne getirip filtresini değiştirir.</summary>
     private KiralamaEkrani KiralamalariAc(KiralamaFiltresi filtre)
     {
@@ -244,6 +238,23 @@ public partial class AnaForm : RibbonForm
         ekran.EkipmanlarIstendi -= EkipmanlariAc;
         ekran.KiralamalarIstendi += KiralamaKutucugu_Tiklandi;
         ekran.EkipmanlarIstendi += EkipmanlariAc;
+    }
+
+    private OneriEkrani OneriAc()
+    {
+        var ekran = (OneriEkrani)EkraniAc<OneriEkrani>().Control;
+        ekran.KiralamaIstendi -= OneridenKiralamaAc;
+        ekran.KiralamaIstendi += OneridenKiralamaAc;
+        return ekran;
+    }
+
+    // Dolu form Kiralamalar ekranının üstünde açılır: kaydedilince kayıt listede seçili gelir ve fiş sorulur.
+    // Formdan vazgeçilirse öneri ekranına dönülür.
+    private void OneridenKiralamaAc(KiralamaModu mod, KiralamaOnDoldurma onDoldurma)
+    {
+        var filtre = mod == KiralamaModu.Rezervasyon ? KiralamaFiltresi.Rezerve : KiralamaFiltresi.Aktif;
+        if (!KiralamalariAc(filtre).KiralamaFormuAc(mod, onDoldurma))
+            OneriAc();
     }
 
     private void KiralamaKutucugu_Tiklandi(KiralamaFiltresi filtre) => KiralamalariAc(filtre);
@@ -266,6 +277,8 @@ public partial class AnaForm : RibbonForm
         KiralamalariAc(KiralamaFiltresi.Aktif);
 
     private void btnDashboard_ItemClick(object sender, ItemClickEventArgs e) => DashboardAc();
+
+    private void btnEkipmanOnerisi_ItemClick(object sender, ItemClickEventArgs e) => OneriAc();
 
     private void btnEkipmanlar_ItemClick(object sender, ItemClickEventArgs e) => EkraniAc<EkipmanEkrani>();
 

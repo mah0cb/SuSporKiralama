@@ -186,15 +186,17 @@ public partial class KiralamaEkrani : XtraUserControl, IKayitEkrani
         }
     }
 
-    private void KiralamaFormuAc(KiralamaModu mod)
+    /// <summary>Kiralama formunu (verilirse dolu) açar. Kaydedilmeden kapatılırsa false döner.</summary>
+    public bool KiralamaFormuAc(KiralamaModu mod, KiralamaOnDoldurma? onDoldurma = null)
     {
         using var form = _formAcici.Olustur<KiralamaFormu>();
-        form.Yukle(mod);
+        form.Yukle(mod, onDoldurma);
         // Yeni kayıt hangi filtrede görünecekse o açılır ve kayıt seçili gelir.
         if (form.ShowDialog(this) != DialogResult.OK)
-            return;
+            return false;
         Goster(mod == KiralamaModu.Rezervasyon ? KiralamaFiltresi.Rezerve : KiralamaFiltresi.Aktif, form.KayitId);
         FisSor(form.KayitId);
+        return true;
     }
 
     private void TeslimEt()
