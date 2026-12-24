@@ -1003,7 +1003,7 @@ namespace SuSporKiralama.UI.Raporlar
             hucIadeMahsup.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DepozitoMahsubu]") });
             hucIadeMahsup.Name = "hucIadeMahsup";
             hucIadeMahsup.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            hucIadeMahsup.TextFormatString = "-{0:c2}";
+            hucIadeMahsup.TextFormatString = "{0:-₺#,##0.00;;₺0.00}";
             hucIadeMahsup.Weight = 130D;
             //
             // tblUcretSatir4
@@ -1023,7 +1023,7 @@ namespace SuSporKiralama.UI.Raporlar
             hucIadeOdenen.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[OdenenToplam]") });
             hucIadeOdenen.Name = "hucIadeOdenen";
             hucIadeOdenen.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            hucIadeOdenen.TextFormatString = "-{0:c2}";
+            hucIadeOdenen.TextFormatString = "{0:-₺#,##0.00;;₺0.00}";
             hucIadeOdenen.Weight = 130D;
             //
             // tblUcretSatir5
