@@ -344,7 +344,12 @@ namespace SuSporKiralama.UI.Ekranlar
             // chartEnCok
             //
             chartEnCok.CrosshairEnabled = DevExpress.Utils.DefaultBoolean.False;
+            diyagramEnCok.AxisX.Label.DXFont = new DevExpress.Drawing.DXFont("Tahoma", 7.5F);
+            diyagramEnCok.AxisX.Label.ResolveOverlappingOptions.AllowHide = false;
+            diyagramEnCok.AxisX.Label.ResolveOverlappingOptions.AllowRotate = false;
+            diyagramEnCok.AxisX.Label.ResolveOverlappingOptions.AllowStagger = false;
             diyagramEnCok.AxisX.QualitativeScaleOptions.AutoGrid = false;
+            diyagramEnCok.AxisX.QualitativeScaleOptions.GridSpacing = 1D;
             diyagramEnCok.AxisX.Reverse = true;
             diyagramEnCok.Rotated = true;
             diyagramEnCok.AxisY.Visibility = DevExpress.Utils.DefaultBoolean.False;
@@ -377,7 +382,7 @@ namespace SuSporKiralama.UI.Ekranlar
             // chartDoluluk
             //
             chartDoluluk.CrosshairEnabled = DevExpress.Utils.DefaultBoolean.False;
-            diyagramDoluluk.AxisY.Visibility = DevExpress.Utils.DefaultBoolean.False;
+            diyagramDoluluk.AxisY.Label.TextPattern = "{V:%0.##}";
             chartDoluluk.Diagram = diyagramDoluluk;
             chartDoluluk.EmptyChartText.Text = "Bu aralıkta veri yok";
             chartDoluluk.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
