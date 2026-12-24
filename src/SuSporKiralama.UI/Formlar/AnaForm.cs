@@ -173,6 +173,14 @@ public partial class AnaForm : RibbonForm
         AktifKayitEkrani?.EkranaDonuldu();
     }
 
+    // Form kapanırken sekmeler tek tek sökülür ve sıradaki sekme "etkinleşir". Oturum kapandığı için
+    // o ekranın yenilenmesi "önce giriş yapmalısınız" uyarısı verirdi; kapanışta artık dinlenmez.
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        tabbedView.DocumentActivated -= tabbedView_DocumentActivated;
+        base.OnFormClosed(e);
+    }
+
     private void tabbedView_DocumentClosed(object sender, DocumentEventArgs e) => KayitSayfasiniGuncelle();
 
     /// <summary>

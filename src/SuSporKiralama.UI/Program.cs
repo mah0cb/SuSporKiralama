@@ -220,10 +220,11 @@ internal static class Program
                 ? $"Veritabanının tabloları eksik veya eski.\n\n{olusturma}"
                 : null;
         }
-        catch (SqlException hata)
+        // EF bazı bağlantı hatalarını InvalidOperationException içine sarar; asıl hata içindedir.
+        catch (Exception hata) when ((hata as SqlException ?? hata.InnerException) is SqlException sqlHatasi)
         {
             HataYoneticisi.Kaydet(hata);
-            return hata.Number == veritabaniYok
+            return sqlHatasi.Number == veritabaniYok
                 ? $"Veritabanı bulunamadı veya açılamadı.\n\nVeritabanı henüz oluşturulmadıysa: {olusturma}"
                 : "Veritabanı sunucusuna bağlanılamadı.\n\nappsettings.json'daki bağlantı dizesini ve LocalDB'nin kurulu " +
                   "olduğunu kontrol edin (komut satırında: sqllocaldb info).";
