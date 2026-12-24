@@ -4,6 +4,7 @@ using DevExpress.XtraBars.Localization;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Localization;
 using DevExpress.XtraLayout.Localization;
+using DevExpress.XtraPrinting.Localization;
 
 namespace SuSporKiralama.UI.Yerellestirme;
 
@@ -31,5 +32,6 @@ public static class TurkceArayuz
         LayoutLocalizer.Active = new TurkceLayoutLocalizer();
         FilteringLocalizer.Active = new TurkceFiltreLocalizer();
         FilterUIElementLocalizer.Active = new TurkceFiltreArayuzuLocalizer();
+        PreviewLocalizer.Active = new TurkceOnizlemeLocalizer();
     }
 }
