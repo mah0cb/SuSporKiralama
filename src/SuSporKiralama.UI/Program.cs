@@ -161,14 +161,19 @@ internal static class Program
         return servisler;
     }
 
-    // Bölüm yoksa varsayılan çalışma saatleri (09:00–19:00) kullanılır.
+    // Eksik alanlarda varsayılanlar (09:00–19:00, genel işletme adı) kullanılır.
     private static IsletmeAyarlari IsletmeAyarlariniOku(IConfiguration ayarlar)
     {
         var bolum = ayarlar.GetSection("IsletmeAyarlari");
         var varsayilan = IsletmeAyarlari.Varsayilan;
         return new IsletmeAyarlari(
             bolum["AcilisSaati"] is { } acilis ? TimeOnly.Parse(acilis, CultureInfo.InvariantCulture) : varsayilan.AcilisSaati,
-            bolum["KapanisSaati"] is { } kapanis ? TimeOnly.Parse(kapanis, CultureInfo.InvariantCulture) : varsayilan.KapanisSaati);
+            bolum["KapanisSaati"] is { } kapanis ? TimeOnly.Parse(kapanis, CultureInfo.InvariantCulture) : varsayilan.KapanisSaati)
+        {
+            Ad = bolum["Ad"] is { Length: > 0 } ad ? ad : varsayilan.Ad,
+            Adres = bolum["Adres"] ?? varsayilan.Adres,
+            Telefon = bolum["Telefon"] ?? varsayilan.Telefon
+        };
     }
 
     private static bool VeritabaniErisilebilir(IServiceProvider servisler)
