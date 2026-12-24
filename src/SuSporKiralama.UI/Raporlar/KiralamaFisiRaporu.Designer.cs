@@ -212,7 +212,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblBaslik.Font = new DevExpress.Drawing.DXFont("Segoe UI", 15F, DevExpress.Drawing.DXFontStyle.Bold);
             lblBaslik.LocationFloat = new DevExpress.Utils.PointFloat(420F, 0F);
             lblBaslik.Name = "lblBaslik";
-            lblBaslik.SizeF = new System.Drawing.SizeF(307F, 30F);
+            lblBaslik.SizeF = new System.Drawing.SizeF(306F, 30F);
             lblBaslik.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             //
             // lblFisNo
@@ -221,7 +221,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblFisNo.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F);
             lblFisNo.LocationFloat = new DevExpress.Utils.PointFloat(420F, 30F);
             lblFisNo.Name = "lblFisNo";
-            lblFisNo.SizeF = new System.Drawing.SizeF(307F, 20F);
+            lblFisNo.SizeF = new System.Drawing.SizeF(306F, 20F);
             lblFisNo.TextFormatString = "Fiş No: {0}";
             lblFisNo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             //
@@ -235,7 +235,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             cizgiBaslik.LocationFloat = new DevExpress.Utils.PointFloat(0F, 52F);
             cizgiBaslik.Name = "cizgiBaslik";
-            cizgiBaslik.SizeF = new System.Drawing.SizeF(727F, 4F);
+            cizgiBaslik.SizeF = new System.Drawing.SizeF(726F, 4F);
             //
             // basMusteri
             //
@@ -261,7 +261,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucDurum.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Durum]") });
             hucDurum.Name = "hucDurum";
-            hucDurum.Weight = 247D;
+            hucDurum.Weight = 246D;
             //
             // tblBilgiSatir1
             //
@@ -293,7 +293,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucPersonel.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Personel]") });
             hucPersonel.Name = "hucPersonel";
-            hucPersonel.Weight = 247D;
+            hucPersonel.Weight = 246D;
             //
             // tblBilgiSatir2
             //
@@ -325,7 +325,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucSure.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Sure]") });
             hucSure.Name = "hucSure";
-            hucSure.Weight = 247D;
+            hucSure.Weight = 246D;
             //
             // tblBilgiSatir3
             //
@@ -358,7 +358,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucGercekBitis.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[GercekBitis]") });
             hucGercekBitis.Name = "hucGercekBitis";
-            hucGercekBitis.Weight = 247D;
+            hucGercekBitis.Weight = 246D;
             //
             // tblBilgiSatir4
             //
@@ -372,7 +372,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblBilgi.Name = "tblBilgi";
             tblBilgi.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblBilgi.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblBilgiSatir1, tblBilgiSatir2, tblBilgiSatir3, tblBilgiSatir4 });
-            tblBilgi.SizeF = new System.Drawing.SizeF(727F, 88F);
+            tblBilgi.SizeF = new System.Drawing.SizeF(726F, 88F);
             tblBilgi.StylePriority.UsePadding = false;
             tblBilgi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -382,7 +382,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblGecikme.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             lblGecikme.LocationFloat = new DevExpress.Utils.PointFloat(0F, 2F);
             lblGecikme.Name = "lblGecikme";
-            lblGecikme.SizeF = new System.Drawing.SizeF(727F, 20F);
+            lblGecikme.SizeF = new System.Drawing.SizeF(726F, 20F);
             lblGecikme.TextFormatString = "Gecikme süresi: {0}";
             lblGecikme.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 0, 0, 100F);
             lblGecikme.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -406,7 +406,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblEkipman.Font = new DevExpress.Drawing.DXFont("Segoe UI", 10F, DevExpress.Drawing.DXFontStyle.Bold);
             lblEkipman.LocationFloat = new DevExpress.Utils.PointFloat(0F, 10F);
             lblEkipman.Name = "lblEkipman";
-            lblEkipman.SizeF = new System.Drawing.SizeF(727F, 22F);
+            lblEkipman.SizeF = new System.Drawing.SizeF(726F, 22F);
             lblEkipman.Text = "Ekipmanlar";
             lblEkipman.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -429,7 +429,7 @@ namespace SuSporKiralama.UI.Raporlar
             basEkipmanMarkaModel.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             basEkipmanMarkaModel.Name = "basEkipmanMarkaModel";
             basEkipmanMarkaModel.Text = "Marka / Model";
-            basEkipmanMarkaModel.Weight = 197D;
+            basEkipmanMarkaModel.Weight = 196D;
             //
             // basEkipmanSure
             //
@@ -467,7 +467,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblEkipmanBaslik.Name = "tblEkipmanBaslik";
             tblEkipmanBaslik.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblEkipmanBaslik.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblEkipmanBaslikSatir });
-            tblEkipmanBaslik.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblEkipmanBaslik.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblEkipmanBaslik.StylePriority.UsePadding = false;
             tblEkipmanBaslik.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -495,7 +495,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucEkipmanMarkaModel.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[MarkaModel]") });
             hucEkipmanMarkaModel.Name = "hucEkipmanMarkaModel";
-            hucEkipmanMarkaModel.Weight = 197D;
+            hucEkipmanMarkaModel.Weight = 196D;
             //
             // hucEkipmanSure
             //
@@ -533,7 +533,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblEkipman.Name = "tblEkipman";
             tblEkipman.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblEkipman.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblEkipmanSatir });
-            tblEkipman.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblEkipman.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblEkipman.StylePriority.UsePadding = false;
             tblEkipman.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -557,7 +557,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblHasar.Font = new DevExpress.Drawing.DXFont("Segoe UI", 10F, DevExpress.Drawing.DXFontStyle.Bold);
             lblHasar.LocationFloat = new DevExpress.Utils.PointFloat(0F, 10F);
             lblHasar.Name = "lblHasar";
-            lblHasar.SizeF = new System.Drawing.SizeF(727F, 22F);
+            lblHasar.SizeF = new System.Drawing.SizeF(726F, 22F);
             lblHasar.Text = "Hasar Kayıtları";
             lblHasar.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -573,7 +573,7 @@ namespace SuSporKiralama.UI.Raporlar
             basHasarAciklama.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             basHasarAciklama.Name = "basHasarAciklama";
             basHasarAciklama.Text = "Açıklama";
-            basHasarAciklama.Weight = 517D;
+            basHasarAciklama.Weight = 516D;
             //
             // basHasarBedel
             //
@@ -596,7 +596,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblHasarBaslik.Name = "tblHasarBaslik";
             tblHasarBaslik.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblHasarBaslik.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblHasarBaslikSatir });
-            tblHasarBaslik.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblHasarBaslik.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblHasarBaslik.StylePriority.UsePadding = false;
             tblHasarBaslik.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -618,7 +618,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucHasarAciklama.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Aciklama]") });
             hucHasarAciklama.Name = "hucHasarAciklama";
-            hucHasarAciklama.Weight = 517D;
+            hucHasarAciklama.Weight = 516D;
             //
             // hucHasarBedel
             //
@@ -642,7 +642,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblHasar.Name = "tblHasar";
             tblHasar.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblHasar.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblHasarSatir });
-            tblHasar.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblHasar.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblHasar.StylePriority.UsePadding = false;
             tblHasar.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -666,7 +666,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblOdeme.Font = new DevExpress.Drawing.DXFont("Segoe UI", 10F, DevExpress.Drawing.DXFontStyle.Bold);
             lblOdeme.LocationFloat = new DevExpress.Utils.PointFloat(0F, 10F);
             lblOdeme.Name = "lblOdeme";
-            lblOdeme.SizeF = new System.Drawing.SizeF(727F, 22F);
+            lblOdeme.SizeF = new System.Drawing.SizeF(726F, 22F);
             lblOdeme.Text = "Ödemeler";
             lblOdeme.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -682,7 +682,7 @@ namespace SuSporKiralama.UI.Raporlar
             basOdemeTip.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             basOdemeTip.Name = "basOdemeTip";
             basOdemeTip.Text = "Ödeme Tipi";
-            basOdemeTip.Weight = 427D;
+            basOdemeTip.Weight = 426D;
             //
             // basOdemeTutar
             //
@@ -705,7 +705,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblOdemeBaslik.Name = "tblOdemeBaslik";
             tblOdemeBaslik.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblOdemeBaslik.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblOdemeBaslikSatir });
-            tblOdemeBaslik.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblOdemeBaslik.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblOdemeBaslik.StylePriority.UsePadding = false;
             tblOdemeBaslik.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -727,7 +727,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             hucOdemeTip.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] { new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Tip]") });
             hucOdemeTip.Name = "hucOdemeTip";
-            hucOdemeTip.Weight = 427D;
+            hucOdemeTip.Weight = 426D;
             //
             // hucOdemeTutar
             //
@@ -751,7 +751,7 @@ namespace SuSporKiralama.UI.Raporlar
             tblOdeme.Name = "tblOdeme";
             tblOdeme.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblOdeme.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblOdemeSatir });
-            tblOdeme.SizeF = new System.Drawing.SizeF(727F, 22F);
+            tblOdeme.SizeF = new System.Drawing.SizeF(726F, 22F);
             tblOdeme.StylePriority.UsePadding = false;
             tblOdeme.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -796,7 +796,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             tblTahmini.BorderColor = System.Drawing.Color.FromArgb(200, 200, 200);
             tblTahmini.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
-            tblTahmini.LocationFloat = new DevExpress.Utils.PointFloat(407F, 12F);
+            tblTahmini.LocationFloat = new DevExpress.Utils.PointFloat(406F, 12F);
             tblTahmini.Name = "tblTahmini";
             tblTahmini.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblTahmini.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblTahminiSatir });
@@ -843,7 +843,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblTahminiNot.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
             lblTahminiNot.LocationFloat = new DevExpress.Utils.PointFloat(0F, 38F);
             lblTahminiNot.Name = "lblTahminiNot";
-            lblTahminiNot.SizeF = new System.Drawing.SizeF(727F, 32F);
+            lblTahminiNot.SizeF = new System.Drawing.SizeF(726F, 32F);
             lblTahminiNot.ForeColor = System.Drawing.Color.FromArgb(90, 90, 90);
             lblTahminiNot.Multiline = true;
             lblTahminiNot.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 0, 0, 100F);
@@ -1058,7 +1058,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             tblUcret.BorderColor = System.Drawing.Color.FromArgb(200, 200, 200);
             tblUcret.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
-            tblUcret.LocationFloat = new DevExpress.Utils.PointFloat(407F, 12F);
+            tblUcret.LocationFloat = new DevExpress.Utils.PointFloat(406F, 12F);
             tblUcret.Name = "tblUcret";
             tblUcret.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 2, 2, 100F);
             tblUcret.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] { tblUcretSatir1, tblUcretSatir2, tblUcretSatir3, tblUcretSatir4, tblUcretSatir5, tblUcretSatir6 });
@@ -1078,7 +1078,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblKurallarBaslik.Font = new DevExpress.Drawing.DXFont("Segoe UI", 10F, DevExpress.Drawing.DXFontStyle.Bold);
             lblKurallarBaslik.LocationFloat = new DevExpress.Utils.PointFloat(0F, 8F);
             lblKurallarBaslik.Name = "lblKurallarBaslik";
-            lblKurallarBaslik.SizeF = new System.Drawing.SizeF(727F, 22F);
+            lblKurallarBaslik.SizeF = new System.Drawing.SizeF(726F, 22F);
             lblKurallarBaslik.Text = "Güvenlik ve Kullanım Kuralları";
             lblKurallarBaslik.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             //
@@ -1087,7 +1087,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblKurallar.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.5F);
             lblKurallar.LocationFloat = new DevExpress.Utils.PointFloat(0F, 32F);
             lblKurallar.Name = "lblKurallar";
-            lblKurallar.SizeF = new System.Drawing.SizeF(727F, 86F);
+            lblKurallar.SizeF = new System.Drawing.SizeF(726F, 86F);
             lblKurallar.Multiline = true;
             lblKurallar.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 0, 0, 100F);
             lblKurallar.Text = "• Su üzerinde kaldığınız sürece can yeleğinizi takılı tutun.\r\n• Kıyıdan uzaklaşmayın; yüzme alanlarından ve tekne trafiğinden uzak durun.\r\n• Hava bozarsa veya rüzgâr sertleşirse hemen kıyıya dönün.\r\n• Ekipmanı alkollüyken kullanmayın, başkasına devretmeyin ve taşıma kapasitesini aşmayın.\r\n• Ekipmanı planlanan saatte iade edin; hasarı veya kaybı hemen personele bildirin.";
@@ -1104,7 +1104,7 @@ namespace SuSporKiralama.UI.Raporlar
             lblImzaNot.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F);
             lblImzaNot.LocationFloat = new DevExpress.Utils.PointFloat(0F, 8F);
             lblImzaNot.Name = "lblImzaNot";
-            lblImzaNot.SizeF = new System.Drawing.SizeF(727F, 20F);
+            lblImzaNot.SizeF = new System.Drawing.SizeF(726F, 20F);
             lblImzaNot.Padding = new DevExpress.XtraPrinting.PaddingInfo(4, 4, 0, 0, 100F);
             lblImzaNot.Text = "Ekipmanları eksiksiz ve sağlam teslim aldım; güvenlik ve kullanım kurallarını okudum, kabul ediyorum.";
             lblImzaNot.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -1175,7 +1175,7 @@ namespace SuSporKiralama.UI.Raporlar
             //
             sayfaNo.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
             sayfaNo.ForeColor = System.Drawing.Color.FromArgb(90, 90, 90);
-            sayfaNo.LocationFloat = new DevExpress.Utils.PointFloat(527F, 6F);
+            sayfaNo.LocationFloat = new DevExpress.Utils.PointFloat(526F, 6F);
             sayfaNo.Name = "sayfaNo";
             sayfaNo.SizeF = new System.Drawing.SizeF(200F, 18F);
             sayfaNo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
