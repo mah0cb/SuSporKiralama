@@ -150,7 +150,7 @@ public class KiralamaServisi(
 
         if (tutar > kiralama.KalanBorc)
             throw new IslemYapilamazException(
-                $"Ödeme tutarı ({tutar:N2} TL) kalan borcu ({kiralama.KalanBorc:N2} TL) aşamaz.");
+                $"Ödeme tutarı ({tutar:c2}) kalan borcu ({kiralama.KalanBorc:c2}) aşamaz.");
 
         kiralama.Odemeler.Add(odeme);
         kiralamaRepository.SaveChanges();

@@ -87,7 +87,7 @@ public static class EkranYardimcisi
         catch (Exception hata) when (hata is IOException or UnauthorizedAccessException)
         {
             // En sık sebep: aynı dosya başka bir programda (ör. Excel, PDF okuyucu) açık.
-            XtraMessageBox.Show("Dosya kaydedilemedi. Dosya başka bir programda açık olabilir veya klasöre yazma izniniz yoktur.",
+            XtraMessageBox.Show("Dosya kaydedilemedi. Dosya başka bir programda açık olabilir veya klasöre yazma izniniz olmayabilir.",
                 "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }

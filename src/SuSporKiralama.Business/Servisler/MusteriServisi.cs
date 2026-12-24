@@ -29,7 +29,7 @@ public class MusteriServisi(IRepository<Musteri> repository, IRepository<Kiralam
         entity.Telefon = TelefonNormalizeEt(entity.Telefon);
 
         if (entity.Eposta is not null && !EpostaBicimi.IsMatch(entity.Eposta))
-            throw new DogrulamaException("Geçerli bir e-posta adresi giriniz.");
+            throw new DogrulamaException("Geçerli bir e-posta adresi girin.");
 
         // Id != entity.Id: güncellemede kaydın kendi telefonu çakışma sayılmaz (eklemede Id = 0).
         var telefon = entity.Telefon;
@@ -41,7 +41,7 @@ public class MusteriServisi(IRepository<Musteri> repository, IRepository<Kiralam
     {
         if (kiralamaRepository.Find(k => k.MusteriId == entity.Id).Count > 0)
             throw new IliskiliKayitVarException(
-                $"{entity.AdSoyad} adlı müşterinin kiralama geçmişi olduğu için silinemez. Bunun yerine müşteriyi pasif yapabilirsiniz.");
+                $"{entity.AdSoyad} adlı müşteri, kiralama geçmişi olduğu için silinemez. Bunun yerine müşteriyi pasif yapabilirsiniz.");
     }
 
     public List<Musteri> Ara(string metin)

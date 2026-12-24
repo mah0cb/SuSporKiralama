@@ -60,7 +60,7 @@ public class RaporServisi(
     {
         yetki.YetkiKontrol(Islem.RaporGoruntuleme);
         if (yil is < 2000 or > 9998)
-            throw new DogrulamaException("Geçerli bir yıl giriniz.");
+            throw new DogrulamaException("Geçerli bir yıl girin.");
 
         var ilk = new DateTime(yil, 1, 1);
         var son = ilk.AddYears(1);

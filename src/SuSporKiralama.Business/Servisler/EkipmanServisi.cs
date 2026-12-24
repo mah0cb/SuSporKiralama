@@ -43,7 +43,7 @@ public class EkipmanServisi(IRepository<Ekipman> repository, IRepository<Kiralam
     {
         if (kiralamaDetayRepository.Find(d => d.EkipmanId == entity.Id).Count > 0)
             throw new IliskiliKayitVarException(
-                $"{entity.Kod} kodlu ekipmanın kiralama geçmişi olduğu için silinemez. Bunun yerine durumunu Hizmet Dışı yapın.");
+                $"{entity.Kod} kodlu ekipman, kiralama geçmişi olduğu için silinemez. Bunun yerine durumunu Hizmet Dışı yapabilirsiniz.");
     }
 
     // "e is TEkipman" EF Core tarafından discriminator (EkipmanTipi) sütunu üzerinden sorguya çevrilir.

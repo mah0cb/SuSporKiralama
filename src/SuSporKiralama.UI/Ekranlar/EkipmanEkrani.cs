@@ -130,7 +130,7 @@ public partial class EkipmanEkrani : XtraUserControl, IKayitEkrani
         if (Secili is not { } satir || !EkranYardimcisi.Onayla($"{satir.Kod} kodlu ekipman silinsin mi?"))
             return;
 
-        // Kiralama geçmişi olan ekipmanda Business "Hizmet Dışı yapın" mesajını verir.
+        // Kiralama geçmişi olan ekipmanda Business "Hizmet Dışı yapabilirsiniz" mesajını verir.
         if (EkranYardimcisi.Dene(() => _formAcici.Calistir((IEkipmanServisi s) => s.Sil(satir.Id))))
             Yenile();
     }

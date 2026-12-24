@@ -92,12 +92,12 @@ public class KuralTabanliOneriSaglayici : IAiOneriSaglayici
     private static string Aciklama(int kisi, List<EkipmanOzeti> tekneler)
     {
         if (tekneler.Count == 0)
-            return $"{kisi} kişi için müsait SUP board veya kano bulunamadı.";
+            return $"{kisi} kişi için müsait SUP Board veya kano bulunamadı.";
         if (tekneler.All(e => e.KisiKapasitesi is not null))
             return $"{kisi} kişi için kano önerildi: kanolar dengelidir, sakin bir gezinti ve yeni başlayanlar için uygundur.";
         if (tekneler.All(e => e.SupTipi == SupBoardTipi.Sert))
-            return $"{kisi} kişi için sert SUP board önerildi: daha hızlı ve deneyimli kullanıcılar için uygundur.";
-        return $"{kisi} kişi için SUP board ağırlıklı paket önerildi: şişme SUP dengelidir, başlangıç için uygundur.";
+            return $"{kisi} kişi için sert SUP Board önerildi: daha hızlı ve deneyimli kullanıcılar için uygundur.";
+        return $"{kisi} kişi için SUP Board ağırlıklı paket önerildi: şişme SUP dengelidir, başlangıç için uygundur.";
     }
 
     private static string GuvenlikNotu(bool sakin, bool cocukVar)

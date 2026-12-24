@@ -240,7 +240,7 @@ public class OneriServisiTestleri : IDisposable
         var sonuc = await Oner(Ham(1, "YLK-001"));
 
         Assert.False(sonuc.EkipmanYeterli);
-        Assert.Contains("Öneride SUP board veya kano yok; 1 kişi için ekipman yetersiz.", sonuc.Duzeltmeler);
+        Assert.Contains("Öneride SUP Board veya kano yok; 1 kişi için ekipman yetersiz.", sonuc.Duzeltmeler);
     }
 
     [Fact]

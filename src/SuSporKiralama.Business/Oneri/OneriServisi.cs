@@ -30,7 +30,7 @@ public class OneriServisi(
     {
         yetki.YetkiKontrol(Islem.KiralamaIslemleri);
         if (string.IsNullOrWhiteSpace(istek.MusteriMetni))
-            throw new DogrulamaException("Müşterinin ihtiyacını anlatan metni giriniz.");
+            throw new DogrulamaException("Müşterinin ihtiyacını anlatan metni girin.");
 
         // Aralık kontrolü (bitiş > başlangıç) müsaitlik servisinde yapılır.
         var musaitler = musaitlikServisi.MusaitEkipmanlariGetir<Ekipman>(istek.Baslangic, istek.Bitis)
@@ -41,7 +41,7 @@ public class OneriServisi(
 
         if (musaitler.Count == 0)
             return new OneriSonucu([], 0, "Seçilen aralıkta müsait ekipman yok.", VarsayilanGuvenlikNotu,
-                0m, 0m, "Yok (sağlayıcı çağrılmadı)", null, EkipmanYeterli: false,
+                0m, 0m, "Öneri yok", null, EkipmanYeterli: false,
                 ["Seçilen aralıkta müsait ekipman yok."]);
 
         var girdi = new OneriGirdisi(istek.MusteriMetni.Trim(), deneyim, sure,
@@ -162,7 +162,7 @@ public class OneriServisi(
             return true;
 
         duzeltmeler.Add(kapasite == 0
-            ? $"Öneride SUP board veya kano yok; {kisi} kişi için ekipman yetersiz."
+            ? $"Öneride SUP Board veya kano yok; {kisi} kişi için ekipman yetersiz."
             : $"Önerilen ekipman {kapasite} kişi taşıyor, {kisi} kişi için yetersiz.");
         return false;
     }

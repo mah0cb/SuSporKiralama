@@ -74,10 +74,10 @@ public class PersonelServisi(IRepository<Personel> repository, IRepository<Kiral
             throw new DogrulamaException("Şifre yalnızca şifre değiştirme işlemiyle değiştirilebilir.");
 
         if (!entity.AktifMi && entity.Id == oturum.PersonelId)
-            throw new IslemYapilamazException("Kendi hesabınızı pasifleştiremezsiniz.");
+            throw new IslemYapilamazException("Kendi hesabınızı pasif yapamazsınız.");
 
         SonAktifAdminKorunur(entity, islemSonrasiAktifAdmin: entity.Rol == Rol.Admin && entity.AktifMi,
-            "Son aktif yönetici pasifleştirilemez ve rolü değiştirilemez; sistemde en az bir aktif yönetici kalmalıdır.");
+            "Son aktif yönetici pasif yapılamaz ve rolü değiştirilemez; sistemde en az bir aktif yönetici kalmalıdır.");
     }
 
     protected override void SilmeOncesiKontrol(Personel entity)
@@ -90,7 +90,7 @@ public class PersonelServisi(IRepository<Personel> repository, IRepository<Kiral
 
         if (kiralamaRepository.Find(k => k.PersonelId == entity.Id).Count > 0)
             throw new IliskiliKayitVarException(
-                $"{entity.AdSoyad} adlı personelin kiralama kayıtları olduğu için silinemez. Bunun yerine personeli pasif yapın.");
+                $"{entity.AdSoyad} adlı personel, kiralama geçmişi olduğu için silinemez. Bunun yerine personeli pasif yapabilirsiniz.");
     }
 
     /// <summary>
