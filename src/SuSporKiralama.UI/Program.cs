@@ -71,16 +71,31 @@ internal static class Program
             return;
         }
 
+        // Gizli değerler ilk iş bildirilir; bundan sonraki hiçbir hata kaydına giremezler.
+        HataYoneticisi.Gizle(baglantiDizesi);
+        SqlConnectionStringBuilder baglanti;
+        try
+        {
+            baglanti = new SqlConnectionStringBuilder(baglantiDizesi);
+        }
+        catch (Exception hata) when (hata is ArgumentException or FormatException)
+        {
+            AcilisHatasi("appsettings.json içindeki bağlantı dizesi geçersiz.\n\nappsettings.example.json dosyasındaki örnekle karşılaştırın.");
+            return;
+        }
+        HataYoneticisi.Gizle(baglanti.ConnectionString); // aynı dizenin normalleştirilmiş yazımı
+        HataYoneticisi.Gizle(baglanti.Password);
+        var claudeAyarlari = ClaudeAyarlari.Yukle(klasor);
+        HataYoneticisi.Gizle(claudeAyarlari.ApiAnahtari);
+
         // ValidateOnBuild: eksik/hatalı kayıt uygulama açılırken yakalanır, ilgili ekran açılınca değil.
         // ValidateScopes: singleton bir nesnenin scoped bir nesneyi (ör. DbContext) tutması engellenir.
-        using var servisler = ServisleriKaydet(ayarlar, baglantiDizesi, klasor)
+        using var servisler = ServisleriKaydet(ayarlar, baglanti, claudeAyarlari)
             .BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        if (!VeritabaniErisilebilir(servisler))
+        if (VeritabaniSorunu(servisler) is { } sorun)
         {
-            AcilisHatasi("Veritabanına bağlanılamadı.\n\nappsettings.json'daki bağlantı dizesini ve LocalDB'nin kurulu " +
-                  "olduğunu kontrol edin (komut satırında: sqllocaldb info). Veritabanı henüz oluşturulmadıysa: " +
-                  "dotnet ef database update -p src/SuSporKiralama.DataAccess");
+            AcilisHatasi(sorun);
             return;
         }
 
@@ -104,7 +119,8 @@ internal static class Program
         }
     }
 
-    private static ServiceCollection ServisleriKaydet(IConfiguration ayarlar, string baglantiDizesi, string klasor)
+    private static ServiceCollection ServisleriKaydet(IConfiguration ayarlar,
+        SqlConnectionStringBuilder baglanti, ClaudeAyarlari claudeAyarlari)
     {
         var servisler = new ServiceCollection();
 
@@ -120,10 +136,8 @@ internal static class Program
 
         // Yapay zeka: Claude denenir, olmazsa kural tabanlı öneriye geçilir (Decorator).
         // Sağlayıcılar durumsuz, HttpClient uygulama boyunca tek olduğu için singleton.
-        var claudeAyarlari = ClaudeAyarlari.Yukle(klasor);
-        HataYoneticisi.GizliDeger = claudeAyarlari.ApiAnahtari; // anahtar hiçbir koşulda loga girmesin
         servisler.AddSingleton(claudeAyarlari);
-        servisler.AddSingleton(new UygulamaBilgisi(new SqlConnectionStringBuilder(baglantiDizesi).InitialCatalog,
+        servisler.AddSingleton(new UygulamaBilgisi(baglanti.InitialCatalog,
             claudeAyarlari.AnahtarVar, claudeAyarlari.Model));
         servisler.AddSingleton<IAiOneriSaglayici>(sp => new YedekliOneriSaglayici(
             new ClaudeAiOneriSaglayici(new HttpClient(), claudeAyarlari),
@@ -136,7 +150,7 @@ internal static class Program
         var sqlLogla = bool.TryParse(ayarlar["Veritabani:SqlLogla"], out var acik) && acik;
         servisler.AddDbContext<SuSporKiralamaDbContext>(o =>
         {
-            o.UseSqlServer(baglantiDizesi);
+            o.UseSqlServer(baglanti.ConnectionString);
             if (sqlLogla)
                 o.SqlLogla(sql => Trace.WriteLine(sql, "SQL"));
         });
@@ -188,16 +202,31 @@ internal static class Program
         };
     }
 
-    private static bool VeritabaniErisilebilir(IServiceProvider servisler)
+    /// <summary>
+    /// Veritabanı kullanılamıyorsa ne yapılacağını anlatan mesaj, sorun yoksa null. CanConnect yerine
+    /// bağlantı gerçekten açılır: CanConnect hatayı yutar, burada sebebi loga da yazılır.
+    /// </summary>
+    private static string? VeritabaniSorunu(IServiceProvider servisler)
     {
+        const string olusturma = "Proje klasöründe şu komutu çalıştırın:\ndotnet ef database update -p src/SuSporKiralama.DataAccess";
+        const int veritabaniYok = 4060; // SQL Server: "Cannot open database ... requested by the login"
+
         using var scope = servisler.CreateScope();
+        var veritabani = scope.ServiceProvider.GetRequiredService<SuSporKiralamaDbContext>().Database;
         try
         {
-            return scope.ServiceProvider.GetRequiredService<SuSporKiralamaDbContext>().Database.CanConnect();
+            veritabani.OpenConnection();
+            return veritabani.GetPendingMigrations().Any()
+                ? $"Veritabanının tabloları eksik veya eski.\n\n{olusturma}"
+                : null;
         }
-        catch (Exception)
+        catch (SqlException hata)
         {
-            return false; // ör. bağlantı dizesi biçimi bozuk
+            HataYoneticisi.Kaydet(hata);
+            return hata.Number == veritabaniYok
+                ? $"Veritabanı bulunamadı veya açılamadı.\n\nVeritabanı henüz oluşturulmadıysa: {olusturma}"
+                : "Veritabanı sunucusuna bağlanılamadı.\n\nappsettings.json'daki bağlantı dizesini ve LocalDB'nin kurulu " +
+                  "olduğunu kontrol edin (komut satırında: sqllocaldb info).";
         }
     }
 

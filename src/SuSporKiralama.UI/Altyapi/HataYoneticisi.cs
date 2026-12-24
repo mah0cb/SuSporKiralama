@@ -20,8 +20,15 @@ public static class HataYoneticisi
     private static readonly string LogKlasoru = Path.Combine(AppContext.BaseDirectory, "logs");
     private static readonly Lock LogKilidi = new();
 
-    /// <summary>Loga yazılmadan önce metinden silinecek gizli değer (Claude API anahtarı).</summary>
-    public static string? GizliDeger { get; set; }
+    // Loga yazılmadan önce metinden silinecek değerler: API anahtarı, bağlantı dizesi ve içindeki parola.
+    private static readonly List<string> GizliDegerler = [];
+
+    /// <summary>Değer hiçbir koşulda loga girmesin; boşsa yok sayılır. Yalnızca açılışta çağrılır.</summary>
+    public static void Gizle(string? deger)
+    {
+        if (!string.IsNullOrWhiteSpace(deger))
+            GizliDegerler.Add(deger);
+    }
 
     /// <summary>Hata olaylarını bağlar; Main'in başında, herhangi bir form oluşturulmadan çağrılır.</summary>
     public static void Baglan()
@@ -79,8 +86,8 @@ public static class HataYoneticisi
                 .AppendLine(new string('-', 80))
                 .ToString();
 
-            if (!string.IsNullOrEmpty(GizliDeger))
-                metin = metin.Replace(GizliDeger, "***");
+            foreach (var gizli in GizliDegerler)
+                metin = metin.Replace(gizli, "***");
 
             lock (LogKilidi)
             {

@@ -60,7 +60,14 @@ public partial class IadeFormu : XtraForm
 
     // --- Önizleme ---
 
-    private void timerOnizleme_Tick(object sender, EventArgs e) => Onizle();
+    private void timerOnizleme_Tick(object sender, EventArgs e)
+    {
+        // Beklenmeyen hatada (ör. veritabanı bağlantısı koptu) zamanlayıcı durmuş kalır;
+        // yoksa her 30 saniyede üst üste yeni bir hata penceresi açılırdı.
+        timerOnizleme.Stop();
+        Onizle();
+        timerOnizleme.Start();
+    }
 
     private void Onizle()
     {

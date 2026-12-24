@@ -128,7 +128,8 @@ public partial class OneriEkrani : XtraUserControl
         }
         catch (Exception)
         {
-            lblDurum.Text = "";
+            if (!IsDisposed)
+                lblDurum.Text = "";
             throw; // iş kuralı ve beklenmeyen hatalar HataYoneticisi'nde gösterilir
         }
         finally

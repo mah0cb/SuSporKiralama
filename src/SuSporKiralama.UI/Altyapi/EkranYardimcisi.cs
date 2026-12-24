@@ -100,7 +100,7 @@ public static class EkranYardimcisi
     /// <summary>
     /// Business işlemini çalıştırır. İş kuralı ihlalinde mesajı gösterir ve false döner; çağıran (ör. açık
     /// düzenleme formu) olduğu gibi kalır. Entity'nin kendi doğrulaması (ör. geçersiz e-posta) ArgumentException
-    /// fırlattığı için o da aynı şekilde gösterilir. Beklenmeyen hatalar HataYoneticisi'ne bırakılır.
+    /// fırlattığı için o da aynı şekilde gösterilir. Beklenmeyen hatalar yakalanmaz, HataYoneticisi loga yazar.
     /// </summary>
     public static bool Dene(Action islem)
     {
@@ -113,7 +113,9 @@ public static class EkranYardimcisi
         {
             HataYoneticisi.Isle(hata);
         }
-        catch (ArgumentException hata)
+        // Entity'ler parametre adı vermez; .NET veya bir kütüphane verir (ya da ArgumentNullException gibi
+        // alt tür fırlatır). O hatalar kullanıcının düzeltebileceği bir girdi değil, program hatasıdır.
+        catch (ArgumentException hata) when (hata.GetType() == typeof(ArgumentException) && hata.ParamName is null)
         {
             HataYoneticisi.Isle(new DogrulamaException(hata));
         }
