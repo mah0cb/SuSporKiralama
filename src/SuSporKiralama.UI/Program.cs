@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Net.Http;
 using DevExpress.XtraEditors;
+using DevExpress.XtraSplashScreen;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,6 +28,8 @@ namespace SuSporKiralama.UI;
 /// </summary>
 internal static class Program
 {
+    private const string Baslik = "Su Sporları Kiralama";
+
     [STAThread]
     private static void Main()
     {
@@ -55,7 +58,8 @@ internal static class Program
         if (!File.Exists(Path.Combine(klasor, "appsettings.json")))
         {
             AcilisHatasi("appsettings.json bulunamadı.\n\nsrc/SuSporKiralama.UI klasöründeki appsettings.example.json " +
-                  "dosyasını appsettings.json adıyla kopyalayıp projeyi yeniden derleyin.");
+                  "dosyasını appsettings.json adıyla kopyalayıp projeyi yeniden derleyin. " +
+                  "Uygulama setup.exe ile kurulduysa programı yeniden kurun.");
             return;
         }
 
@@ -93,11 +97,8 @@ internal static class Program
         using var servisler = ServisleriKaydet(ayarlar, baglanti, claudeAyarlari)
             .BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        if (VeritabaniSorunu(servisler) is { } sorun)
-        {
-            AcilisHatasi(sorun);
+        if (!VeritabaniHazirla(servisler))
             return;
-        }
 
         var formAcici = servisler.GetRequiredService<FormAcici>();
 
@@ -203,34 +204,69 @@ internal static class Program
     }
 
     /// <summary>
-    /// Veritabanı kullanılamıyorsa ne yapılacağını anlatan mesaj, sorun yoksa null. CanConnect yerine
-    /// bağlantı gerçekten açılır: CanConnect hatayı yutar, burada sebebi loga da yazılır.
+    /// Veritabanı kullanıma hazırsa true. Yoksa veya bekleyen migration varsa kullanıcıya sorar ve
+    /// onaylarsa kurar; sunucuya ulaşılamıyorsa ne yapılacağını söyler.
     /// </summary>
-    private static string? VeritabaniSorunu(IServiceProvider servisler)
+    private static bool VeritabaniHazirla(IServiceProvider servisler)
     {
-        const string olusturma = "Proje klasöründe şu komutu çalıştırın:\ndotnet ef database update -p src/SuSporKiralama.DataAccess";
-        const int veritabaniYok = 4060; // SQL Server: "Cannot open database ... requested by the login"
-
-        using var scope = servisler.CreateScope();
-        var veritabani = scope.ServiceProvider.GetRequiredService<SuSporKiralamaDbContext>().Database;
+        string soru;
         try
         {
-            veritabani.OpenConnection();
-            return veritabani.GetPendingMigrations().Any()
-                ? $"Veritabanının tabloları eksik veya eski.\n\n{olusturma}"
-                : null;
+            using var scope = servisler.CreateScope();
+            switch (VeritabaniKurulumu.DurumuOku(scope.ServiceProvider.GetRequiredService<SuSporKiralamaDbContext>()))
+            {
+                case VeritabaniDurumu.Hazir:
+                    return true;
+                case VeritabaniDurumu.Yok:
+                    soru = "Veritabanı bulunamadı.\n\nVeritabanı oluşturulsun mu? Örnek kayıtlar da yüklenir.";
+                    break;
+                default:
+                    soru = "Veritabanının tabloları eksik veya eski.\n\nVeritabanı güncellensin mi? Mevcut kayıtlar korunur.";
+                    break;
+            }
         }
-        // EF bazı bağlantı hatalarını InvalidOperationException içine sarar; asıl hata içindedir.
-        catch (Exception hata) when ((hata as SqlException ?? hata.InnerException) is SqlException sqlHatasi)
+        catch (Exception hata) when (VeritabaniKurulumu.SqlHatasi(hata) is not null)
         {
             HataYoneticisi.Kaydet(hata);
-            return sqlHatasi.Number == veritabaniYok
-                ? $"Veritabanı bulunamadı veya açılamadı.\n\nVeritabanı henüz oluşturulmadıysa: {olusturma}"
-                : "Veritabanı sunucusuna bağlanılamadı.\n\nappsettings.json'daki bağlantı dizesini ve LocalDB'nin kurulu " +
-                  "olduğunu kontrol edin (komut satırında: sqllocaldb info).";
+            AcilisHatasi("Veritabanı sunucusuna bağlanılamadı.\n\nappsettings.json'daki bağlantı dizesini ve LocalDB'nin kurulu " +
+                  "olduğunu kontrol edin (komut satırında: sqllocaldb info).");
+            return false;
         }
+
+        if (XtraMessageBox.Show(soru, Baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return false;
+
+        return VeritabaniniKur(servisler);
+    }
+
+    private static bool VeritabaniniKur(IServiceProvider servisler)
+    {
+        // İşlem birkaç saniye sürer; bekleme penceresi kendi thread'inde çizilir, donmuş görünmez.
+        SplashScreenManager.ShowDefaultWaitForm("Lütfen bekleyin", "Veritabanı hazırlanıyor...");
+        Exception? sorun = null;
+        try
+        {
+            using var scope = servisler.CreateScope();
+            VeritabaniKurulumu.Uygula(scope.ServiceProvider.GetRequiredService<SuSporKiralamaDbContext>());
+        }
+        catch (Exception hata)
+        {
+            sorun = hata;
+        }
+        finally
+        {
+            SplashScreenManager.CloseDefaultWaitForm(); // mesaj kutusu bekleme penceresinin altında kalmasın
+        }
+
+        if (sorun is null)
+            return true;
+
+        HataYoneticisi.Kaydet(sorun);
+        AcilisHatasi("Veritabanı hazırlanamadı.\n\nUygulamayı yeniden açıp tekrar deneyin. Ayrıntılar şu klasöre kaydedildi:\n" +
+              KullaniciKlasoru.Loglar);
+        return false;
     }
 
     private static void AcilisHatasi(string mesaj) =>
-        XtraMessageBox.Show(mesaj, "Su Sporları Kiralama", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        XtraMessageBox.Show(mesaj, Baslik, MessageBoxButtons.OK, MessageBoxIcon.Error);
 }
