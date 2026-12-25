@@ -489,3 +489,6 @@ appsettings.json
 licenses.licx
 *.licenses
 DevExpress_License.txt
+
+# Kurulum paketi çıktısı (scripts/setup-olustur.ps1); publish/ yukarıda
+installer/Output/
