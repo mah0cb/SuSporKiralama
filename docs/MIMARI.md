@@ -684,6 +684,10 @@ stateDiagram-v2
 - **Yapay zeka çıktısına güvenilmez:** Önerilen kodlar müsait listeye göre süzülür, can yelekleri tamamlanır, ücret modelden alınmaz. Müşteri metni modele talimat değil veri olarak verilir.
 - **Gizli bilgi loga girmez:** API anahtarı, bağlantı dizesi ve parolası log metninden silinir. SQL loglama parametre değerlerini yazmaz.
 
+**Açılış**
+- **Veritabanını uygulama kurar:** Kurulu bilgisayarda `dotnet ef` yoktur. `DataAccess/VeritabaniKurulumu` durumu okur (hazır, yok, migration bekliyor); `Program.cs` kullanıcıya sorar ve onaylanırsa `Database.Migrate()` çalışır. Örnek veri aynı `UseSeeding` yolundan gelir, bu yüzden sonuç `dotnet ef database update` ile aynıdır.
+- **Loglar kullanıcı klasöründedir:** Program Files'a yazılamadığı için `%LocalAppData%\SuSporKiralama\logs` kullanılır.
+
 **Arayüz**
 - **Kalıtım yerine kompozisyon:** Designer generic veya soyut taban sınıftan türeyen ekranları açamaz; ortak davranış `EkranYardimcisi`'ndedir.
 - **Kısa ömürlü DbContext:** Liste ekranları her işlemi kendi kapsamında yapar, eski veri göstermez.

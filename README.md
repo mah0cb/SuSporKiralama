@@ -13,7 +13,7 @@ Su sporları ekipmanı (SUP board, kano, can yeleği) kiralayan bir işletme iç
 - **Yapay zeka ile ekipman önerisi:** Claude API; kullanılamazsa kural tabanlı yedek
 - **Yetki:** Yönetici ve Personel rolleri, özetlenmiş şifreler, hatalı girişte geçici kilit
 
-**İçindekiler:** [Ekran görüntüleri](#ekran-görüntüleri) · [Teknolojiler](#kullanılan-teknolojiler) · [Kurulum](#kurulum) · [Çalıştırma](#uygulamayı-çalıştırma) · [Ayarlar](#ayarlar) · [Demo öncesi](#demo-öncesi) · [Fiş](#kiralama-fişi) · [Yapay zeka özelliği](#yapay-zeka-özelliği) · [Mimari](#mimari) · [Testler](#testler) · [Geliştirme süreci](#geliştirme-süreci) · [Yapay zeka araçları](#yapay-zeka-araçlarının-kullanımı) · [Sınırlamalar](#bilinen-sınırlamalar) · [Gelecek](#gelecek-geliştirmeler)
+**İçindekiler:** [Ekran görüntüleri](#ekran-görüntüleri) · [Teknolojiler](#kullanılan-teknolojiler) · [Hazır kurulum paketi](#hazır-kurulum-paketi) · [Kaynaktan kurulum](#kurulum) · [Çalıştırma](#uygulamayı-çalıştırma) · [Ayarlar](#ayarlar) · [Demo öncesi](#demo-öncesi) · [Fiş](#kiralama-fişi) · [Yapay zeka özelliği](#yapay-zeka-özelliği) · [Mimari](#mimari) · [Testler](#testler) · [Geliştirme süreci](#geliştirme-süreci) · [Yapay zeka araçları](#yapay-zeka-araçlarının-kullanımı) · [Sınırlamalar](#bilinen-sınırlamalar) · [Gelecek](#gelecek-geliştirmeler)
 
 ## Ekran görüntüleri
 
@@ -58,7 +58,34 @@ Su sporları ekipmanı (SUP board, kano, can yeleği) kiralayan bir işletme iç
 | Raporlama | DevExpress XtraReports (fiş), XtraCharts (dashboard) |
 | Test | xUnit, bellekte SQLite |
 
+## Hazır kurulum paketi
+
+Uygulamayı yalnızca kullanmak için kaynak koda, .NET'e veya DevExpress'e gerek yoktur; hepsi paketin içindedir.
+
+1. **İndirin:** [Releases](https://github.com/mah0cb/SuSporKiralama/releases) sayfasından `SuSporKiralama-Setup-1.1.0.exe` (64 bit Windows 10/11).
+2. **LocalDB:** Uygulama verilerini SQL Server LocalDB'de saklar ve LocalDB pakette yoktur. Kurulum LocalDB'yi bulamazsa uyarır ve [Microsoft'un LocalDB sayfasını](https://learn.microsoft.com/tr-tr/sql/database-engine/configure-windows/sql-server-express-localdb) açmayı önerir. Kuruluma devam edebilirsiniz, ancak uygulamayı açmadan önce LocalDB'yi yükleyin.
+3. **Kurun:** Sihirbazı izleyin. Dosya imzalı olmadığı için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
+4. **İlk açılış:** Uygulama "Veritabanı oluşturulsun mu?" diye sorar. **Evet** denince veritabanını kurar ve o ana göre hazırlanmış örnek veriyi yükler.
+5. **Giriş yapın:** [Örnek kullanıcılar](#uygulamayı-çalıştırma).
+
+**Yapay zeka (isteğe bağlı):** Pakette API anahtarı yoktur. Claude önerisi için `ANTHROPIC_API_KEY` ortam değişkenini tanımlayıp uygulamayı yeniden açın ([Yapay zeka anahtarı](#yapay-zeka-anahtarı)). Anahtar yoksa öneriler kural tabanlı gelir.
+
+- Ayarlar kurulum klasöründeki `appsettings.json` dosyasındadır; değiştirmek için düzenleyiciyi yönetici olarak açın. Yeniden kurulum bu dosyayı ezmez.
+- Kaldırma (Ayarlar → Uygulamalar) veritabanını, logları ve tema ayarını silmez.
+
+### Paketi derleme
+
+[Inno Setup 6](https://jrsoftware.org/isdl.php) ve [kaynaktan kurulum gereksinimleri](#gereksinimler) gerekir:
+
+```powershell
+.\scripts\setup-olustur.ps1
+```
+
+Betik uygulamayı `publish/` klasörüne yayınlar, `installer/SuSporKiralama.iss` ile paketler ve `installer/Output/` altındaki setup dosyasının yolunu yazar. İki klasör de gitignore'dadır. Yerel `appsettings.json` pakete girmez; yerine `appsettings.example.json` konur. Sürüm numarası `SuSporKiralama.UI.csproj` içindeki `Version` alanından gelir.
+
 ## Kurulum
+
+Kaynak koddan derlemek içindir.
 
 ### Gereksinimler
 
@@ -103,8 +130,8 @@ Geliştirme ve sunum için örnek kullanıcılar (veritabanında şifrelerin PBK
 | admin | Admin123! | Yönetici: tüm menüler |
 | personel | Personel123! | Personel: Personel butonu ve Raporlar sayfası gizlidir |
 
-- Veritabanı sunucusuna ulaşılamazsa, veritabanı oluşturulmamışsa veya tabloları eksikse uygulama ne yapılacağını söyleyip kapanır.
-- Beklenmeyen hatalar `bin/.../logs/hata-yyyy-MM-dd.log` dosyasına yazılır (gitignore'da). API anahtarı ve bağlantı dizesi loga girmez.
+- Veritabanı yoksa veya tabloları eskiyse uygulama sorar ve onaylanırsa kendisi kurar (`database update` ile aynı sonuç). Veritabanı sunucusuna ulaşılamazsa ne yapılacağını söyleyip kapanır.
+- Beklenmeyen hatalar `%LocalAppData%\SuSporKiralama\logs\hata-yyyy-MM-dd.log` dosyasına yazılır. API anahtarı ve bağlantı dizesi loga girmez.
 - Seçilen tema `%AppData%\SuSporKiralama\tema.json` dosyasında hatırlanır (varsayılan WXI).
 
 ## Ayarlar
@@ -220,9 +247,11 @@ Bağımlılık, ER, sınıf ve durum diyagramları, OOP kavramlarının koddaki 
 ```
 SuSporKiralama.slnx
 dotnet-tools.json               dotnet-ef yerel araç sürümü
-docs/PLAN.md                    10 aşamalı yol haritası
+docs/PLAN.md                    11 aşamalı yol haritası
 docs/MIMARI.md                  Diyagramlar, OOP tablosu, tasarım kararları
 scripts/demo-sifirla.ps1        Demo öncesi veritabanını sıfırlar
+scripts/setup-olustur.ps1       Kurulum paketini (setup.exe) oluşturur
+installer/SuSporKiralama.iss    Inno Setup betiği
 src/
 ├─ SuSporKiralama.Entities/     Entity sınıfları, enum'lar, soyut sınıflar
 │  └─ Soyut/                    BaseEntity, Ekipman
@@ -251,11 +280,11 @@ tests/SuSporKiralama.Tests/     xUnit testleri (bellekte SQLite, sahte HTTP)
 dotnet test
 ```
 
-**343 test** vardır (xUnit). Ücret hesabı, kiralama akışı, müsaitlik, yetki, giriş kilidi, raporlar, fiş ve öneri doğrulaması kapsanır. Testler gerçek veritabanına ve internete ihtiyaç duymaz: bellekte SQLite, sahte HTTP ve sahte saat kullanır.
+**347 test** vardır (xUnit). Ücret hesabı, kiralama akışı, müsaitlik, yetki, giriş kilidi, raporlar, fiş ve öneri doğrulaması kapsanır. Testler gerçek veritabanına ve internete ihtiyaç duymaz: bellekte SQLite, sahte HTTP ve sahte saat kullanır.
 
 ## Geliştirme süreci
 
-Proje, dönem boyunca 10 aşamada geliştirildi ve tamamlandı.
+Proje, dönem boyunca 11 aşamada geliştirildi ve tamamlandı.
 
 | # | Aşama | Durum |
 |---|---|---|
@@ -271,6 +300,7 @@ Proje, dönem boyunca 10 aşamada geliştirildi ve tamamlandı.
 | 8b | Dashboard ve grafikler | ✅ Tamamlandı |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ✅ Tamamlandı |
 | 10 | Son düzenlemeler: SQL loglama, hata yönetimi, mimari doküman, README | ✅ Tamamlandı |
+| 11 | Kurulum paketi (setup.exe) | ✅ Tamamlandı |
 
 Her aşamanın kapsamı ve tamamlanma notları: [docs/PLAN.md](docs/PLAN.md)
 
