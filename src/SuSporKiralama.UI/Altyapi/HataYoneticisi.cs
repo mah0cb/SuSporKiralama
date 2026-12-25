@@ -10,14 +10,13 @@ namespace SuSporKiralama.UI.Altyapi;
 /// Yakalanmamış tüm hatalar buraya gelir. İş kuralı hataları (IsKuraliException ve türevleri)
 /// kullanıcının düzeltebileceği durumlardır: mesajı olduğu gibi uyarı olarak gösterilir.
 /// Diğerleri beklenmeyen hatalardır: kullanıcıya genel bir mesaj gösterilir, ayrıntılar
-/// logs klasöründeki günlük dosyasına yazılır.
+/// kullanıcı klasöründeki (KullaniciKlasoru.Loglar) günlük dosyasına yazılır.
 /// </summary>
 public static class HataYoneticisi
 {
     public const string BeklenmeyenHataMesaji =
-        "Beklenmeyen bir hata oluştu. İşlem tamamlanamadı.\n\nAyrıntılar uygulama klasöründeki logs klasörüne kaydedildi.";
+        "Beklenmeyen bir hata oluştu. İşlem tamamlanamadı.\n\nAyrıntılar şu klasöre kaydedildi:\n%LocalAppData%\\SuSporKiralama\\logs";
 
-    private static readonly string LogKlasoru = Path.Combine(AppContext.BaseDirectory, "logs");
     private static readonly Lock LogKilidi = new();
 
     // Loga yazılmadan önce metinden silinecek değerler: API anahtarı, bağlantı dizesi ve içindeki parola.
@@ -91,8 +90,8 @@ public static class HataYoneticisi
 
             lock (LogKilidi)
             {
-                Directory.CreateDirectory(LogKlasoru);
-                File.AppendAllText(Path.Combine(LogKlasoru, $"hata-{DateTime.Now:yyyy-MM-dd}.log"), metin);
+                Directory.CreateDirectory(KullaniciKlasoru.Loglar);
+                File.AppendAllText(Path.Combine(KullaniciKlasoru.Loglar, $"hata-{DateTime.Now:yyyy-MM-dd}.log"), metin);
             }
         }
         catch (Exception)

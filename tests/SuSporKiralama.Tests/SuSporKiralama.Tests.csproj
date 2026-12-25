@@ -25,4 +25,10 @@
     <ProjectReference Include="..\..\src\SuSporKiralama.YapayZeka\SuSporKiralama.YapayZeka.csproj" />
   </ItemGroup>
 
+  <!-- Testler net10.0 olduğu için Windows'a özel UI projesine referans veremez; DevExpress kullanmayan
+       bu tek dosya bağlantı olarak derlenir. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\SuSporKiralama.UI\Altyapi\KullaniciKlasoru.cs" Link="KullaniciKlasoru.cs" />
+  </ItemGroup>
+
 </Project>
