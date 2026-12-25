@@ -1,6 +1,6 @@
 # Yol Haritası
 
-Proje dönem boyunca 10 aşamada geliştirildi. **Durum (24.12.2026): proje tamamlandı, sürüm v1.0.**
+Proje dönem boyunca 11 aşamada geliştirildi. **Durum (25.12.2026): 11. aşama tamamlandı, sürüm 1.1.0.** İlk on aşama v1.0'dır.
 
 **Sıra değişikliği (16.10.2026):** 5. aşamadan sonra planlanan ara aşama (demo verisi, SQL loglama, diyagramlar) ertelendi. Yeni sıra: 6 → 7 → ara aşama → 8 → 9 → 10.
 
@@ -18,6 +18,7 @@ Proje dönem boyunca 10 aşamada geliştirildi. **Durum (24.12.2026): proje tama
 | 8b | Dashboard ve grafikler | ✅ Tamamlandı |
 | 9 | Kiralama fişi (XtraReports), yapay zeka öneri ekranı | ✅ Tamamlandı |
 | 10 | Son düzenlemeler | ✅ Tamamlandı |
+| 11 | Kurulum paketi (setup.exe) | ✅ Tamamlandı |
 
 ## 1. İskelet + veritabanı — ✅ Tamamlandı
 Solution, entity'ler, EF Core, migration, örnek veri.
@@ -140,8 +141,21 @@ Genel hata yönetimi, EF Core'un ürettiği SQL'i loglayabilme, README'nin son h
 
 **Deneme:** Gerçek formlar, DI ve LocalDB ile süreç içinden sürüldü, yalnızca uygulama pencerelerinin görüntüsü alındı. Yönetici ve personel girişi, kayıt ekranları, kiralama → hasarlı iade → ödeme → fiş, rezervasyon → teslim, öneri → kiralama formu ve dört açılış hatası denendi. Öneri bu aşamada anahtarsız (kural tabanlı) denendi. Temiz klonda README adımlarıyla derleme ve testler çalıştı. Debug ve Release 0 uyarı, 343 test başarılı.
 
+## 11. Kurulum paketi — ✅ Tamamlandı
+Uygulamanın hiç kurulmamış bir Windows bilgisayarına setup.exe ile kurulması.
+
+**Not (25.12.2026):** Yeni paket ve migration eklenmedi.
+
+- **Veritabanı:** Veritabanı yoksa veya bekleyen migration varsa uygulama artık `dotnet ef` komutu önermez; sorar ve onaylanırsa kendisi kurar (`VeritabaniKurulumu`, `Database.Migrate()`). Örnek veri aynı `UseSeeding` yolundan, o ana göre yüklenir. Sunucuya ulaşılamazsa eski açıklayıcı mesaj görünür.
+- **Loglar:** Program Files'a yazılamadığı için `%LocalAppData%\SuSporKiralama\logs` altına taşındı.
+- **Paket:** `scripts/setup-olustur.ps1` uygulamayı self-contained yayınlar ve `installer/SuSporKiralama.iss` ile paketler. Yerel `appsettings.json` yayınlanan çıktıya hiç girmez, yerine örnek dosya konur. Sürüm yalnızca UI projesinin `Version` alanındadır.
+- **Kurulum:** Türkçe sihirbaz LocalDB yoksa uyarır ama kurulumu engellemez. Uygulama yönetici değil asıl kullanıcıyla başlatılır, çünkü LocalDB kullanıcıya özeldir. Kaldırma veritabanını, logları ve temayı silmez.
+- **Dışlama kuralı:** Yalnızca DevExpress'in tasarım zamanı DLL'leri dışlanır. .NET'in kendi `System.Windows.Forms.Design.dll` gibi dosyaları uygulamanın parçasıdır ve pakette kalır.
+
+**Deneme:** Paket içeriğinin kopyası, LocalDB'de geçici bir veritabanıyla UI Automation üzerinden çalıştırıldı. Veritabanı yokken Hayır ve Evet, ikinci açılış, eski şemanın kayıtlar korunarak güncellenmesi ve ulaşılamayan sunucu denendi. setup.exe'nin temiz bir bilgisayarda kurulumu ayrıca elle denenecek. Debug ve Release 0 uyarı, 347 test başarılı.
+
 ## Kapanış
-On aşama ve ara aşama tamamlandı. Aşağıdaki sınırlamalar bilinerek bırakıldı.
+On bir aşama ve ara aşama tamamlandı. Aşağıdaki sınırlamalar bilinerek bırakıldı.
 
 ## Bilinen sınırlamalar
 - **Çift rezervasyon:** Müsaitlik kontrolü ile kayıt arasında kilit yoktur; iki bilgisayar aynı ekipmanı aynı anda kaydederse çift rezervasyon oluşabilir (8a denemesinde görüldü). Çözümü, kontrol ve kaydı tek bir serializable transaction'a almaktır; henüz yapılmadı.
