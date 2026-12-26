@@ -13,7 +13,11 @@ Su sporları ekipmanı (SUP board, kano, can yeleği) kiralayan bir işletme iç
 - **Yapay zeka ile ekipman önerisi:** Claude API; kullanılamazsa kural tabanlı yedek
 - **Yetki:** Yönetici ve Personel rolleri, özetlenmiş şifreler, hatalı girişte geçici kilit
 
-**İçindekiler:** [Ekran görüntüleri](#ekran-görüntüleri) · [Teknolojiler](#kullanılan-teknolojiler) · [Hazır kurulum paketi](#hazır-kurulum-paketi) · [Kaynaktan kurulum](#kurulum) · [Çalıştırma](#uygulamayı-çalıştırma) · [Ayarlar](#ayarlar) · [Demo öncesi](#demo-öncesi) · [Fiş](#kiralama-fişi) · [Yapay zeka özelliği](#yapay-zeka-özelliği) · [Mimari](#mimari) · [Testler](#testler) · [Geliştirme süreci](#geliştirme-süreci) · [Yapay zeka araçları](#yapay-zeka-araçlarının-kullanımı) · [Sınırlamalar](#bilinen-sınırlamalar) · [Gelecek](#gelecek-geliştirmeler)
+**İçindekiler:** [Proje raporu](#proje-raporu) · [Ekran görüntüleri](#ekran-görüntüleri) · [Teknolojiler](#kullanılan-teknolojiler) · [Hazır kurulum paketi](#hazır-kurulum-paketi) · [Kaynaktan kurulum](#kurulum) · [Çalıştırma](#uygulamayı-çalıştırma) · [Ayarlar](#ayarlar) · [Demo öncesi](#demo-öncesi) · [Fiş](#kiralama-fişi) · [Yapay zeka özelliği](#yapay-zeka-özelliği) · [Mimari](#mimari) · [Testler](#testler) · [Geliştirme süreci](#geliştirme-süreci) · [Yapay zeka araçları](#yapay-zeka-araçlarının-kullanımı) · [Sınırlamalar](#bilinen-sınırlamalar) · [Gelecek](#gelecek-geliştirmeler)
+
+## Proje raporu
+
+[Final proje raporu (PDF)](docs/SuSporKiralama_Proje_Raporu.pdf)
 
 ## Ekran görüntüleri
 
